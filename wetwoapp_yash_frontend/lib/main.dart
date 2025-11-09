@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wetwoapp_yash_frontend/repositories/goals_repository.dart';
 import 'package:wetwoapp_yash_frontend/screens/goals_screen.dart';
 
 void main() {
@@ -11,10 +13,14 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'WeTwoApp-Yash',
-      home: GoalsScreen(),
+    return RepositoryProvider<GoalsRepository>(
+      create: (context) => MockGoalsRepository(),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Goals App',
+        theme: ThemeData.dark(useMaterial3: true),
+        home: GoalsScreen(),
+      ),
     );
   }
 }
