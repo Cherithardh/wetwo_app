@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wetwoapp_yash_frontend/repositories/goals_repository.dart';
-import 'package:wetwoapp_yash_frontend/screens/goals_screen.dart';
+import 'package:wetwoapp_yash_frontend/screens/main_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,7 +19,7 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         title: 'Goals App',
         theme: ThemeData.dark(useMaterial3: true),
-        home: GoalsScreen(),
+        home: MainScreen(),
       ),
     );
   }
