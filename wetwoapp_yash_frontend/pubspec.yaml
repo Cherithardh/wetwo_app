@@ -46,6 +46,12 @@ flutter:
     - assets/hatch-texture.png
     - assets/saved-texture.png
     - assets/remaining-texture.png
+    - assets/netflix.png
+    - assets/airtel.png
+    - assets/multi-bill.png
+    - assets/three-bills.png
+    - assets/two-bills.png
+    - assets/multi-bills.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

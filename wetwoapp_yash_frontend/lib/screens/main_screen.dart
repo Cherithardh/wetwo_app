@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:wetwoapp_yash_frontend/screens/bills_screen.dart';
-import 'package:wetwoapp_yash_frontend/screens/goals_screen.dart';
+import 'package:wetwoapp_yash_frontend/screens/goals_screen.dart'; // Ensure this is the correct import
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -12,7 +12,6 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   int _selectedIndex = 1;
-
   static const List<Widget> _pages = <Widget>[
     Center(
       child: Text('Home Page', style: TextStyle(color: Colors.white)),
@@ -34,10 +33,11 @@ class _MainScreenState extends State<MainScreen> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
+      bottom: false,
       child: Scaffold(
         backgroundColor: Color(0xFF010101),
         appBar: AppBar(
-          actionsPadding: EdgeInsets.all(4),
+          actionsPadding: EdgeInsets.only(right: 16),
           title: Text(
             _pageTitles[_selectedIndex],
             style: TextStyle(
@@ -47,18 +47,21 @@ class _MainScreenState extends State<MainScreen> {
             ),
           ),
           backgroundColor: Color(0xFF010101),
-          leading: IconButton(
-            onPressed: () {},
-            icon: SvgPicture.asset(
-              'assets/menu-button.svg',
-              width: 24,
-              height: 24,
-              colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn),
-            ),
-            padding: EdgeInsets.all(12),
-            style: IconButton.styleFrom(
-              backgroundColor: const Color(0xFF2F2F39),
-              shape: const CircleBorder(),
+          leading: Padding(
+            padding: const EdgeInsets.only(left: 16.0),
+            child: IconButton(
+              onPressed: () {},
+              icon: SvgPicture.asset(
+                'assets/menu-button.svg',
+                width: 24,
+                height: 24,
+                colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn),
+              ),
+              padding: EdgeInsets.all(8),
+              style: IconButton.styleFrom(
+                backgroundColor: const Color(0xFF2F2F39),
+                shape: const CircleBorder(),
+              ),
             ),
           ),
           actions: [
@@ -70,7 +73,7 @@ class _MainScreenState extends State<MainScreen> {
                 colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn),
               ),
               onPressed: () {},
-              padding: EdgeInsets.all(12),
+              padding: EdgeInsets.all(8),
               style: IconButton.styleFrom(
                 backgroundColor: const Color(0xFF2F2F39),
                 shape: const CircleBorder(),
@@ -80,70 +83,88 @@ class _MainScreenState extends State<MainScreen> {
           toolbarHeight: 70,
           surfaceTintColor: Color(0xFF010101),
         ),
-
-        body: IndexedStack(index: _selectedIndex, children: _pages),
-        floatingActionButton: Padding(
-          padding: const EdgeInsets.only(bottom: 28),
-          child: FloatingActionButton(
-            onPressed: () => {},
-            backgroundColor: const Color(0xFF010101),
-            shape: const CircleBorder(),
-            child: SvgPicture.asset(
-              'assets/add-button.svg',
-              width: 24,
-              height: 24,
-              colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn),
+        body: Stack(
+          children: [
+            IndexedStack(index: _selectedIndex, children: _pages),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: _buildCustomNavigationBar(),
             ),
-          ),
+          ],
         ),
-        floatingActionButtonLocation: FloatingActionButtonLocation.endContained,
-        bottomNavigationBar: Container(
-          padding: EdgeInsets.only(bottom: 28),
-          color: Colors.transparent,
-          child: Row(
-            children: [
-              Expanded(
-                flex: 3,
-                child: Container(
-                  height: 60,
-                  decoration: BoxDecoration(
-                    color: Color(0xFF010101),
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 8, bottom: 8, left: 16),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        _buildNavItem(
-                          asset: 'assets/home.svg',
-                          index: 0,
-                          label: "Home",
-                        ),
-                        _buildNavItem(
-                          asset: 'assets/goals.svg',
-                          index: 1,
-                          label: "Goals",
-                        ),
-                        _buildNavItem(
-                          asset: 'assets/bill.svg',
-                          index: 2,
-                          label: "Bills",
-                        ),
-                        _buildNavItem(
-                          asset: 'assets/wallet.svg',
-                          index: 3,
-                          label: "Wallet",
-                        ),
-                      ],
+      ),
+    );
+  }
+
+  Widget _buildCustomNavigationBar() {
+    return Container(
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).padding.bottom + 12,
+        top: 12,
+        left: 16,
+        right: 16,
+      ),
+      color: Colors.transparent,
+      child: Row(
+        children: [
+          Expanded(
+            flex: 12,
+            child: Container(
+              height: 60,
+              decoration: BoxDecoration(
+                color: const Color(0xFF010101),
+                borderRadius: BorderRadius.circular(30),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.only(top: 8, bottom: 8, left: 16),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    _buildNavItem(
+                      asset: 'assets/home.svg',
+                      index: 0,
+                      label: "Home",
                     ),
-                  ),
+                    _buildNavItem(
+                      asset: 'assets/goals.svg',
+                      index: 1,
+                      label: "Goals",
+                    ),
+                    _buildNavItem(
+                      asset: 'assets/bill.svg',
+                      index: 2,
+                      label: "Bills",
+                    ),
+                    _buildNavItem(
+                      asset: 'assets/wallet.svg',
+                      index: 3,
+                      label: "Wallet",
+                    ),
+                  ],
                 ),
               ),
-              Expanded(flex: 1, child: SizedBox()),
-            ],
+            ),
           ),
-        ),
+          Expanded(
+            flex: 3,
+            child: Center(
+              child: FloatingActionButton(
+                onPressed: () => {},
+                backgroundColor: const Color(0xFF010101),
+                shape: const CircleBorder(),
+                elevation: 0, // No shadow
+                child: SvgPicture.asset(
+                  'assets/add-button.svg',
+                  width: 24,
+                  height: 24,
+                  colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -168,8 +189,8 @@ class _MainScreenState extends State<MainScreen> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
         height: 50,
-        width: showLabel ? 91 : 50,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        width: showLabel ? 92 : 50,
+        padding: const EdgeInsets.symmetric(horizontal: 13.0),
         decoration: BoxDecoration(
           color: isSelected ? Colors.white : Colors.transparent,
           borderRadius: BorderRadius.circular(30),
@@ -189,12 +210,12 @@ class _MainScreenState extends State<MainScreen> {
             if (showLabel)
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.only(left: 8.0),
+                  padding: const EdgeInsets.only(left: 6.0),
                   child: Text(
                     label,
                     style: TextStyle(
                       color: isSelected ? Colors.black : activeColor,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w500,
                       fontSize: 10,
                     ),
                     maxLines: 1,

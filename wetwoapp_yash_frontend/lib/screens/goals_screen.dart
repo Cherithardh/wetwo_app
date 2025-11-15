@@ -21,11 +21,9 @@ class _GoalsScreenState extends State<GoalsScreen> {
       create: (context) =>
           GoalsBloc(goalsRepository: context.read<GoalsRepository>())
             ..add(GoalsScreenInitial()),
-      child: SafeArea(
-        child: Scaffold(
-          backgroundColor: Color(0xFF010101),
-          body: _buildGoalsBody(),
-        ),
+      child: Container(
+        color: const Color(0xFF010101),
+        child: _buildGoalsBody(),
       ),
     );
   }
@@ -37,7 +35,12 @@ class _GoalsScreenState extends State<GoalsScreen> {
           return const Center(child: CircularProgressIndicator());
         }
         if (state is GoalsLoadFailure) {
-          return Center(child: Text("Error: ${state.error}"));
+          return Center(
+            child: Text(
+              "Error: ${state.error}",
+              style: TextStyle(color: Colors.white),
+            ),
+          );
         }
         if (state is GoalsLoadSuccess) {
           return SingleChildScrollView(
@@ -70,7 +73,12 @@ class _GoalsScreenState extends State<GoalsScreen> {
             ),
           );
         }
-        return const Center(child: Text("Something went wrong"));
+        return const Center(
+          child: Text(
+            "Something went wrong",
+            style: TextStyle(color: Colors.white),
+          ),
+        );
       },
     );
   }
