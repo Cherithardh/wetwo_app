@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:wetwoapp_yash_frontend/screens/bills_screen.dart';
-import 'package:wetwoapp_yash_frontend/screens/goals_screen.dart'; // Ensure this is the correct import
+import 'package:wetwoapp_yash_frontend/screens/goals_screen.dart';
+import 'package:wetwoapp_yash_frontend/screens/monthly_report_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -50,7 +51,11 @@ class _MainScreenState extends State<MainScreen> {
           leading: Padding(
             padding: const EdgeInsets.only(left: 16.0),
             child: IconButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => MonthlyReportScreen()),
+                );
+              },
               icon: SvgPicture.asset(
                 'assets/menu-button.svg',
                 width: 24,

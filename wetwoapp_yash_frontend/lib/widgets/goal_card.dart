@@ -18,7 +18,7 @@ class GoalCard extends StatelessWidget {
         child: Column(
           children: [
             _buildTopRow(context),
-            const SizedBox(height: 8),
+            const SizedBox(height: 20),
             _buildBottomRow(context),
           ],
         ),
@@ -70,135 +70,110 @@ class GoalCard extends StatelessWidget {
 
   Widget _buildBottomRow(BuildContext context) {
     final remainingAmount = goal.targetAmount - goal.savedAmount;
-    final progressPercent = goal.savedAmount / goal.targetAmount;
+    final double progressPercent = 0.65;
+    int savedFlex = (progressPercent * 100).toInt();
+    int remainingFlex = ((1.0 - progressPercent) * 100).toInt();
 
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.end,
       children: [
+        CircleAvatar(
+          radius: 22,
+          backgroundColor: const Color(0xFF646470),
+          child: SvgPicture.asset(
+            goal.iconData,
+            height: 24,
+            width: 24,
+            colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+          ),
+        ),
+        const Spacer(),
         Expanded(
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  const Spacer(flex: 1),
-                  Expanded(
-                    flex: 1,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              "Saved",
-                              style: TextStyle(
-                                color: Colors.grey,
-                                fontSize: 10,
-                              ),
-                            ),
-                            Text(
-                              _formatCurrencyShort(goal.savedAmount),
-                              style: const TextStyle(
-                                color: Colors.grey,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 14,
-                              ),
-                            ),
-                          ],
-                        ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            const Text(
-                              "Remaining",
-                              style: TextStyle(
-                                color: Colors.grey,
-                                fontSize: 10,
-                              ),
-                            ),
-                            Text(
-                              _formatCurrencyShort(remainingAmount),
-                              style: const TextStyle(
-                                color: Colors.grey,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 14,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  CircleAvatar(
-                    radius: 22,
-                    backgroundColor: const Color(0xFF646470),
-                    child: SvgPicture.asset(
-                      goal.iconData,
-                      height: 24,
-                      width: 24,
-                      colorFilter: ColorFilter.mode(
-                        Colors.white,
-
-                        BlendMode.srcIn,
+          flex: 2,
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Container(
+                  width: 0.6,
+                  color: Colors.grey,
+                ),
+                Expanded(
+                  flex: savedFlex > 0 ? savedFlex : 1,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        " Saved",
+                        style: TextStyle(color: Color(0x80D6D4CE), fontSize: 10),
                       ),
-                    ),
-                  ),
-
-                  const Spacer(flex: 2),
-
-                  Expanded(
-                    flex: 3,
-                    child: ClipRRect(
-                      child: SizedBox(
+                      Text(
+                        _formatCurrencyShort(goal.savedAmount),
+                        style: const TextStyle(
+                          color: Color(0x80D6D4CE),
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Container(
                         height: 30,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Expanded(
-                              flex: (progressPercent * 100).toInt(),
-                              child: Container(
-                                height: 30,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(20),
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      'assets/saved-texture.png',
-                                    ),
-                                    fit: BoxFit.cover,
-                                    repeat: ImageRepeat.repeat,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Expanded(
-                              flex: ((1.0 - progressPercent) * 100).toInt(),
-                              child: Container(
-                                height: 20,
-                                decoration: BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      'assets/remaining-texture.png',
-                                    ),
-                                    fit: BoxFit.cover,
-                                    repeat: ImageRepeat.repeat,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20),
+                          image: DecorationImage(
+                            image: AssetImage('assets/saved-texture.png'),
+                            fit: BoxFit.cover,
+                            repeat: ImageRepeat.repeat,
+                          ),
                         ),
                       ),
-                    ),
+                    ],
                   ),
-                ],
-              ),
-              SizedBox(height: 3),
-            ],
+                ),
+                Container(
+                  width: 0.5,
+                  color: Colors.grey,
+                ),
+                Expanded(
+                  flex: remainingFlex > 0 ? remainingFlex : 1,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      const Text(
+                        "Remaining ",
+                        style: TextStyle(color: Color(0x80D6D4CE), fontSize: 10),
+                      ),
+                      Text(
+                        _formatCurrencyShort(remainingAmount),
+                        style: const TextStyle(
+                          color: Color(0x80D6D4CE),
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Container(
+                        height: 20,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20),
+                          image: DecorationImage(
+                            image: AssetImage('assets/remaining-texture.png'),
+                            fit: BoxFit.cover,
+                            repeat: ImageRepeat.repeat,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  width: 0.5,
+                  color: Colors.grey,
+                ),
+              ],
+            ),
           ),
         ),
       ],
@@ -249,17 +224,17 @@ class GoalCard extends StatelessWidget {
     if (amount > 9999999) {
       // Crores
       double crore = amount / 10000000;
-      return "₹${crore.toStringAsFixed(crore.truncateToDouble() == crore ? 0 : 1)}Cr";
+      return " ₹${crore.toStringAsFixed(crore.truncateToDouble() == crore ? 0 : 1)}Cr ";
     } else if (amount > 99999) {
       // Lakhs
       double lakh = amount / 100000;
-      return "₹${lakh.toStringAsFixed(lakh.truncateToDouble() == lakh ? 0 : 1)}L";
+      return " ₹${lakh.toStringAsFixed(lakh.truncateToDouble() == lakh ? 0 : 1)}L ";
     } else if (amount > 999) {
       // Thousands
       double thousand = amount / 1000;
-      return "₹${thousand.toStringAsFixed(thousand.truncateToDouble() == thousand ? 0 : 1)}k";
+      return " ₹${thousand.toStringAsFixed(thousand.truncateToDouble() == thousand ? 0 : 1)}k ";
     } else {
-      return "₹$amount";
+      return " ₹$amount ";
     }
   }
 }

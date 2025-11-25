@@ -52,6 +52,22 @@ flutter:
     - assets/three-bills.png
     - assets/two-bills.png
     - assets/multi-bills.png
+    - assets/back-button.svg
+    - assets/share-button.svg
+    - assets/graph-up.svg
+    - assets/graph-down.svg
+    - assets/up-arrow-red.svg
+    - assets/down-arrow-green.svg
+    - assets/up-arrow-green.svg
+    - assets/spending-overview.png
+    - assets/rent.png
+    - assets/hnm.png
+    - assets/star.svg
+    - assets/down-arrow-button.svg
+    - assets/right-arrow-button.svg
+    - assets/left-arrow-button.svg
+    - assets/all-bills.png
+    - assets/water.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
