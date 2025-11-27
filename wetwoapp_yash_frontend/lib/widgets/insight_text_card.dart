@@ -13,7 +13,7 @@ class InsightTextCard extends StatelessWidget {
         color: const Color(0xFF1E1E20),
         borderRadius: BorderRadius.circular(10),
       ),
-      child: Text(text, style: TextStyle(fontSize: 14, color: Color(0x80FFFFFF))),
+      child: Text(text, style: TextStyle(fontSize: 14, color: Color(0x80FFFFFF), fontWeight: FontWeight.w400)),
     );
   }
 }

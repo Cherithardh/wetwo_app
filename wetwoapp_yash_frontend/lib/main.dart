@@ -26,7 +26,11 @@ class MyApp extends StatelessWidget {
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'Goals App',
-        theme: ThemeData.dark(useMaterial3: true),
+        theme: ThemeData.dark(useMaterial3: true).copyWith(
+          textTheme: ThemeData.dark().textTheme.apply(
+            fontFamily: 'HelveticaNeue',
+          ),
+        ),
         home: MainScreen(),
       ),
     );

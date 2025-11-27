@@ -42,7 +42,7 @@ class PortfolioCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
                 amount,
@@ -54,6 +54,7 @@ class PortfolioCard extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Container(
+                margin: const EdgeInsets.only(bottom: 10),
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,

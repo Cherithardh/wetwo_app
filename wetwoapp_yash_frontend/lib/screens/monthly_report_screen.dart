@@ -30,10 +30,9 @@ class _MonthlyReportScreenState extends State<MonthlyReportScreen> {
           title: Text(
             "Monthly Report",
             style: TextStyle(
-              fontSize: 26,
+              fontSize: 22,
               color: Colors.white,
               fontWeight: FontWeight.w500,
-              letterSpacing: 0.2,
             ),
           ),
           backgroundColor: Color(0xFF010101),
@@ -90,15 +89,15 @@ class _MonthlyReportScreenState extends State<MonthlyReportScreen> {
                   fontWeight: FontWeight.w500,
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               StatCard(title: "Income", amount: "24,000", showGraph: false),
               const SizedBox(height: 8),
               StatCard(
                 title: "Spending",
                 amount: "₹19,500",
                 showGraph: true,
-                graphAssetPath: 'assets/graph-up-red.svg',
-                arrowAssetPath: 'assets/up-arrow.svg',
+                graphAssetPath: 'assets/graph-up.svg',
+                arrowAssetPath: 'assets/up-arrow-red.svg',
                 percent: "+4.8%",
                 percentageColor: Color(0xFFDE5550)
               ),

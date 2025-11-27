@@ -63,10 +63,11 @@ class StatCard extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
+                const SizedBox(height: 12),
                 if (graphAssetPath != null)
                   SizedBox(
-                    width: 40,
-                    height: 15,
+                    width: 60,
+                    height: 20,
                     child: SvgPicture.asset(
                       graphAssetPath!,
                       colorFilter: ColorFilter.mode(
@@ -98,6 +99,7 @@ class StatCard extends StatelessWidget {
                           fontSize: 10.04,
                         ),
                       ),
+                      const SizedBox(width: 7),
                   ],
                 ),
               ],
