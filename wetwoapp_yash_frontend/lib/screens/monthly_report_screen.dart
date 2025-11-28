@@ -9,6 +9,7 @@ import 'package:wetwoapp_yash_frontend/widgets/large_transaction_card.dart';
 import 'package:wetwoapp_yash_frontend/widgets/milestone_card.dart';
 import 'package:wetwoapp_yash_frontend/widgets/month_selector.dart';
 import 'package:wetwoapp_yash_frontend/widgets/portfolio_card.dart';
+import 'package:wetwoapp_yash_frontend/widgets/spending_overview_card.dart';
 import 'package:wetwoapp_yash_frontend/widgets/stat_card.dart';
 
 class MonthlyReportScreen extends StatefulWidget {
@@ -75,7 +76,7 @@ class _MonthlyReportScreenState extends State<MonthlyReportScreen> {
           surfaceTintColor: Color(0xFF010101),
         ),
         body: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -99,7 +100,7 @@ class _MonthlyReportScreenState extends State<MonthlyReportScreen> {
                 graphAssetPath: 'assets/graph-up.svg',
                 arrowAssetPath: 'assets/up-arrow-red.svg',
                 percent: "+4.8%",
-                percentageColor: Color(0xFFDE5550)
+                percentageColor: Color(0xFFDE5550),
               ),
               const SizedBox(height: 8),
               StatCard(
@@ -197,10 +198,35 @@ class _MonthlyReportScreenState extends State<MonthlyReportScreen> {
                 ),
               ),
               const SizedBox(height: 20),
-              Image.asset(
-                "assets/spending-overview.png",
-                width: 383,
-                height: 240,
+              SpendingOverviewCard(
+                totalAmount: "₹75,670",
+                items: [
+                  SpendingItem(
+                    name: "Home and Living",
+                    amount: "₹35,652",
+                    percentage: 0.46,
+                    color: const Color(0xFFF86748),
+                    isHatched: true,
+                  ),
+                  SpendingItem(
+                    name: "Groceries",
+                    amount: "₹15,562",
+                    percentage: 0.21,
+                    color: const Color(0xFF8DC044),
+                  ),
+                  SpendingItem(
+                    name: "Food",
+                    amount: "₹15,000",
+                    percentage: 0.20,
+                    color: const Color(0xFF7B81FF),
+                  ),
+                  SpendingItem(
+                    name: "Shopping",
+                    amount: "₹7,552",
+                    percentage: 0.10,
+                    color: const Color(0xFFFFC107),
+                  ),
+                ],
               ),
               const SizedBox(height: 20),
               Text(
