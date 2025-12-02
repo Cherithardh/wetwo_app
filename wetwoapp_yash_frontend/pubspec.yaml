@@ -73,6 +73,13 @@ flutter:
     - assets/home-living-graph-hatched-texture.png
     - assets/home-living-graph-hatches-texture.png
     - assets/home-living-circle-hatch-texture.png
+    - assets/pizza.svg
+    - assets/fuel.svg
+    - assets/cart.svg
+    - assets/bag.svg
+    - assets/grocery.svg
+    - assets/house.svg
+    - assets/filter.svg
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

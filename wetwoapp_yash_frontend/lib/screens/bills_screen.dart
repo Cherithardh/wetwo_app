@@ -40,8 +40,6 @@ class _BillsScreenState extends State<BillsScreen>
           BillsBloc(billsRepository: context.read<BillsRepository>())
             ..add(BillsScreenInitial(month: DateTime.now())),
 
-      // 1. Removed SafeArea and Scaffold
-      // The Column is now the root widget
       child: Column(
         children: [
           Padding(

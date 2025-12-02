@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:wetwoapp_yash_frontend/screens/bills_screen.dart';
 import 'package:wetwoapp_yash_frontend/screens/goals_screen.dart';
 import 'package:wetwoapp_yash_frontend/screens/monthly_report_screen.dart';
+import 'package:wetwoapp_yash_frontend/screens/transactions_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -19,16 +20,14 @@ class _MainScreenState extends State<MainScreen> {
     ),
     GoalsScreen(),
     BillsScreen(),
-    Center(
-      child: Text('Wallet Page', style: TextStyle(color: Colors.white)),
-    ),
+    TransactionsScreen()
   ];
 
   static const List<String> _pageTitles = [
     'Home',
     'Goal Planning',
     'Bill Management',
-    'Wallet',
+    'Transactions',
   ];
 
   @override
@@ -115,7 +114,7 @@ class _MainScreenState extends State<MainScreen> {
       child: Row(
         children: [
           Expanded(
-            flex: 12,
+            flex: _selectedIndex == 3 ? 13 : 12,
             child: Container(
               height: 60,
               decoration: BoxDecoration(
@@ -123,7 +122,7 @@ class _MainScreenState extends State<MainScreen> {
                 borderRadius: BorderRadius.circular(30),
               ),
               child: Padding(
-                padding: const EdgeInsets.only(top: 8, bottom: 8, left: 16),
+                padding: const EdgeInsets.only(top: 8, bottom: 8, left: 14.5),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
@@ -145,7 +144,7 @@ class _MainScreenState extends State<MainScreen> {
                     _buildNavItem(
                       asset: 'assets/wallet.svg',
                       index: 3,
-                      label: "Wallet",
+                      label: "Transactions",
                     ),
                   ],
                 ),
@@ -153,7 +152,7 @@ class _MainScreenState extends State<MainScreen> {
             ),
           ),
           Expanded(
-            flex: 3,
+            flex: _selectedIndex == 3 ? 3 : 4,
             child: Center(
               child: FloatingActionButton(
                 onPressed: () => {},
@@ -180,10 +179,10 @@ class _MainScreenState extends State<MainScreen> {
     String? label,
   }) {
     final bool isSelected = _selectedIndex == index;
-    final Color activeColor = Colors.white;
+    final Color activeColor = Color(0xFFFCF3EC);
     final Color inactiveColor = Colors.grey;
     final bool showLabel = isSelected && label != null;
-
+    final bool isTransaction = label == "Transactions";
     return InkWell(
       onTap: () {
         setState(() {
@@ -194,7 +193,7 @@ class _MainScreenState extends State<MainScreen> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
         height: 50,
-        width: showLabel ? 92 : 50,
+        width: showLabel ? (isTransaction ? 120 : 92) : 50,
         padding: const EdgeInsets.symmetric(horizontal: 13.0),
         decoration: BoxDecoration(
           color: isSelected ? Colors.white : Colors.transparent,
