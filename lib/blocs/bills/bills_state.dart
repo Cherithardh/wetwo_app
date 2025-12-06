@@ -11,12 +11,12 @@ class BillsLoadSuccess extends BillsState {
   final double totalMonthAmount;
   final int firstDayWeekday;
   final int offset;
-  
+
   BillsLoadSuccess({
     required this.calendarDays,
     required this.totalMonthAmount,
     required this.firstDayWeekday,
-    required this.offset
+    required this.offset,
   });
 }
 
