@@ -11,10 +11,7 @@ class MockBillRepository implements BillsRepository {
   Future<MonthData> fetchMonthData(DateTime month) async {
     await Future.delayed(const Duration(milliseconds: 400));
     final firstDay = DateTime(month.year, month.month, 1).weekday;
-    return MonthData(
-      days: mockCalendarData,
-      firstDayWeekday: firstDay,
-    );
+    return MonthData(days: mockCalendarData, firstDayWeekday: firstDay);
   }
 
   @override

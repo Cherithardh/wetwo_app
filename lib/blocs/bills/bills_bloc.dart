@@ -32,7 +32,7 @@ class BillsBloc extends Bloc<BillsEvent, BillsState> {
           calendarDays: monthData.days,
           totalMonthAmount: totalAmount,
           firstDayWeekday: monthData.firstDayWeekday,
-          offset: (monthData.firstDayWeekday + 6)%7
+          offset: (monthData.firstDayWeekday + 6) % 7,
         ),
       );
     } catch (e) {
