@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 class AppTypography {
   AppTypography._();
 
-  static const String _fontFamily = 'Helvetica Neue';
+  static const String _fontFamily = 'Geist';
 
   // Display Styles
   static const TextStyle displayNumericals1 = TextStyle(
