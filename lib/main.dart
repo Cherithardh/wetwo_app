@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:wetwo_app/screens/home_screen.dart';
+import 'package:wetwo_app/Screens/home_screen.dart';
 import 'package:wetwo_app/Design System/colors.dart'; // Adjust path if needed
 
 void main() {
@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        fontFamily: 'Helvetica Neue',
+        fontFamily: 'Geist',
         scaffoldBackgroundColor: AppColors.background,
       ),
       home: const HomeScreen(),
