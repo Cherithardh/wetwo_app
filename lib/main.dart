@@ -1,10 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:wetwo_app/Screens/home_screen.dart';
-import 'package:wetwo_app/Design System/colors.dart'; // Adjust path if needed
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-void main() {
+import 'Screens/onboarding/screen_1.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Supabase.initialize(
+    url: 'YOUR_SUPABASE_PROJECT_URL',
+    anonKey: 'YOUR_SUPABASE_ANON_KEY',
+  );
+
   runApp(const MyApp());
 }
+
+final supabase = Supabase.instance.client;
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -12,12 +22,10 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'Expense Tracker',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        fontFamily: 'Geist',
-        scaffoldBackgroundColor: AppColors.background,
-      ),
-      home: const HomeScreen(),
+      theme: ThemeData.dark().copyWith(scaffoldBackgroundColor: Colors.black),
+      home: const OnboardingScreen1(),
     );
   }
 }
