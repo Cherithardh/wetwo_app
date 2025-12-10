@@ -1,0 +1,192 @@
+import 'package:flutter/material.dart';
+import '../home_screen.dart'; // Navigate to Home when done
+
+class OnboardingScreenQuestion6 extends StatefulWidget {
+  const OnboardingScreenQuestion6({super.key});
+
+  @override
+  State<OnboardingScreenQuestion6> createState() =>
+      _OnboardingScreenQuestion6State();
+}
+
+class _OnboardingScreenQuestion6State extends State<OnboardingScreenQuestion6> {
+  final Set<String> _selectedOptions = {};
+
+  final List<String> _options = [
+    "Understand where our money goes",
+    "Stop money fights 😅",
+    "Save better as a couple",
+    "Manage money together",
+    "Save on taxes",
+    "Just Exploring",
+  ];
+
+  void _toggleSelection(String option) {
+    setState(() {
+      if (_selectedOptions.contains(option)) {
+        _selectedOptions.remove(option);
+      } else {
+        _selectedOptions.add(option);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body: SafeArea(
+        child: Column(
+          children: [
+            const SizedBox(height: 10),
+            Padding(
+              padding: const EdgeInsets.only(left: 16, right: 32),
+              child: Row(
+                children: [
+                  GestureDetector(
+                    onTap: () => Navigator.pop(context),
+                    child: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFFFFF).withOpacity(0.1),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.chevron_left,
+                        color: Colors.white,
+                        size: 24,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 40),
+
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    "What brings you to WeTwo?",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontFamily: "Geist",
+                      fontSize: 32,
+                      fontWeight: FontWeight.w700,
+                      height: 1.0,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    "Select all that apply:",
+                    style: TextStyle(
+                      color: const Color(0xFFFFFFFF).withOpacity(0.7),
+                      fontFamily: "Geist",
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 32),
+
+            Expanded(
+              child: ListView.separated(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                itemCount: _options.length,
+                separatorBuilder: (_, __) => const SizedBox(height: 16),
+                itemBuilder: (context, index) {
+                  final option = _options[index];
+                  final isSelected = _selectedOptions.contains(option);
+                  return _buildOptionButton(option, isSelected);
+                },
+              ),
+            ),
+
+            Container(
+              width: double.infinity,
+              height: 106,
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
+              decoration: const BoxDecoration(
+                color: Color(0xFF010101),
+                border: Border(
+                  top: BorderSide(color: Color(0xFF1E1E20), width: 1),
+                ),
+              ),
+              child: Column(
+                children: [
+                  SizedBox(
+                    width: 353,
+                    height: 45,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const HomeScreen(),
+                          ),
+                          (route) => false,
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: Colors.black,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        elevation: 0,
+                      ),
+                      child: const Text(
+                        "Continue",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          fontFamily: "Geist",
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildOptionButton(String text, bool isSelected) {
+    return GestureDetector(
+      onTap: () => _toggleSelection(text),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 22, horizontal: 16),
+        decoration: BoxDecoration(
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: isSelected ? Colors.white : const Color(0xFF333333),
+            width: 1,
+          ),
+        ),
+        child: Center(
+          child: Text(
+            text,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: Colors.white,
+              fontFamily: "Geist",
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

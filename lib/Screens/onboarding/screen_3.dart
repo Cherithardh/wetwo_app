@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'screen_4.dart'; // Import Partner Screen
-import 'screen_4_solo.dart'; // Import Solo Screen
+import 'screen_4.dart';
+import 'screen_4_solo.dart';
+import 'screen_question_5.dart'; // Import for Skip Logic
 
 class OnboardingScreen3 extends StatefulWidget {
-  final int userType; // Received from Screen 2
+  final int userType;
   const OnboardingScreen3({super.key, required this.userType});
 
   @override
@@ -11,9 +12,7 @@ class OnboardingScreen3 extends StatefulWidget {
 }
 
 class _OnboardingScreen3State extends State<OnboardingScreen3> {
-  // Store selected items
   final Set<String> _selectedOptions = {};
-
   final List<String> _options = [
     "Health Insurance",
     "Term Life Insurance",
@@ -38,13 +37,11 @@ class _OnboardingScreen3State extends State<OnboardingScreen3> {
       body: SafeArea(
         child: Column(
           children: [
-            // --- TOP BAR ---
             const SizedBox(height: 10),
             Padding(
               padding: const EdgeInsets.only(left: 16, right: 32),
               child: Row(
                 children: [
-                  // Back Button
                   GestureDetector(
                     onTap: () => Navigator.pop(context),
                     child: Container(
@@ -62,8 +59,6 @@ class _OnboardingScreen3State extends State<OnboardingScreen3> {
                     ),
                   ),
                   const SizedBox(width: 24),
-
-                  // Progress Bar (~60% filled for Step 3)
                   Expanded(
                     child: LayoutBuilder(
                       builder: (context, constraints) {
@@ -91,10 +86,7 @@ class _OnboardingScreen3State extends State<OnboardingScreen3> {
                 ],
               ),
             ),
-
             const SizedBox(height: 40),
-
-            // --- HEADER TEXT ---
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24.0),
               child: Column(
@@ -104,7 +96,7 @@ class _OnboardingScreen3State extends State<OnboardingScreen3> {
                     "Which of these do you have in place?",
                     style: TextStyle(
                       color: Colors.white,
-                      fontFamily: "Helvetica Neue",
+                      fontFamily: "Geist",
                       fontSize: 32,
                       fontWeight: FontWeight.w700,
                       height: 1.0,
@@ -115,7 +107,7 @@ class _OnboardingScreen3State extends State<OnboardingScreen3> {
                     "Select all that apply:",
                     style: TextStyle(
                       color: const Color(0xFFFFFFFF).withOpacity(0.7),
-                      fontFamily: "Helvetica Neue",
+                      fontFamily: "Geist",
                       fontSize: 12,
                       fontWeight: FontWeight.w400,
                     ),
@@ -123,10 +115,7 @@ class _OnboardingScreen3State extends State<OnboardingScreen3> {
                 ],
               ),
             ),
-
             const SizedBox(height: 32),
-
-            // --- MULTI-SELECT OPTIONS ---
             Expanded(
               child: ListView.separated(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -139,8 +128,6 @@ class _OnboardingScreen3State extends State<OnboardingScreen3> {
                 },
               ),
             ),
-
-            // --- BOTTOM BUTTONS ---
             Container(
               width: double.infinity,
               height: 160,
@@ -158,9 +145,7 @@ class _OnboardingScreen3State extends State<OnboardingScreen3> {
                     height: 46,
                     child: ElevatedButton(
                       onPressed: () {
-                        // LOGIC: Branching based on userType
                         if (widget.userType == 2) {
-                          // User selected "Me and my partner"
                           Navigator.push(
                             context,
                             MaterialPageRoute(
@@ -169,7 +154,6 @@ class _OnboardingScreen3State extends State<OnboardingScreen3> {
                             ),
                           );
                         } else {
-                          // User selected "Just me"
                           Navigator.push(
                             context,
                             MaterialPageRoute(
@@ -198,9 +182,17 @@ class _OnboardingScreen3State extends State<OnboardingScreen3> {
                     ),
                   ),
                   const SizedBox(height: 16),
+
+                  // UPDATED SKIP BUTTON
                   GestureDetector(
                     onTap: () {
-                      // Logic to skip personalisation
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              const OnboardingScreenQuestion5(),
+                        ),
+                      );
                     },
                     child: const Text(
                       "Skip Personalisation",

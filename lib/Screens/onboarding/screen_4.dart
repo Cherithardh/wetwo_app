@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'screen_5_invite_partner.dart'; // Import Screen 5
 
 class OnboardingScreen4Partner extends StatefulWidget {
   const OnboardingScreen4Partner({super.key});
@@ -35,6 +36,7 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
       body: SafeArea(
         child: Column(
           children: [
+            // --- TOP BAR ---
             const SizedBox(height: 10),
             Padding(
               padding: const EdgeInsets.only(left: 16, right: 32),
@@ -46,7 +48,7 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.1),
+                        color: const Color(0xFFFFFFFF).withOpacity(0.1),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -57,6 +59,7 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
                     ),
                   ),
                   const SizedBox(width: 24),
+
                   // Progress Bar (~80% filled)
                   Expanded(
                     child: LayoutBuilder(
@@ -88,6 +91,7 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
 
             const SizedBox(height: 40),
 
+            // --- HEADER TEXT ---
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24.0),
               child: Column(
@@ -97,7 +101,7 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
                     "What do you and your partner want to achieve financially?",
                     style: TextStyle(
                       color: Colors.white,
-                      fontFamily: "Helvetica Neue",
+                      fontFamily: "Geist",
                       fontSize: 32,
                       fontWeight: FontWeight.w700,
                       height: 1.0,
@@ -107,8 +111,8 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
                   Text(
                     "Select all that apply:",
                     style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.7),
-                      fontFamily: "Helvetica Neue",
+                      color: const Color(0xFFFFFFFF).withOpacity(0.7),
+                      fontFamily: "Geist",
                       fontSize: 12,
                       fontWeight: FontWeight.w400,
                     ),
@@ -119,6 +123,7 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
 
             const SizedBox(height: 32),
 
+            // --- OPTIONS LIST ---
             Expanded(
               child: ListView.separated(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -132,6 +137,7 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
               ),
             ),
 
+            // --- BOTTOM BUTTONS ---
             Container(
               width: double.infinity,
               height: 160,
@@ -149,8 +155,14 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
                     height: 46,
                     child: ElevatedButton(
                       onPressed: () {
-                        // TODO: Navigate to next screen or home
-                        debugPrint("Selected Goals: $_selectedOptions");
+                        // PARTNER FLOW: Go to Screen 5 (Invite)
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                const OnboardingScreen5InvitePartner(),
+                          ),
+                        );
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.white,
@@ -165,19 +177,30 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
-                          fontFamily: "Helvetica Neue",
+                          fontFamily: "Geist",
                         ),
                       ),
                     ),
                   ),
                   const SizedBox(height: 16),
                   GestureDetector(
-                    onTap: () {},
+                    onTap: () {
+                      // Skip -> Go to Screen 5 or Home?
+                      // Typically skipping personalization still asks to invite partner,
+                      // or goes straight to Screen 5.
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              const OnboardingScreen5InvitePartner(),
+                        ),
+                      );
+                    },
                     child: const Text(
                       "Skip Personalisation",
                       style: TextStyle(
                         color: Colors.white70,
-                        fontFamily: "Helvetica Neue",
+                        fontFamily: "Geist",
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                       ),
@@ -197,7 +220,6 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
       onTap: () => _toggleSelection(text),
       child: Container(
         height: 69,
-        width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 16),
         decoration: BoxDecoration(
           color: Colors.transparent,
@@ -213,7 +235,7 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: Colors.white,
-              fontFamily: "Helvetica Neue",
+              fontFamily: "Geist",
               fontSize: 16,
               fontWeight: FontWeight.w500,
             ),

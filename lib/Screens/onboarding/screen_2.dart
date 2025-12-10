@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'screen_3.dart';
+import 'screen_question_5.dart'; // Import for Skip Logic
 
 class OnboardingScreen2 extends StatefulWidget {
-  final int userType; // Received from Screen 1
+  final int userType;
   const OnboardingScreen2({super.key, required this.userType});
 
   @override
@@ -26,7 +27,6 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
       body: SafeArea(
         child: Column(
           children: [
-            // --- TOP BAR ---
             const SizedBox(height: 10),
             Padding(
               padding: const EdgeInsets.only(left: 16, right: 32),
@@ -49,7 +49,6 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                     ),
                   ),
                   const SizedBox(width: 24),
-                  // Progress Bar (Step 2)
                   Expanded(
                     child: LayoutBuilder(
                       builder: (context, constraints) {
@@ -77,10 +76,8 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                 ],
               ),
             ),
-
             const SizedBox(height: 40),
-
-            // --- QUESTION TEXT ---
+            // ... (Middle content omitted for brevity, same as before) ...
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24.0),
               child: Column(
@@ -101,7 +98,7 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                     "This helps us prioritize the right tax-saving options for you",
                     style: TextStyle(
                       color: const Color(0xFFFFFFFF).withOpacity(0.7),
-                      fontFamily: "Helvetica Neue",
+                      fontFamily: "Geist",
                       fontSize: 16,
                       fontWeight: FontWeight.w400,
                       height: 1.4,
@@ -110,10 +107,7 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                 ],
               ),
             ),
-
             const SizedBox(height: 60),
-
-            // --- INPUT FIELD ---
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24.0),
               child: Container(
@@ -149,10 +143,7 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                 ),
               ),
             ),
-
             const Spacer(),
-
-            // --- BOTTOM BUTTONS ---
             Container(
               width: double.infinity,
               height: 160,
@@ -171,7 +162,6 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                     child: ElevatedButton(
                       onPressed: () {
                         if (_incomeController.text.isNotEmpty) {
-                          // PASS DATA: Passing widget.userType to Screen 3
                           Navigator.push(
                             context,
                             MaterialPageRoute(
@@ -206,8 +196,18 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                     ),
                   ),
                   const SizedBox(height: 16),
+
+                  // UPDATED SKIP BUTTON
                   GestureDetector(
-                    onTap: () {},
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              const OnboardingScreenQuestion5(),
+                        ),
+                      );
+                    },
                     child: const Text(
                       "Skip Personalisation",
                       style: TextStyle(

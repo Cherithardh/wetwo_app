@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'screen_question_5.dart'; // Import the new Question 5 screen
+import '../home_screen.dart'; // Keep this for "Skip" logic
 
 class OnboardingScreen4Solo extends StatefulWidget {
   const OnboardingScreen4Solo({super.key});
@@ -8,6 +10,7 @@ class OnboardingScreen4Solo extends StatefulWidget {
 }
 
 class _OnboardingScreen4SoloState extends State<OnboardingScreen4Solo> {
+  // Store selected items
   final Set<String> _selectedOptions = {};
 
   final List<String> _options = [
@@ -34,6 +37,7 @@ class _OnboardingScreen4SoloState extends State<OnboardingScreen4Solo> {
       body: SafeArea(
         child: Column(
           children: [
+            // --- TOP BAR ---
             const SizedBox(height: 10),
             Padding(
               padding: const EdgeInsets.only(left: 16, right: 32),
@@ -45,7 +49,7 @@ class _OnboardingScreen4SoloState extends State<OnboardingScreen4Solo> {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.1),
+                        color: const Color(0xFFFFFFFF).withOpacity(0.1),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -56,6 +60,7 @@ class _OnboardingScreen4SoloState extends State<OnboardingScreen4Solo> {
                     ),
                   ),
                   const SizedBox(width: 24),
+
                   // Progress Bar (~80% filled)
                   Expanded(
                     child: LayoutBuilder(
@@ -87,6 +92,7 @@ class _OnboardingScreen4SoloState extends State<OnboardingScreen4Solo> {
 
             const SizedBox(height: 40),
 
+            // --- HEADER TEXT ---
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24.0),
               child: Column(
@@ -96,7 +102,7 @@ class _OnboardingScreen4SoloState extends State<OnboardingScreen4Solo> {
                     "What do you want to achieve financially?",
                     style: TextStyle(
                       color: Colors.white,
-                      fontFamily: "Helvetica Neue",
+                      fontFamily: "Geist",
                       fontSize: 32,
                       fontWeight: FontWeight.w700,
                       height: 1.0,
@@ -106,8 +112,8 @@ class _OnboardingScreen4SoloState extends State<OnboardingScreen4Solo> {
                   Text(
                     "Select all that apply:",
                     style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.7),
-                      fontFamily: "Helvetica Neue",
+                      color: const Color(0xFFFFFFFF).withOpacity(0.7),
+                      fontFamily: "Geist",
                       fontSize: 12,
                       fontWeight: FontWeight.w400,
                     ),
@@ -118,6 +124,7 @@ class _OnboardingScreen4SoloState extends State<OnboardingScreen4Solo> {
 
             const SizedBox(height: 46),
 
+            // --- MULTI-SELECT OPTIONS ---
             Expanded(
               child: ListView.separated(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -131,6 +138,7 @@ class _OnboardingScreen4SoloState extends State<OnboardingScreen4Solo> {
               ),
             ),
 
+            // --- BOTTOM BUTTONS ---
             Container(
               width: double.infinity,
               height: 160,
@@ -148,8 +156,13 @@ class _OnboardingScreen4SoloState extends State<OnboardingScreen4Solo> {
                     height: 46,
                     child: ElevatedButton(
                       onPressed: () {
-                        // TODO: Navigate to next screen or home
-                        debugPrint("Selected Solo Goals: $_selectedOptions");
+                        // Navigate to Question 5
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => OnboardingScreenQuestion5(),
+                          ),
+                        );
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.white,
@@ -164,19 +177,28 @@ class _OnboardingScreen4SoloState extends State<OnboardingScreen4Solo> {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
-                          fontFamily: "Helvetica Neue",
+                          fontFamily: "Geist",
                         ),
                       ),
                     ),
                   ),
                   const SizedBox(height: 16),
                   GestureDetector(
-                    onTap: () {},
+                    onTap: () {
+                      // Skip -> Go straight to Home (Bypassing Question 5)
+                      Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const HomeScreen(),
+                        ),
+                        (route) => false,
+                      );
+                    },
                     child: const Text(
                       "Skip Personalisation",
                       style: TextStyle(
                         color: Colors.white70,
-                        fontFamily: "Helvetica Neue",
+                        fontFamily: "Geist",
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                       ),
@@ -210,7 +232,7 @@ class _OnboardingScreen4SoloState extends State<OnboardingScreen4Solo> {
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: Colors.white,
-              fontFamily: "Helvetica Neue",
+              fontFamily: "Geist",
               fontSize: 16,
               fontWeight: FontWeight.w500,
             ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screen_2.dart';
+import 'screen_question_5.dart'; // Import for Skip Logic
 
 class OnboardingScreen1 extends StatefulWidget {
   const OnboardingScreen1({super.key});
@@ -9,7 +10,6 @@ class OnboardingScreen1 extends StatefulWidget {
 }
 
 class _OnboardingScreen1State extends State<OnboardingScreen1> {
-  // 0 = None, 1 = Just me, 2 = Me and my partner
   int _selectedOption = 0;
 
   @override
@@ -19,7 +19,7 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
       body: SafeArea(
         child: Column(
           children: [
-            // --- TOP BAR ---
+            // ... (Top Bar and Content remain the same) ...
             const SizedBox(height: 10),
             Padding(
               padding: const EdgeInsets.only(left: 16, right: 32),
@@ -33,7 +33,7 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFFFFF).withValues(alpha: .1),
+                        color: const Color(0xFFFFFFFF).withOpacity(0.1),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -44,7 +44,6 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
                     ),
                   ),
                   const SizedBox(width: 24),
-                  // Progress Bar (Step 1)
                   Expanded(
                     child: LayoutBuilder(
                       builder: (context, constraints) {
@@ -75,10 +74,9 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
 
             const SizedBox(height: 40),
 
-            // --- QUESTION TEXT ---
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 24.0),
-              child: Text(
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+              child: const Text(
                 "Are you managing finances with a partner?",
                 style: TextStyle(
                   color: Colors.white,
@@ -92,7 +90,6 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
 
             const SizedBox(height: 40),
 
-            // --- SELECTION BUTTONS ---
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24.0),
               child: Column(
@@ -125,7 +122,6 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
                     child: ElevatedButton(
                       onPressed: () {
                         if (_selectedOption != 0) {
-                          // PASS DATA: Passing _selectedOption to Screen 2
                           Navigator.push(
                             context,
                             MaterialPageRoute(
@@ -160,8 +156,18 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
                     ),
                   ),
                   const SizedBox(height: 16),
+
+                  // UPDATED SKIP BUTTON
                   GestureDetector(
-                    onTap: () {}, // Handle Skip
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) =>
+                              const OnboardingScreenQuestion5(),
+                        ),
+                      );
+                    },
                     child: const Text(
                       "Skip Personalisation",
                       style: TextStyle(
