@@ -30,14 +30,6 @@ flutter:
     - assets/
 
   fonts:
-    - family: Helvetica Neue
-      fonts:
-        - asset: fonts/HelveticaNeueBold.otf
-          weight: 700
-        - asset: fonts/HelveticaNeueMedium.otf
-          weight: 500
-        - asset: fonts/HelveticaNeueRegular.otf
-          weight: 400
     - family: Geist
       fonts:
         - asset: fonts/Geist-Bold.ttf

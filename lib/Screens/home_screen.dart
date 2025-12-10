@@ -794,10 +794,10 @@ class IncomeCard extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Column(
+              const Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Text(
                     'Income',
                     style: TextStyle(
@@ -908,7 +908,7 @@ class BudgetSection extends StatelessWidget {
                   fontFamily: "Helvetica Neue",
                 ),
               ),
-              Icon(Icons.more_vert, color: Colors.white.withOpacity(0.6)),
+              Icon(Icons.more_vert, color: Colors.white.withValues(alpha: 0.6)),
             ],
           ),
           const SizedBox(height: 24),
@@ -933,9 +933,9 @@ class BudgetSection extends StatelessWidget {
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: Colors.white10),
                     ),
-                    child: Row(
+                    child: const Row(
                       mainAxisSize: MainAxisSize.min,
-                      children: const [
+                      children: [
                         Text(
                           "April",
                           style: TextStyle(
@@ -1122,7 +1122,7 @@ class BudgetCategoryTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFF1E1E20),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withOpacity(0.05)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
       ),
       child: Column(
         children: [

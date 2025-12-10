@@ -12,7 +12,6 @@ class AppTypography {
     fontFamily: _fontFamily,
     fontWeight: FontWeight.bold,
     fontSize: 40,
-    height: 22 / 40, // lineHeight / fontSize
     letterSpacing: 0.026 * 40, // 2.6% of fontSize
   );
 
@@ -20,7 +19,6 @@ class AppTypography {
     fontFamily: _fontFamily,
     fontWeight: FontWeight.bold,
     fontSize: 32,
-    height: 22 / 32,
     letterSpacing: 0,
   );
 
@@ -28,7 +26,6 @@ class AppTypography {
     fontFamily: _fontFamily,
     fontWeight: FontWeight.bold,
     fontSize: 22,
-    height: 22 / 22,
     letterSpacing: 0,
   );
 
@@ -37,23 +34,20 @@ class AppTypography {
     fontFamily: _fontFamily,
     fontWeight: FontWeight.w500,
     fontSize: 26,
-    height: 28 / 26,
     letterSpacing: 0.02 * 26, // 2% of fontSize
   );
 
   static const TextStyle heading2 = TextStyle(
     fontFamily: _fontFamily,
     fontWeight: FontWeight.w500,
-    fontSize: 22,
-    height: 22 / 22,
     letterSpacing: 0,
+    fontSize: 22,
   );
 
   static const TextStyle heading3 = TextStyle(
     fontFamily: _fontFamily,
     fontWeight: FontWeight.w500,
     fontSize: 20,
-    height: 22 / 20,
     letterSpacing: 0,
   );
 
@@ -62,7 +56,6 @@ class AppTypography {
     fontFamily: _fontFamily,
     fontWeight: FontWeight.w500,
     fontSize: 16,
-    height: 22 / 16,
     letterSpacing: 0.02 * 16, // 2% of fontSize
   );
 
@@ -70,7 +63,6 @@ class AppTypography {
     fontFamily: _fontFamily,
     fontWeight: FontWeight.w500,
     fontSize: 14,
-    height: 22 / 14,
     letterSpacing: 0,
   );
 
@@ -78,7 +70,6 @@ class AppTypography {
     fontFamily: _fontFamily,
     fontWeight: FontWeight.w500,
     fontSize: 12,
-    height: 22 / 12,
     letterSpacing: 0,
   );
 
@@ -95,7 +86,6 @@ class AppTypography {
     fontFamily: _fontFamily,
     fontWeight: FontWeight.w500,
     fontSize: 10,
-    height: 22 / 10,
     letterSpacing: 0.05 * 10, // 5% of fontSize
   );
 
@@ -104,7 +94,6 @@ class AppTypography {
     fontFamily: _fontFamily,
     fontWeight: FontWeight.w400,
     fontSize: 14,
-    height: 22 / 14,
     letterSpacing: 0,
   );
 
@@ -112,7 +101,6 @@ class AppTypography {
     fontFamily: _fontFamily,
     fontWeight: FontWeight.w400,
     fontSize: 16,
-    height: 22 / 16,
     letterSpacing: 0,
   );
 }

@@ -33,7 +33,7 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFFFFF).withOpacity(0.1),
+                        color: const Color(0xFFFFFFFF).withValues(alpha: .1),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -76,9 +76,9 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
             const SizedBox(height: 40),
 
             // --- QUESTION TEXT ---
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0),
-              child: const Text(
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24.0),
+              child: Text(
                 "Are you managing finances with a partner?",
                 style: TextStyle(
                   color: Colors.white,
