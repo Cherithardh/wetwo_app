@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:math';
 import '../services/finance_service.dart';
+import 'settings/settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -717,7 +718,15 @@ class TopHeaderBar extends StatelessWidget {
               letterSpacing: 26 * 0.02,
             ),
           ),
-          _CircleIconButton(icon: Icons.person_outline, onTap: () {}),
+          _CircleIconButton(
+            icon: Icons.person_outline,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => SettingsScreen()),
+              );
+            },
+          ),
         ],
       ),
     );
