@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'screen_5_invite_partner.dart'; // Import Screen 5
+import 'screen_5_invite_partner.dart';
+import 'screen_question_5.dart'; // Import for Skip Logic
 
 class OnboardingScreen4Partner extends StatefulWidget {
   const OnboardingScreen4Partner({super.key});
@@ -11,7 +12,6 @@ class OnboardingScreen4Partner extends StatefulWidget {
 
 class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
   final Set<String> _selectedOptions = {};
-
   final List<String> _options = [
     "Buy a home",
     "Go for a Vacation",
@@ -36,7 +36,6 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
       body: SafeArea(
         child: Column(
           children: [
-            // --- TOP BAR ---
             const SizedBox(height: 10),
             Padding(
               padding: const EdgeInsets.only(left: 16, right: 32),
@@ -59,21 +58,18 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
                     ),
                   ),
                   const SizedBox(width: 24),
-
-                  // Progress Bar (~80% filled)
                   Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        return Container(
-                          height: 3,
-                          decoration: BoxDecoration(
-                            color: Colors.grey[800],
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                          child: Align(
-                            alignment: Alignment.centerLeft,
+                    child: Container(
+                      height: 3,
+                      decoration: BoxDecoration(
+                        color: Colors.grey[800],
+                        borderRadius: BorderRadius.circular(30),
+                      ),
+                      child: Row(
+                        children: [
+                          FractionallySizedBox(
+                            widthFactor: 0.8,
                             child: Container(
-                              width: constraints.maxWidth * 0.8,
                               height: 3,
                               decoration: BoxDecoration(
                                 color: Colors.white,
@@ -81,17 +77,15 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
                               ),
                             ),
                           ),
-                        );
-                      },
+                        ],
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
-
             const SizedBox(height: 40),
-
-            // --- HEADER TEXT ---
+            // ... (Content) ...
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24.0),
               child: Column(
@@ -101,7 +95,7 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
                     "What do you and your partner want to achieve financially?",
                     style: TextStyle(
                       color: Colors.white,
-                      fontFamily: "Geist",
+                      fontFamily: "Helvetica Neue",
                       fontSize: 32,
                       fontWeight: FontWeight.w700,
                       height: 1.0,
@@ -112,7 +106,7 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
                     "Select all that apply:",
                     style: TextStyle(
                       color: const Color(0xFFFFFFFF).withOpacity(0.7),
-                      fontFamily: "Geist",
+                      fontFamily: "Helvetica Neue",
                       fontSize: 12,
                       fontWeight: FontWeight.w400,
                     ),
@@ -120,10 +114,7 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
                 ],
               ),
             ),
-
             const SizedBox(height: 32),
-
-            // --- OPTIONS LIST ---
             Expanded(
               child: ListView.separated(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -136,8 +127,6 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
                 },
               ),
             ),
-
-            // --- BOTTOM BUTTONS ---
             Container(
               width: double.infinity,
               height: 160,
@@ -155,7 +144,6 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
                     height: 46,
                     child: ElevatedButton(
                       onPressed: () {
-                        // PARTNER FLOW: Go to Screen 5 (Invite)
                         Navigator.push(
                           context,
                           MaterialPageRoute(
@@ -183,16 +171,15 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
                     ),
                   ),
                   const SizedBox(height: 16),
+
+                  // UPDATED SKIP BUTTON
                   GestureDetector(
                     onTap: () {
-                      // Skip -> Go to Screen 5 or Home?
-                      // Typically skipping personalization still asks to invite partner,
-                      // or goes straight to Screen 5.
                       Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (context) =>
-                              const OnboardingScreen5InvitePartner(),
+                              const OnboardingScreenQuestion5(),
                         ),
                       );
                     },
@@ -215,6 +202,7 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
     );
   }
 
+  // ... (Option button helper remains the same) ...
   Widget _buildOptionButton(String text, bool isSelected) {
     return GestureDetector(
       onTap: () => _toggleSelection(text),

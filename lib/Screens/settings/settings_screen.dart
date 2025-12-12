@@ -1,24 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../onboarding/screen_1.dart'; // Navigate here on "Logout"
+import '../onboarding/screen_1.dart';
 
-// --- IMPORTS FOR SUB-SCREENS ---
+// --- IMPORTS FOR ALL SUB-SCREENS ---
 import 'personal_info_screen.dart';
 import 'security_screen.dart';
 import 'partner_permissions_screen.dart';
 import 'manage_budgets_screen.dart';
-// Note: Notifications & Categories screens are commented out for now
-// import 'notifications_screen.dart';
-// import 'manage_categories_screen.dart';
+import 'manage_categories_screen.dart';
+import 'widgets/rate_us_dialog.dart';
+import 'about_screen.dart'; // NEW IMPORT
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
   Future<void> _logout(BuildContext context) async {
-    // 1. Sign out from Supabase
     await Supabase.instance.client.auth.signOut();
-
-    // 2. Navigate back to Onboarding (Simulating a reset/logout)
     if (context.mounted) {
       Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(builder: (context) => const OnboardingScreen1()),
@@ -51,7 +48,7 @@ class SettingsScreen extends StatelessWidget {
                         width: 40,
                         height: 40,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF30303B), // Light Navy Blue
+                          color: const Color(0xFF30303B),
                           shape: BoxShape.circle,
                           border: Border.all(
                             color: Colors.white.withOpacity(0.2),
@@ -132,17 +129,13 @@ class SettingsScreen extends StatelessWidget {
                     // 2. App Preferences
                     _buildSectionHeader("App Preferences"),
                     _buildSettingsGroup([
-                      // STATIC: Notifications (No navigation yet)
                       _buildOption(
                         icon: Icons.notifications_none_outlined,
                         label: "Notifications",
                         onTap: () {
-                          // TODO: Connect to Notifications Screen later
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
-                              content: Text(
-                                "Notifications settings coming soon!",
-                              ),
+                              content: Text("Notifications coming soon!"),
                             ),
                           );
                         },
@@ -159,15 +152,15 @@ class SettingsScreen extends StatelessWidget {
                           );
                         },
                       ),
-                      // STATIC: Manage Categories (No navigation yet)
                       _buildOption(
                         icon: Icons.category_outlined,
                         label: "Manage Categories",
                         onTap: () {
-                          // TODO: Connect to Categories Screen later
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text("Category management coming soon!"),
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const ManageCategoriesScreen(),
                             ),
                           );
                         },
@@ -183,29 +176,34 @@ class SettingsScreen extends StatelessWidget {
                       _buildOption(
                         icon: Icons.help_outline,
                         label: "Help Center",
-                        onTap: () {
-                          // TODO: Help Center Screen
-                        },
+                        onTap: () {},
                       ),
                       _buildOption(
                         icon: Icons.mail_outline,
                         label: "Give Feedback",
-                        onTap: () {
-                          // TODO: Feedback Screen
-                        },
+                        onTap: () {},
                       ),
                       _buildOption(
                         icon: Icons.star_border,
                         label: "Rate Us",
                         onTap: () {
-                          // TODO: Rate Us
+                          showDialog(
+                            context: context,
+                            builder: (context) => const RateUsDialog(),
+                          );
                         },
                       ),
+                      // LINKED TO ABOUT SCREEN
                       _buildOption(
                         icon: Icons.info_outline,
                         label: "About WeTwo",
                         onTap: () {
-                          // TODO: About Page
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const AboutScreen(),
+                            ),
+                          );
                         },
                         isLast: true,
                       ),
@@ -235,7 +233,7 @@ class SettingsScreen extends StatelessWidget {
                                   Icons.logout,
                                   color: Color(0xFFFF6134),
                                   size: 24,
-                                ), // Turkish Orange
+                                ),
                                 const SizedBox(width: 16),
                                 const Text(
                                   "Log Out",
@@ -335,7 +333,6 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ],
             ),
-            // Separator Line (except for last item)
             if (!isLast)
               Container(
                 margin: const EdgeInsets.only(top: 12),
