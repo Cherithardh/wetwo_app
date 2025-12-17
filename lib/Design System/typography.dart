@@ -34,14 +34,14 @@ class AppTypography {
     fontFamily: _fontFamily,
     fontWeight: FontWeight.w500,
     fontSize: 26,
-    letterSpacing: 0.02 * 26, // 2% of fontSize
+    letterSpacing: 0,
   );
 
   static const TextStyle heading2 = TextStyle(
     fontFamily: _fontFamily,
     fontWeight: FontWeight.w500,
-    letterSpacing: 0,
     fontSize: 22,
+    letterSpacing: 0,
   );
 
   static const TextStyle heading3 = TextStyle(
@@ -56,7 +56,7 @@ class AppTypography {
     fontFamily: _fontFamily,
     fontWeight: FontWeight.w500,
     fontSize: 16,
-    letterSpacing: 0.02 * 16, // 2% of fontSize
+    letterSpacing: 0,
   );
 
   static const TextStyle label2 = TextStyle(
