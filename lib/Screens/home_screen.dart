@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'dart:math';
 import '../services/finance_service.dart';
 import 'settings/settings_screen.dart';
+import '../Profile/profile_screen.dart';
+import '../Design System/colors.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -16,10 +18,8 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    // Initialize controller. Note: We don't pass dummy data anymore
-    // because it fetches from Supabase automatically.
     controller = SafeToSpendController(
-      totalBalance: 0, // Will be updated by loadData()
+      totalBalance: 0,
       reservedSavings: 8000,
       emergencyBuffer: 2000,
       spendingLimitGoal: 20000,
@@ -56,17 +56,17 @@ class _HomeScreenState extends State<HomeScreen> {
     final double spendingCardHeight = max(110.0, screenWidth * 0.16);
 
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: AppColors.background, // Use AppColors
       resizeToAvoidBottomInset: false,
       body: SafeArea(
         child: AnimatedBuilder(
-          // Wrap the whole body in AnimatedBuilder to react to loading state
           animation: controller,
           builder: (context, _) {
-            // Loading State Handling
             if (controller.isLoading) {
               return const Center(
-                child: CircularProgressIndicator(color: Color(0xFFFF6B47)),
+                child: CircularProgressIndicator(
+                  color: AppColors.turkishOrange,
+                ),
               );
             }
 
@@ -89,14 +89,13 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            // Header to Title Gap (32px)
                             const SizedBox(height: 32),
 
                             // Title
                             const Text(
                               'Monthly Pocket',
                               style: TextStyle(
-                                color: Colors.white,
+                                color: AppColors.primaryText,
                                 fontFamily: "Geist",
                                 fontSize: 32,
                                 fontWeight: FontWeight.w700,
@@ -105,28 +104,26 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                             ),
 
-                            // Title to Label Gap (20px)
                             const SizedBox(height: 20),
 
                             // Label
                             const Text(
                               'Total Balance',
                               style: TextStyle(
-                                color: Color(0xFF9B9B9B),
+                                color: AppColors.davysGrey,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
                                 fontFamily: "Geist",
                               ),
                             ),
 
-                            // Label to Amount Gap (5px)
                             const SizedBox(height: 5),
 
-                            // Big Amount (Fetched from Supabase)
+                            // Big Amount
                             Text(
                               '₹${_formatRupee(controller.totalBalance)}',
                               style: const TextStyle(
-                                color: Colors.white,
+                                color: AppColors.primaryText,
                                 fontFamily: "Geist",
                                 fontSize: 40,
                                 fontWeight: FontWeight.w700,
@@ -135,7 +132,6 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                             ),
 
-                            // Amount to Cards Gap (11px)
                             const SizedBox(height: 11),
 
                             // --- INCOME & EXPENSE LAYOUT ---
@@ -151,7 +147,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                     top: 0,
                                     child: IncomeCard(
                                       height: incomeCardHeight,
-                                      // TODO: Fetch this from Supabase too if needed
                                       amountText: '₹24,000',
                                       imageAsset: 'assets/income_bg.png',
                                       onTap: () {},
@@ -170,7 +165,6 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                             ),
 
-                            // Cards to Safe/Bills Gap (28px)
                             const SizedBox(height: 28),
 
                             // --- SAFE TO SPEND & BILLS ROW ---
@@ -210,7 +204,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         const SizedBox(height: 12),
                                         SizedBox(
                                           width: double.infinity,
-                                          height: 56, // Carousel Height
+                                          height: 56,
                                           child: ListView.separated(
                                             controller: _billsScrollController,
                                             scrollDirection: Axis.horizontal,
@@ -234,12 +228,10 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                             ),
 
-                            // Gap: Bills to Budget (28px)
                             const SizedBox(height: 28),
 
                             const BudgetSection(),
 
-                            // Gap: Budget to Transactions (20px)
                             const SizedBox(height: 20),
 
                             const RecentTransactionsSection(),
@@ -258,7 +250,6 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () async {
-          // Add a new bill (Async to Supabase)
           final newBill = Bill(
             name: "New Bill",
             dueDate: DateTime.now().add(const Duration(days: 3)),
@@ -268,7 +259,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
           await controller.addNewBill(newBill);
 
-          // Scroll to end
           if (_billsScrollController.hasClients) {
             _billsScrollController.animateTo(
               _billsScrollController.position.maxScrollExtent,
@@ -277,7 +267,7 @@ class _HomeScreenState extends State<HomeScreen> {
             );
           }
         },
-        backgroundColor: const Color(0xFFFF6B47),
+        backgroundColor: AppColors.turkishOrange,
         child: const Icon(Icons.add),
       ),
     );
@@ -289,7 +279,6 @@ class _HomeScreenState extends State<HomeScreen> {
 // ---------------------------------------------------------------------------
 
 class SafeToSpendController extends ChangeNotifier {
-  // Ensure 'FinanceService' is imported correctly at the top
   final FinanceService _service = FinanceService();
 
   double totalBalance = 0;
@@ -310,19 +299,14 @@ class SafeToSpendController extends ChangeNotifier {
     loadData();
   }
 
-  // NEW: Fetch all data from Supabase
   Future<void> loadData() async {
     isLoading = true;
     notifyListeners();
 
     try {
-      // 1. Fetch Income
       totalBalance = await _service.getMonthlyIncome();
-
-      // 2. Fetch Bills
       final billsData = await _service.getBills();
 
-      // Convert DB map to your Bill object
       bills = billsData.map((data) {
         return Bill(
           name: data['name'],
@@ -339,18 +323,11 @@ class SafeToSpendController extends ChangeNotifier {
     }
   }
 
-  // NEW: Add Bill to Supabase
   Future<void> addNewBill(Bill bill) async {
-    await _service.addBill(
-      bill.name,
-      bill.amount,
-      bill.dueDate.day,
-      "receipt", // Default icon string for now
-    );
+    await _service.addBill(bill.name, bill.amount, bill.dueDate.day, "receipt");
     await loadData();
   }
 
-  // Helper: Map string from DB to IconData
   IconData _getIconFromDbString(String? iconName) {
     switch (iconName) {
       case 'netflix':
@@ -368,7 +345,6 @@ class SafeToSpendController extends ChangeNotifier {
     }
   }
 
-  // Helper: Calculate next due date from a day number
   DateTime _getNextDueDate(int day) {
     final now = DateTime.now();
     if (now.day > day) {
@@ -399,7 +375,7 @@ class SafeToSpendController extends ChangeNotifier {
 }
 
 // ---------------------------------------------------------------------------
-// MODELS & UI HELPERS (Unchanged from Previous Pixel Perfect Code)
+// MODELS & UI HELPERS
 // ---------------------------------------------------------------------------
 
 class Bill {
@@ -477,7 +453,7 @@ class SafeToSpendGauge extends StatelessWidget {
           child: Text(
             'Safe to Spend',
             style: TextStyle(
-              color: Color(0xFF9B9B9B),
+              color: AppColors.davysGrey,
               fontSize: 14,
               fontFamily: 'Geist',
               fontWeight: FontWeight.w500,
@@ -509,7 +485,7 @@ class SafeToSpendGauge extends StatelessWidget {
               Text(
                 '₹${_formatMoney(value)}',
                 style: const TextStyle(
-                  color: Colors.white,
+                  color: AppColors.primaryText,
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
                   fontFamily: 'Geist',
@@ -571,7 +547,7 @@ class _SafeGaugePainter extends CustomPainter {
     );
 
     final progressPaint = Paint()
-      ..color = Colors.white
+      ..color = AppColors.primaryText
       ..style = PaintingStyle.stroke
       ..strokeWidth = stroke
       ..strokeCap = StrokeCap.round;
@@ -593,7 +569,7 @@ class _SafeGaugePainter extends CustomPainter {
     final py = center.dy + pointerRadius * sin(pointerAngle);
 
     final pointerPaint = Paint()
-      ..color = Colors.white
+      ..color = AppColors.primaryText
       ..style = PaintingStyle.fill;
     final path = Path();
     const pointerSize = 5.5;
@@ -628,7 +604,7 @@ class UpcomingBillPill extends StatelessWidget {
         width: 121,
         height: 56,
         decoration: BoxDecoration(
-          color: const Color(0xFF1E1E20),
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(30),
         ),
         child: Stack(
@@ -706,11 +682,21 @@ class TopHeaderBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _CircleIconButton(icon: Icons.menu, onTap: () {}),
+          // 1. SETTINGS BUTTON (Top Left)
+          _CircleIconButton(
+            icon: Icons.settings_outlined, // Changed to Settings Icon
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const SettingsScreen()),
+              );
+            },
+          ),
+
           Text(
             "Hello, $username!",
             style: const TextStyle(
-              color: Colors.white,
+              color: AppColors.primaryText,
               fontFamily: "Geist",
               fontSize: 26,
               fontWeight: FontWeight.w500,
@@ -718,12 +704,14 @@ class TopHeaderBar extends StatelessWidget {
               letterSpacing: 26 * 0.02,
             ),
           ),
+
+          // 2. PROFILE BUTTON (Top Right)
           _CircleIconButton(
             icon: Icons.person_outline,
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => SettingsScreen()),
+                MaterialPageRoute(builder: (context) => const ProfileScreen()),
               );
             },
           ),
@@ -747,11 +735,11 @@ class _CircleIconButton extends StatelessWidget {
         height: 44,
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: const Color(0xFF30303B),
+          color: AppColors.lightNavyBlue,
           borderRadius: BorderRadius.circular(100),
           border: Border.all(color: const Color(0x33FFFFFF), width: 1),
         ),
-        child: Icon(icon, color: Colors.white, size: 24),
+        child: Icon(icon, color: AppColors.primaryText, size: 24),
       ),
     );
   }
@@ -810,7 +798,7 @@ class IncomeCard extends StatelessWidget {
                   Text(
                     'Income',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: AppColors.primaryText,
                       fontFamily: "Geist",
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
@@ -823,7 +811,7 @@ class IncomeCard extends StatelessWidget {
               Text(
                 amountText,
                 style: const TextStyle(
-                  color: Colors.white,
+                  color: AppColors.primaryText,
                   fontFamily: "Geist",
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
@@ -852,7 +840,7 @@ class SpendingCard extends StatelessWidget {
       height: height,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: const Color(0xFFFF6B47),
+        color: AppColors.turkishOrange,
         borderRadius: BorderRadius.circular(18),
         boxShadow: const [
           BoxShadow(
@@ -868,7 +856,7 @@ class SpendingCard extends StatelessWidget {
           const Text(
             'Spending',
             style: TextStyle(
-              color: Colors.white,
+              color: AppColors.primaryText,
               fontFamily: "Geist",
               fontSize: 16,
               fontWeight: FontWeight.w500,
@@ -879,7 +867,7 @@ class SpendingCard extends StatelessWidget {
           Text(
             amountText,
             style: const TextStyle(
-              color: Colors.white,
+              color: AppColors.primaryText,
               fontSize: 22,
               fontWeight: FontWeight.w800,
             ),
@@ -911,7 +899,7 @@ class BudgetSection extends StatelessWidget {
               const Text(
                 'Your Budget',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: AppColors.primaryText,
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
                   fontFamily: "Geist",
@@ -948,7 +936,7 @@ class BudgetSection extends StatelessWidget {
                         Text(
                           "April",
                           style: TextStyle(
-                            color: Color(0xFF9B9B9B),
+                            color: AppColors.davysGrey,
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
                           ),
@@ -957,7 +945,7 @@ class BudgetSection extends StatelessWidget {
                         Icon(
                           Icons.chevron_right,
                           size: 16,
-                          color: Color(0xFF9B9B9B),
+                          color: AppColors.davysGrey,
                         ),
                       ],
                     ),
@@ -1025,7 +1013,7 @@ class BudgetGauge extends StatelessWidget {
                 Text(
                   '${(percent * 100).round()}%',
                   style: const TextStyle(
-                    color: Color(0xFF9B9B9B),
+                    color: AppColors.davysGrey,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
@@ -1034,7 +1022,7 @@ class BudgetGauge extends StatelessWidget {
                 Text(
                   '₹${_formatMoney(spent)}',
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: AppColors.primaryText,
                     fontSize: 26,
                     fontWeight: FontWeight.w700,
                     fontFamily: "Geist",
@@ -1129,7 +1117,7 @@ class BudgetCategoryTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFF1E1E20),
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
       ),
@@ -1146,7 +1134,7 @@ class BudgetCategoryTile extends StatelessWidget {
               Text(
                 name,
                 style: const TextStyle(
-                  color: Colors.white,
+                  color: AppColors.primaryText,
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
                 ),
@@ -1158,7 +1146,7 @@ class BudgetCategoryTile extends StatelessWidget {
                     TextSpan(
                       text: _formatK(spent),
                       style: const TextStyle(
-                        color: Colors.white,
+                        color: AppColors.primaryText,
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                       ),
@@ -1270,7 +1258,7 @@ class RecentTransactionsSection extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.primaryText,
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(

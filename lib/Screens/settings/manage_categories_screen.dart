@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../theme/app_colors.dart'; // Import the design system
+import '../../Design System/colors.dart';
 
 // ==============================================================================
 // 1. MAIN MENU: MANAGE CATEGORIES
@@ -33,16 +33,16 @@ class ManageCategoriesScreen extends StatelessWidget {
                         width: 40,
                         height: 40,
                         decoration: BoxDecoration(
-                          color: AppColors.navButton, // UPDATED
+                          color: AppColors.lightNavyBlue, // UPDATED
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: AppColors.white20,
+                            color: const Color(0x33FFFFFF),
                             width: 1,
                           ), // UPDATED
                         ),
                         child: const Icon(
                           Icons.chevron_left,
-                          color: AppColors.white,
+                          color: AppColors.cloudWhite,
                           size: 24,
                         ),
                       ),
@@ -50,7 +50,7 @@ class ManageCategoriesScreen extends StatelessWidget {
                     const Text(
                       "Manage Categories",
                       style: TextStyle(
-                        color: AppColors.white,
+                        color: AppColors.cloudWhite,
                         fontFamily: "Helvetica Neue",
                         fontSize: 22,
                         fontWeight: FontWeight.w500,
@@ -67,7 +67,7 @@ class ManageCategoriesScreen extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: AppColors.darkGreyCard, // UPDATED
+                    color: AppColors.darkGrey, // UPDATED
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Column(
@@ -90,7 +90,7 @@ class ManageCategoriesScreen extends StatelessWidget {
                       const SizedBox(height: 16),
                       const Divider(
                         height: 1,
-                        color: AppColors.white10,
+                        color: const Color(0x1AFFFFFF),
                       ), // UPDATED
                       const SizedBox(height: 16),
 
@@ -134,7 +134,7 @@ class ManageCategoriesScreen extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(icon, color: AppColors.white, size: 24),
+              Icon(icon, color: AppColors.cloudWhite, size: 24),
               const SizedBox(width: 16),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -142,7 +142,7 @@ class ManageCategoriesScreen extends StatelessWidget {
                   Text(
                     label,
                     style: const TextStyle(
-                      color: AppColors.white,
+                      color: AppColors.cloudWhite,
                       fontFamily: "Geist",
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
@@ -153,7 +153,7 @@ class ManageCategoriesScreen extends StatelessWidget {
                     Text(
                       subLabel,
                       style: const TextStyle(
-                        color: AppColors.white50, // UPDATED
+                        color: AppColors.lightPurple, // UPDATED
                         fontFamily: "Helvetica Neue",
                         fontSize: 12,
                       ),
@@ -200,17 +200,17 @@ class _EditCategoriesScreenState extends State<EditCategoriesScreen> {
     {
       "name": "Shopping",
       "icon": Icons.shopping_bag_outlined,
-      "color": AppColors.catAmber,
+      "color": const Color(0xFFFFB300),
     },
     {
       "name": "Groceries",
       "icon": Icons.local_grocery_store_outlined,
-      "color": AppColors.catLightGreen,
+      "color": AppColors.green,
     },
     {
       "name": "Petrol",
       "icon": Icons.local_gas_station_outlined,
-      "color": AppColors.catGrey,
+      "color": AppColors.davysGrey,
     },
   ];
 
@@ -227,7 +227,7 @@ class _EditCategoriesScreenState extends State<EditCategoriesScreen> {
       if (mounted)
         _showToast(
           "'${result['name']}' category added!",
-          AppColors.successGreen,
+          AppColors.green,
         );
     }
   }
@@ -243,7 +243,7 @@ class _EditCategoriesScreenState extends State<EditCategoriesScreen> {
     if (result == 'delete') {
       setState(() => _categories.removeAt(index));
       if (mounted)
-        _showToast("'${category['name']}' deleted", AppColors.errorRed);
+        _showToast("'${category['name']}' deleted", AppColors.red);
     }
   }
 
@@ -277,16 +277,16 @@ class _EditCategoriesScreenState extends State<EditCategoriesScreen> {
                           width: 40,
                           height: 40,
                           decoration: BoxDecoration(
-                            color: AppColors.navButton,
+                            color: AppColors.lightNavyBlue,
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: AppColors.white20,
+                              color: const Color(0x33FFFFFF),
                               width: 1,
                             ),
                           ),
                           child: const Icon(
                             Icons.chevron_left,
-                            color: AppColors.white,
+                            color: AppColors.cloudWhite,
                             size: 24,
                           ),
                         ),
@@ -295,7 +295,7 @@ class _EditCategoriesScreenState extends State<EditCategoriesScreen> {
                       const Text(
                         "Edit Categories",
                         style: TextStyle(
-                          color: AppColors.white,
+                          color: AppColors.cloudWhite,
                           fontFamily: "Helvetica Neue",
                           fontSize: 22,
                           fontWeight: FontWeight.w500,
@@ -322,7 +322,7 @@ class _EditCategoriesScreenState extends State<EditCategoriesScreen> {
                             ),
                             child: Icon(
                               cat['icon'],
-                              color: AppColors.white,
+                              color: AppColors.cloudWhite,
                               size: 22,
                             ),
                           ),
@@ -331,7 +331,7 @@ class _EditCategoriesScreenState extends State<EditCategoriesScreen> {
                             child: Text(
                               cat['name'],
                               style: const TextStyle(
-                                color: AppColors.white,
+                                color: AppColors.cloudWhite,
                                 fontFamily: "Geist",
                                 fontSize: 16,
                                 fontWeight: FontWeight.w500,
@@ -346,14 +346,14 @@ class _EditCategoriesScreenState extends State<EditCategoriesScreen> {
                                 vertical: 6,
                               ),
                               decoration: BoxDecoration(
-                                color: AppColors.darkGreyCard,
+                                color: AppColors.darkGrey,
                                 borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: AppColors.white10),
+                                border: Border.all(color: const Color(0x1AFFFFFF)),
                               ),
                               child: const Text(
                                 "Edit",
                                 style: TextStyle(
-                                  color: AppColors.white70,
+                                  color: AppColors.alabaster,
                                   fontSize: 12,
                                   fontFamily: "Geist",
                                   fontWeight: FontWeight.w500,
@@ -379,18 +379,18 @@ class _EditCategoriesScreenState extends State<EditCategoriesScreen> {
                     width: 180,
                     height: 46,
                     decoration: BoxDecoration(
-                      color: AppColors.white,
+                      color: AppColors.cloudWhite,
                       borderRadius: BorderRadius.circular(30),
                     ),
                     child: const Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.add, color: AppColors.pureBlack, size: 18),
+                        Icon(Icons.add, color: AppColors.onyx, size: 18),
                         SizedBox(width: 8),
                         Text(
                           "Add New Category",
                           style: TextStyle(
-                            color: AppColors.pureBlack,
+                            color: AppColors.onyx,
                             fontFamily: "Geist",
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
@@ -418,7 +418,7 @@ class _AddCategorySheet extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: const BoxDecoration(
-        color: AppColors.sheetBg,
+        color: AppColors.alabaster,
         borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
       ), // UPDATED
       child: Column(
@@ -431,7 +431,7 @@ class _AddCategorySheet extends StatelessWidget {
               const Text(
                 "Add Category",
                 style: TextStyle(
-                  color: AppColors.pureBlack,
+                  color: AppColors.onyx,
                   fontFamily: "Geist",
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
@@ -439,7 +439,7 @@ class _AddCategorySheet extends StatelessWidget {
               ),
               GestureDetector(
                 onTap: () => Navigator.pop(context),
-                child: const Icon(Icons.close, color: AppColors.pureBlack),
+                child: const Icon(Icons.close, color: AppColors.onyx),
               ),
             ],
           ),
@@ -448,7 +448,7 @@ class _AddCategorySheet extends StatelessWidget {
             "Name",
             child: const Text(
               "Childcare",
-              style: TextStyle(color: AppColors.greyText, fontSize: 16),
+              style: TextStyle(color: AppColors.davysGrey, fontSize: 16),
             ),
           ),
           const SizedBox(height: 16),
@@ -481,7 +481,7 @@ class _AddCategorySheet extends StatelessWidget {
                   child: const Text(
                     "Cancel",
                     style: TextStyle(
-                      color: AppColors.pureBlack,
+                      color: AppColors.onyx,
                       fontFamily: "Geist",
                     ),
                   ),
@@ -496,13 +496,13 @@ class _AddCategorySheet extends StatelessWidget {
                     "color": AppColors.turkishOrange,
                   }),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.pureBlack,
+                    backgroundColor: AppColors.onyx,
                     padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
                   child: const Text(
                     "Add Category",
                     style: TextStyle(
-                      color: AppColors.white,
+                      color: AppColors.cloudWhite,
                       fontFamily: "Geist",
                     ),
                   ),
@@ -524,7 +524,7 @@ class _AddCategorySheet extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.cloudWhite,
         borderRadius: BorderRadius.circular(30),
       ),
       child: Row(
@@ -535,7 +535,7 @@ class _AddCategorySheet extends StatelessWidget {
             style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w500,
-              color: AppColors.pureBlack,
+              color: AppColors.onyx,
             ),
           ),
           child,
@@ -553,7 +553,7 @@ class _EditCategorySheet extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: const BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.cloudWhite,
         borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
       ),
       child: Column(
@@ -566,7 +566,7 @@ class _EditCategorySheet extends StatelessWidget {
               const Text(
                 "Edit Categories",
                 style: TextStyle(
-                  color: AppColors.pureBlack,
+                  color: AppColors.onyx,
                   fontFamily: "Geist",
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
@@ -574,7 +574,7 @@ class _EditCategorySheet extends StatelessWidget {
               ),
               GestureDetector(
                 onTap: () => Navigator.pop(context),
-                child: const Icon(Icons.close, color: AppColors.pureBlack),
+                child: const Icon(Icons.close, color: AppColors.onyx),
               ),
             ],
           ),
@@ -583,7 +583,7 @@ class _EditCategorySheet extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: AppColors.greyText.withOpacity(0.3)),
+              border: Border.all(color: AppColors.davysGrey.withOpacity(0.3)),
             ),
             child: Row(
               children: [
@@ -595,7 +595,7 @@ class _EditCategorySheet extends StatelessWidget {
                   ),
                   child: Icon(
                     category['icon'],
-                    color: AppColors.white,
+                    color: AppColors.cloudWhite,
                     size: 20,
                   ),
                 ),
@@ -603,7 +603,7 @@ class _EditCategorySheet extends StatelessWidget {
                 Text(
                   category['name'],
                   style: const TextStyle(
-                    color: AppColors.pureBlack,
+                    color: AppColors.onyx,
                     fontFamily: "Geist",
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
@@ -621,7 +621,7 @@ class _EditCategorySheet extends StatelessWidget {
                 Text(
                   "Delete Category",
                   style: TextStyle(
-                    color: AppColors.pureBlack,
+                    color: AppColors.onyx,
                     fontFamily: "Geist",
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
@@ -643,13 +643,13 @@ class _EditCategorySheet extends StatelessWidget {
                 child: OutlinedButton(
                   onPressed: () => Navigator.pop(context),
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: AppColors.greyText),
+                    side: const BorderSide(color: AppColors.davysGrey),
                     padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
                   child: const Text(
                     "Cancel",
                     style: TextStyle(
-                      color: AppColors.pureBlack,
+                      color: AppColors.onyx,
                       fontFamily: "Geist",
                     ),
                   ),
@@ -660,13 +660,13 @@ class _EditCategorySheet extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: () => Navigator.pop(context),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.pureBlack,
+                    backgroundColor: AppColors.onyx,
                     padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
                   child: const Text(
                     "Save Changes",
                     style: TextStyle(
-                      color: AppColors.white,
+                      color: AppColors.cloudWhite,
                       fontFamily: "Geist",
                     ),
                   ),
@@ -696,19 +696,19 @@ class _SmartCategorizeScreenState extends State<SmartCategorizeScreen> {
     {
       "name": "Netflix",
       "icon": Icons.movie_creation_outlined,
-      "color": AppColors.catRed,
+      "color": AppColors.red,
       "category": "Entertainment",
     },
     {
       "name": "Swiggy",
       "icon": Icons.delivery_dining,
-      "color": AppColors.catOrange,
+      "color": AppColors.turkishOrange,
       "category": "Food",
     },
     {
       "name": "McDonald’s",
       "icon": Icons.fastfood,
-      "color": AppColors.catAmber,
+      "color": const Color(0xFFFFB300),
       "category": "Food",
     },
   ];
@@ -739,7 +739,7 @@ class _SmartCategorizeScreenState extends State<SmartCategorizeScreen> {
       setState(() {
         if (result == 'delete') {
           _merchants.removeAt(index);
-          _showToast("Merchant deleted", AppColors.errorRed);
+          _showToast("Merchant deleted", AppColors.red);
         } else {
           _merchants[index] = result as Map<String, dynamic>;
           _showToast("Merchant updated", AppColors.purple);
@@ -778,16 +778,16 @@ class _SmartCategorizeScreenState extends State<SmartCategorizeScreen> {
                           width: 40,
                           height: 40,
                           decoration: BoxDecoration(
-                            color: AppColors.navButton,
+                            color: AppColors.lightNavyBlue,
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: AppColors.white20,
+                              color: const Color(0x33FFFFFF),
                               width: 1,
                             ),
                           ),
                           child: const Icon(
                             Icons.chevron_left,
-                            color: AppColors.white,
+                            color: AppColors.cloudWhite,
                             size: 24,
                           ),
                         ),
@@ -796,7 +796,7 @@ class _SmartCategorizeScreenState extends State<SmartCategorizeScreen> {
                       const Text(
                         "Smart Categorize",
                         style: TextStyle(
-                          color: AppColors.white,
+                          color: AppColors.cloudWhite,
                           fontFamily: "Helvetica Neue",
                           fontSize: 22,
                           fontWeight: FontWeight.w500,
@@ -825,7 +825,7 @@ class _SmartCategorizeScreenState extends State<SmartCategorizeScreen> {
                             child: Text(
                               merchant['name'],
                               style: const TextStyle(
-                                color: AppColors.white,
+                                color: AppColors.cloudWhite,
                                 fontFamily: "Geist",
                                 fontSize: 16,
                                 fontWeight: FontWeight.w400,
@@ -836,7 +836,7 @@ class _SmartCategorizeScreenState extends State<SmartCategorizeScreen> {
                             padding: EdgeInsets.symmetric(horizontal: 12.0),
                             child: Icon(
                               Icons.arrow_right_alt,
-                              color: AppColors.greyText,
+                              color: AppColors.davysGrey,
                               size: 20,
                             ),
                           ),
@@ -845,7 +845,7 @@ class _SmartCategorizeScreenState extends State<SmartCategorizeScreen> {
                               merchant['category'],
                               textAlign: TextAlign.right,
                               style: const TextStyle(
-                                color: AppColors.white,
+                                color: AppColors.cloudWhite,
                                 fontFamily: "Geist",
                                 fontSize: 16,
                                 fontWeight: FontWeight.w400,
@@ -861,13 +861,13 @@ class _SmartCategorizeScreenState extends State<SmartCategorizeScreen> {
                                 vertical: 6,
                               ),
                               decoration: BoxDecoration(
-                                color: AppColors.darkGreyCard,
+                                color: AppColors.darkGrey,
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: const Text(
                                 "Edit",
                                 style: TextStyle(
-                                  color: AppColors.white70,
+                                  color: AppColors.alabaster,
                                   fontSize: 12,
                                   fontFamily: "Geist",
                                   fontWeight: FontWeight.w500,
@@ -893,18 +893,18 @@ class _SmartCategorizeScreenState extends State<SmartCategorizeScreen> {
                     width: 200,
                     height: 46,
                     decoration: BoxDecoration(
-                      color: AppColors.white,
+                      color: AppColors.cloudWhite,
                       borderRadius: BorderRadius.circular(30),
                     ),
                     child: const Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.add, color: AppColors.pureBlack, size: 20),
+                        Icon(Icons.add, color: AppColors.onyx, size: 20),
                         SizedBox(width: 8),
                         Text(
                           "Add New Merchant",
                           style: TextStyle(
-                            color: AppColors.pureBlack,
+                            color: AppColors.onyx,
                             fontFamily: "Geist",
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
@@ -940,7 +940,7 @@ class _AddMerchantSheetState extends State<_AddMerchantSheet> {
     return Container(
       padding: EdgeInsets.fromLTRB(20, 24, 20, 40 + bottomPadding),
       decoration: const BoxDecoration(
-        color: AppColors.sheetBg,
+        color: AppColors.alabaster,
         borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
       ),
       child: Column(
@@ -953,7 +953,7 @@ class _AddMerchantSheetState extends State<_AddMerchantSheet> {
               const Text(
                 "Add Merchant - Category",
                 style: TextStyle(
-                  color: AppColors.pureBlack,
+                  color: AppColors.onyx,
                   fontFamily: "Geist",
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
@@ -961,7 +961,7 @@ class _AddMerchantSheetState extends State<_AddMerchantSheet> {
               ),
               GestureDetector(
                 onTap: () => Navigator.pop(context),
-                child: const Icon(Icons.close, color: AppColors.pureBlack),
+                child: const Icon(Icons.close, color: AppColors.onyx),
               ),
             ],
           ),
@@ -981,13 +981,13 @@ class _AddMerchantSheetState extends State<_AddMerchantSheet> {
                   onPressed: () => Navigator.pop(context),
                   style: OutlinedButton.styleFrom(
                     side: BorderSide.none,
-                    backgroundColor: AppColors.white,
+                    backgroundColor: AppColors.cloudWhite,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                   ),
                   child: const Text(
                     "Cancel",
                     style: TextStyle(
-                      color: AppColors.pureBlack,
+                      color: AppColors.onyx,
                       fontFamily: "Geist",
                       fontWeight: FontWeight.w500,
                     ),
@@ -1007,13 +1007,13 @@ class _AddMerchantSheetState extends State<_AddMerchantSheet> {
                       });
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.pureBlack,
+                    backgroundColor: AppColors.onyx,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                   ),
                   child: const Text(
                     "Add Merchant",
                     style: TextStyle(
-                      color: AppColors.white,
+                      color: AppColors.cloudWhite,
                       fontFamily: "Geist",
                       fontWeight: FontWeight.w500,
                     ),
@@ -1035,7 +1035,7 @@ class _AddMerchantSheetState extends State<_AddMerchantSheet> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.cloudWhite,
         borderRadius: BorderRadius.circular(30),
       ),
       child: Row(
@@ -1045,7 +1045,7 @@ class _AddMerchantSheetState extends State<_AddMerchantSheet> {
             style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
-              color: AppColors.pureBlack,
+              color: AppColors.onyx,
             ),
           ),
           const SizedBox(width: 10),
@@ -1056,9 +1056,9 @@ class _AddMerchantSheetState extends State<_AddMerchantSheet> {
               decoration: InputDecoration(
                 hintText: hint,
                 border: InputBorder.none,
-                hintStyle: const TextStyle(color: AppColors.greyText),
+                hintStyle: const TextStyle(color: AppColors.davysGrey),
               ),
-              style: const TextStyle(color: AppColors.pureBlack, fontSize: 16),
+              style: const TextStyle(color: AppColors.onyx, fontSize: 16),
             ),
           ),
         ],
@@ -1074,7 +1074,7 @@ class _AddMerchantSheetState extends State<_AddMerchantSheet> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.cloudWhite,
         borderRadius: BorderRadius.circular(30),
       ),
       child: Row(
@@ -1085,7 +1085,7 @@ class _AddMerchantSheetState extends State<_AddMerchantSheet> {
             style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
-              color: AppColors.pureBlack,
+              color: AppColors.onyx,
             ),
           ),
           Container(
@@ -1100,10 +1100,10 @@ class _AddMerchantSheetState extends State<_AddMerchantSheet> {
               dropdownColor: Colors.grey[700],
               icon: const Icon(
                 Icons.keyboard_arrow_down,
-                color: AppColors.white,
+                color: AppColors.cloudWhite,
               ),
               style: const TextStyle(
-                color: AppColors.white,
+                color: AppColors.cloudWhite,
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
@@ -1146,7 +1146,7 @@ class _EditMerchantSheetState extends State<_EditMerchantSheet> {
     return Container(
       padding: EdgeInsets.fromLTRB(20, 24, 20, 40 + bottomPadding),
       decoration: const BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.cloudWhite,
         borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
       ),
       child: Column(
@@ -1159,7 +1159,7 @@ class _EditMerchantSheetState extends State<_EditMerchantSheet> {
               const Text(
                 "Edit Merchant",
                 style: TextStyle(
-                  color: AppColors.pureBlack,
+                  color: AppColors.onyx,
                   fontFamily: "Geist",
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
@@ -1167,7 +1167,7 @@ class _EditMerchantSheetState extends State<_EditMerchantSheet> {
               ),
               GestureDetector(
                 onTap: () => Navigator.pop(context),
-                child: const Icon(Icons.close, color: AppColors.pureBlack),
+                child: const Icon(Icons.close, color: AppColors.onyx),
               ),
             ],
           ),
@@ -1186,7 +1186,7 @@ class _EditMerchantSheetState extends State<_EditMerchantSheet> {
                 child: OutlinedButton(
                   onPressed: () => Navigator.pop(context, 'delete'),
                   style: OutlinedButton.styleFrom(
-                    backgroundColor: AppColors.white,
+                    backgroundColor: AppColors.cloudWhite,
                     side: BorderSide.none,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                   ),
@@ -1196,7 +1196,7 @@ class _EditMerchantSheetState extends State<_EditMerchantSheet> {
                       Text(
                         "Delete",
                         style: TextStyle(
-                          color: AppColors.pureBlack,
+                          color: AppColors.onyx,
                           fontFamily: "Geist",
                           fontWeight: FontWeight.w500,
                         ),
@@ -1221,13 +1221,13 @@ class _EditMerchantSheetState extends State<_EditMerchantSheet> {
                     "color": widget.merchant['color'],
                   }),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.pureBlack,
+                    backgroundColor: AppColors.onyx,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                   ),
                   child: const Text(
                     "Save Changes",
                     style: TextStyle(
-                      color: AppColors.white,
+                      color: AppColors.cloudWhite,
                       fontFamily: "Geist",
                       fontWeight: FontWeight.w500,
                     ),
@@ -1245,7 +1245,7 @@ class _EditMerchantSheetState extends State<_EditMerchantSheet> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.greyText.withOpacity(0.3)),
+        border: Border.all(color: AppColors.davysGrey.withOpacity(0.3)),
         borderRadius: BorderRadius.circular(30),
       ),
       child: Row(
@@ -1255,7 +1255,7 @@ class _EditMerchantSheetState extends State<_EditMerchantSheet> {
             style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
-              color: AppColors.pureBlack,
+              color: AppColors.onyx,
             ),
           ),
           const SizedBox(width: 10),
@@ -1264,7 +1264,7 @@ class _EditMerchantSheetState extends State<_EditMerchantSheet> {
               controller: controller,
               textAlign: TextAlign.right,
               decoration: const InputDecoration(border: InputBorder.none),
-              style: const TextStyle(color: AppColors.pureBlack, fontSize: 16),
+              style: const TextStyle(color: AppColors.onyx, fontSize: 16),
             ),
           ),
         ],
@@ -1280,7 +1280,7 @@ class _EditMerchantSheetState extends State<_EditMerchantSheet> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.greyText.withOpacity(0.3)),
+        border: Border.all(color: AppColors.davysGrey.withOpacity(0.3)),
         borderRadius: BorderRadius.circular(30),
       ),
       child: Row(
@@ -1291,7 +1291,7 @@ class _EditMerchantSheetState extends State<_EditMerchantSheet> {
             style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
-              color: AppColors.pureBlack,
+              color: AppColors.onyx,
             ),
           ),
           Container(
@@ -1306,10 +1306,10 @@ class _EditMerchantSheetState extends State<_EditMerchantSheet> {
               dropdownColor: Colors.grey[700],
               icon: const Icon(
                 Icons.keyboard_arrow_down,
-                color: AppColors.white,
+                color: AppColors.cloudWhite,
               ),
               style: const TextStyle(
-                color: AppColors.white,
+                color: AppColors.cloudWhite,
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),

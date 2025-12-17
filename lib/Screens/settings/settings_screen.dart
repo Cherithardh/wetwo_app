@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../Design System/colors.dart';
 import '../onboarding/screen_1.dart';
 
-// --- IMPORTS FOR ALL SUB-SCREENS ---
+// --- IMPORTS FOR SUB-SCREENS ---
 import 'personal_info_screen.dart';
 import 'security_screen.dart';
 import 'partner_permissions_screen.dart';
 import 'manage_budgets_screen.dart';
 import 'manage_categories_screen.dart';
+import 'give_feedback_screen.dart'; // NEW IMPORT
+import 'about_screen.dart';
 import 'widgets/rate_us_dialog.dart';
-import 'about_screen.dart'; // NEW IMPORT
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -27,7 +29,7 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: AppColors.onyx, // Semantic: background
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
@@ -48,16 +50,16 @@ class SettingsScreen extends StatelessWidget {
                         width: 40,
                         height: 40,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF30303B),
+                          color: AppColors.lightNavyBlue,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: Colors.white.withOpacity(0.2),
+                            color: AppColors.cloudWhite.withOpacity(0.2),
                             width: 1,
                           ),
                         ),
                         child: const Icon(
                           Icons.chevron_left,
-                          color: Colors.white,
+                          color: AppColors.cloudWhite,
                           size: 24,
                         ),
                       ),
@@ -66,7 +68,7 @@ class SettingsScreen extends StatelessWidget {
                     const Text(
                       "Settings",
                       style: TextStyle(
-                        color: Colors.white,
+                        color: AppColors.cloudWhite,
                         fontFamily: "Helvetica Neue",
                         fontSize: 22,
                         fontWeight: FontWeight.w500,
@@ -85,6 +87,7 @@ class SettingsScreen extends StatelessWidget {
                     _buildSectionHeader("Account"),
                     _buildSettingsGroup([
                       _buildOption(
+                        context,
                         icon: Icons.person_outline,
                         label: "Personal Information",
                         onTap: () {
@@ -97,6 +100,7 @@ class SettingsScreen extends StatelessWidget {
                         },
                       ),
                       _buildOption(
+                        context,
                         icon: Icons.shield_outlined,
                         label: "Security",
                         onTap: () {
@@ -109,6 +113,7 @@ class SettingsScreen extends StatelessWidget {
                         },
                       ),
                       _buildOption(
+                        context,
                         icon: Icons.supervised_user_circle_outlined,
                         label: "Partner Permissions",
                         onTap: () {
@@ -130,6 +135,7 @@ class SettingsScreen extends StatelessWidget {
                     _buildSectionHeader("App Preferences"),
                     _buildSettingsGroup([
                       _buildOption(
+                        context,
                         icon: Icons.notifications_none_outlined,
                         label: "Notifications",
                         onTap: () {
@@ -141,6 +147,7 @@ class SettingsScreen extends StatelessWidget {
                         },
                       ),
                       _buildOption(
+                        context,
                         icon: Icons.account_balance_wallet_outlined,
                         label: "Manage Budgets",
                         onTap: () {
@@ -153,6 +160,7 @@ class SettingsScreen extends StatelessWidget {
                         },
                       ),
                       _buildOption(
+                        context,
                         icon: Icons.category_outlined,
                         label: "Manage Categories",
                         onTap: () {
@@ -174,16 +182,26 @@ class SettingsScreen extends StatelessWidget {
                     _buildSectionHeader("Support & About"),
                     _buildSettingsGroup([
                       _buildOption(
+                        context,
                         icon: Icons.help_outline,
                         label: "Help Center",
                         onTap: () {},
                       ),
                       _buildOption(
+                        context,
                         icon: Icons.mail_outline,
                         label: "Give Feedback",
-                        onTap: () {},
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const GiveFeedbackScreen(),
+                            ),
+                          );
+                        },
                       ),
                       _buildOption(
+                        context,
                         icon: Icons.star_border,
                         label: "Rate Us",
                         onTap: () {
@@ -193,8 +211,8 @@ class SettingsScreen extends StatelessWidget {
                           );
                         },
                       ),
-                      // LINKED TO ABOUT SCREEN
                       _buildOption(
+                        context,
                         icon: Icons.info_outline,
                         label: "About WeTwo",
                         onTap: () {
@@ -221,24 +239,24 @@ class SettingsScreen extends StatelessWidget {
                           horizontal: 20,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF1E1E20),
+                          color: AppColors.darkGrey, // Semantic: surface
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Row(
+                            const Row(
                               children: [
-                                const Icon(
+                                Icon(
                                   Icons.logout,
-                                  color: Color(0xFFFF6134),
+                                  color: AppColors.turkishOrange,
                                   size: 24,
                                 ),
-                                const SizedBox(width: 16),
-                                const Text(
+                                SizedBox(width: 16),
+                                Text(
                                   "Log Out",
                                   style: TextStyle(
-                                    color: Color(0xFFFF6134),
+                                    color: AppColors.turkishOrange,
                                     fontFamily: "Geist",
                                     fontSize: 14,
                                     fontWeight: FontWeight.w400,
@@ -248,7 +266,7 @@ class SettingsScreen extends StatelessWidget {
                             ),
                             const Icon(
                               Icons.chevron_right,
-                              color: Color(0xFFFF6134),
+                              color: AppColors.turkishOrange,
                               size: 20,
                             ),
                           ],
@@ -275,7 +293,7 @@ class SettingsScreen extends StatelessWidget {
       child: Text(
         title,
         style: TextStyle(
-          color: Colors.white.withOpacity(0.5),
+          color: AppColors.cloudWhite.withOpacity(0.5),
           fontFamily: "Geist",
           fontSize: 16,
           fontWeight: FontWeight.w500,
@@ -288,7 +306,7 @@ class SettingsScreen extends StatelessWidget {
   Widget _buildSettingsGroup(List<Widget> children) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF1E1E20),
+        color: AppColors.darkGrey, // Semantic: surface
         borderRadius: BorderRadius.circular(20),
       ),
       padding: const EdgeInsets.fromLTRB(20, 16, 16, 16),
@@ -296,7 +314,8 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildOption({
+  Widget _buildOption(
+    BuildContext context, {
     required IconData icon,
     required String label,
     required VoidCallback onTap,
@@ -313,12 +332,12 @@ class SettingsScreen extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Icon(icon, color: Colors.white, size: 24),
+                    Icon(icon, color: AppColors.cloudWhite, size: 24),
                     const SizedBox(width: 16),
                     Text(
                       label,
                       style: const TextStyle(
-                        color: Colors.white,
+                        color: AppColors.cloudWhite,
                         fontFamily: "Geist",
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
@@ -328,7 +347,7 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 const Icon(
                   Icons.chevron_right,
-                  color: Color(0xFFFF6134),
+                  color: AppColors.turkishOrange,
                   size: 20,
                 ),
               ],
@@ -337,7 +356,7 @@ class SettingsScreen extends StatelessWidget {
               Container(
                 margin: const EdgeInsets.only(top: 12),
                 height: 1,
-                color: Colors.white.withOpacity(0.1),
+                color: AppColors.cloudWhite.withOpacity(0.1),
               ),
           ],
         ),
