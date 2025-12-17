@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screen_7_connected.dart'; // Import Screen 7 to navigate there
+import 'package:wetwo_app/Design System/colors.dart';
 
 class OnboardingScreen6InviteMethods extends StatefulWidget {
   const OnboardingScreen6InviteMethods({super.key});
@@ -19,7 +20,7 @@ class _OnboardingScreen6InviteMethodsState
 
   // Placeholder colors for the card carousel (you can replace these with images later)
   final List<Color> _cards = [
-    const Color(0xFFFFFFFF), // White
+    AppColors.cloudWhite, // White
     const Color(0xFFE0E0E0), // Light Grey
     const Color(0xFFBDBDBD), // Darker Grey
   ];

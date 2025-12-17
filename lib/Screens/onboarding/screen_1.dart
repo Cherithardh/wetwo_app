@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'screen_2.dart';
 import 'screen_question_5.dart'; // Import for Skip Logic
+import 'package:wetwo_app/Design System/colors.dart';
 
 class OnboardingScreen1 extends StatefulWidget {
   const OnboardingScreen1({super.key});
@@ -33,7 +34,7 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFFFFF).withOpacity(0.1),
+                        color: AppColors.cloudWhite.withOpacity(0.1),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -109,9 +110,9 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
               height: 160,
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
               decoration: const BoxDecoration(
-                color: Color(0xFF010101),
+                color: AppColors.onyx,
                 border: Border(
-                  top: BorderSide(color: Color(0xFF1E1E20), width: 1),
+                  top: BorderSide(color: AppColors.darkGrey, width: 1),
                 ),
               ),
               child: Column(

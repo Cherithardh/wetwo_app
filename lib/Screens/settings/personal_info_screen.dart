@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:wetwo_app/Design System/colors.dart';
 
 class PersonalInfoScreen extends StatefulWidget {
   const PersonalInfoScreen({super.key});
@@ -86,7 +87,7 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
               // --- GROUP 1: Take & Choose Photo ---
               Container(
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1E1E20), // Dark Grey Group Background
+                  color: AppColors.darkGrey, // Dark Grey Group Background
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Column(
@@ -122,14 +123,14 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
               // --- GROUP 2: Delete Photo ---
               Container(
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1E1E20),
+                  color: AppColors.darkGrey,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: _buildOverlayOption(
                   icon: Icons.delete_outline,
                   label: "Delete Photo",
-                  textColor: const Color(0xFFFF6134), // Turkish Orange/Red
-                  iconColor: const Color(0xFFFF6134),
+                  textColor: AppColors.turkishOrange, // Turkish Orange/Red
+                  iconColor: AppColors.turkishOrange,
                   onTap: () {
                     // TODO: Delete Logic
                     Navigator.pop(context);
@@ -196,7 +197,7 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
                               width: 40,
                               height: 40,
                               decoration: BoxDecoration(
-                                color: const Color(0xFF30303B),
+                                color: AppColors.lightNavyBlue,
                                 shape: BoxShape.circle,
                                 border: Border.all(
                                   color: Colors.white.withOpacity(0.2),

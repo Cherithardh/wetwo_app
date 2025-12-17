@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'screen_6_invite_methods.dart'; // To Invite Methods
 import 'screen_question_5.dart'; // UPDATED: To Referral Question
+import 'package:wetwo_app/Design System/colors.dart';
 
 class OnboardingScreen5InvitePartner extends StatelessWidget {
   const OnboardingScreen5InvitePartner({super.key});
@@ -24,7 +25,7 @@ class OnboardingScreen5InvitePartner extends StatelessWidget {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFFFFF).withOpacity(0.1),
+                        color: AppColors.cloudWhite.withOpacity(0.1),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -89,7 +90,7 @@ class OnboardingScreen5InvitePartner extends StatelessWidget {
                           "Managing your finances is so much easier (and much more fun) together. Invite your partner to share the journey, see the big picture and turn your biggest dreams into a reality",
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            color: const Color(0xFFFFFFFF).withOpacity(0.76),
+                            color: AppColors.cloudWhite.withOpacity(0.76),
                             fontFamily: "Geist",
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
@@ -109,9 +110,9 @@ class OnboardingScreen5InvitePartner extends StatelessWidget {
               height: 160,
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
               decoration: const BoxDecoration(
-                color: Color(0xFF010101),
+                color: AppColors.onyx,
                 border: Border(
-                  top: BorderSide(color: Color(0xFF1E1E20), width: 1),
+                  top: BorderSide(color: AppColors.darkGrey, width: 1),
                 ),
               ),
               child: Column(

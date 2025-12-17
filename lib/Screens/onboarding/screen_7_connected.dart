@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screen_question_5.dart'; // Import Question 5
+import 'package:wetwo_app/Design System/colors.dart';
 // import '../home_screen.dart'; // No longer needed here directly
 
 class OnboardingScreen7Connected extends StatelessWidget {
@@ -29,7 +30,7 @@ class OnboardingScreen7Connected extends StatelessWidget {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFFFFF).withOpacity(0.1),
+                        color: AppColors.cloudWhite.withOpacity(0.1),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -97,7 +98,7 @@ class OnboardingScreen7Connected extends StatelessWidget {
                           "Managing money together just got easier. Track spending, save for what matters, and build the future you both dream of",
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            color: const Color(0xFFFFFFFF).withOpacity(0.76),
+                            color: AppColors.cloudWhite.withOpacity(0.76),
                             fontFamily: "Geist",
                             fontSize: 14,
                             fontWeight: FontWeight.w400,
@@ -117,9 +118,9 @@ class OnboardingScreen7Connected extends StatelessWidget {
               height: 106,
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
               decoration: const BoxDecoration(
-                color: Color(0xFF010101),
+                color: AppColors.onyx,
                 border: Border(
-                  top: BorderSide(color: Color(0xFF1E1E20), width: 1),
+                  top: BorderSide(color: AppColors.darkGrey, width: 1),
                 ),
               ),
               child: Column(

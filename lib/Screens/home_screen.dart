@@ -624,7 +624,7 @@ class UpcomingBillPill extends StatelessWidget {
                   child: Icon(
                     bill.icon,
                     size: 20,
-                    color: const Color(0xFFFCF3EC),
+                    color: AppColors.fadeWhite,
                   ),
                 ),
               ),
@@ -641,7 +641,7 @@ class UpcomingBillPill extends StatelessWidget {
                   Text(
                     bill.name,
                     style: const TextStyle(
-                      color: Color(0xFFFCF3EC),
+                      color: AppColors.fadeWhite,
                       fontFamily: "Geist",
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
@@ -652,7 +652,7 @@ class UpcomingBillPill extends StatelessWidget {
                   Text(
                     '${bill.dueDate.day} ${_monthName(bill.dueDate.month)}',
                     style: TextStyle(
-                      color: const Color(0xFFFCF3EC).withOpacity(0.5),
+                      color: AppColors.fadeWhite.withOpacity(0.5),
                       fontFamily: "Geist",
                       fontSize: 10,
                       fontWeight: FontWeight.w500,
@@ -1117,7 +1117,11 @@ class BudgetCategoryTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
+<<<<<<< Updated upstream
         color: AppColors.surface,
+=======
+        color: AppColors.darkGrey,
+>>>>>>> Stashed changes
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
       ),

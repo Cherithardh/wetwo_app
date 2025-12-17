@@ -9,8 +9,8 @@ import 'security_screen.dart';
 import 'partner_permissions_screen.dart';
 import 'manage_budgets_screen.dart';
 import 'manage_categories_screen.dart';
-import 'give_feedback_screen.dart'; // NEW IMPORT
 import 'about_screen.dart';
+import 'give_feedback_screen.dart'; // NEW IMPORT
 import 'widgets/rate_us_dialog.dart';
 
 class SettingsScreen extends StatelessWidget {

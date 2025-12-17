@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'screen_4.dart';
 import 'screen_4_solo.dart';
 import 'screen_question_5.dart'; // Import for Skip Logic
+import 'package:wetwo_app/Design System/colors.dart';
 
 class OnboardingScreen3 extends StatefulWidget {
   final int userType;
@@ -48,7 +49,7 @@ class _OnboardingScreen3State extends State<OnboardingScreen3> {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFFFFF).withOpacity(0.1),
+                        color: AppColors.cloudWhite.withOpacity(0.1),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -106,7 +107,7 @@ class _OnboardingScreen3State extends State<OnboardingScreen3> {
                   Text(
                     "Select all that apply:",
                     style: TextStyle(
-                      color: const Color(0xFFFFFFFF).withOpacity(0.7),
+                      color: AppColors.cloudWhite.withOpacity(0.7),
                       fontFamily: "Geist",
                       fontSize: 12,
                       fontWeight: FontWeight.w400,
@@ -133,9 +134,9 @@ class _OnboardingScreen3State extends State<OnboardingScreen3> {
               height: 160,
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
               decoration: const BoxDecoration(
-                color: Color(0xFF010101),
+                color: AppColors.onyx,
                 border: Border(
-                  top: BorderSide(color: Color(0xFF1E1E20), width: 1),
+                  top: BorderSide(color: AppColors.darkGrey, width: 1),
                 ),
               ),
               child: Column(

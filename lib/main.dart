@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wetwo_app/Screens/main_screen.dart';
+import 'package:wetwo_app/repositories/bills_repository.dart';
+import 'package:wetwo_app/repositories/goals_repository.dart';
 import 'Screens/onboarding/screen_1.dart';
 
 Future<void> main() async {
@@ -21,11 +25,21 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Expense Tracker',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData.dark().copyWith(scaffoldBackgroundColor: Colors.black),
-      home: const OnboardingScreen1(),
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<BillsRepository>(
+          create: (context) => MockBillRepository(),
+        ),
+        RepositoryProvider<GoalsRepository>(
+          create: (context) => MockGoalsRepository(),
+        ),
+      ],
+      child: MaterialApp(
+        title: 'Expense Tracker',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData.dark().copyWith(scaffoldBackgroundColor: Colors.black),
+        home: const MainScreen(),
+      ),
     );
   }
 }

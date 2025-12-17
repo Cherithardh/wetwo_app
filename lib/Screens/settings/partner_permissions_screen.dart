@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wetwo_app/Design System/colors.dart';
 
 class PartnerPermissionsScreen extends StatefulWidget {
   const PartnerPermissionsScreen({super.key});
@@ -44,7 +45,7 @@ class _PartnerPermissionsScreenState extends State<PartnerPermissionsScreen> {
                         width: 40,
                         height: 40,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF30303B), // Light Navy Blue
+                          color: AppColors.lightNavyBlue, // Light Navy Blue
                           shape: BoxShape.circle,
                           border: Border.all(
                             color: Colors.white.withOpacity(0.2),
@@ -188,7 +189,7 @@ class _PartnerPermissionsScreenState extends State<PartnerPermissionsScreen> {
                                   onChanged: (val) =>
                                       setState(() => _isFullTransparency = val),
                                   activeColor: Colors.white,
-                                  activeTrackColor: const Color(0xFFFF6134),
+                                  activeTrackColor: AppColors.turkishOrange,
                                   inactiveThumbColor: Colors.white,
                                   inactiveTrackColor: Colors.grey[800],
                                 ),
@@ -214,8 +215,8 @@ class _PartnerPermissionsScreenState extends State<PartnerPermissionsScreen> {
                                 horizontal: 20,
                                 vertical: 8,
                               ),
-                              iconColor: const Color(0xFFFF6134),
-                              collapsedIconColor: const Color(0xFFFF6134),
+                              iconColor: AppColors.turkishOrange,
+                              collapsedIconColor: AppColors.turkishOrange,
                               title: Row(
                                 children: [
                                   const Icon(
@@ -334,14 +335,14 @@ class _PartnerPermissionsScreenState extends State<PartnerPermissionsScreen> {
                               children: [
                                 const Icon(
                                   Icons.person_remove_outlined,
-                                  color: Color(0xFFFF6134),
+                                  color: AppColors.turkishOrange,
                                   size: 24,
                                 ),
                                 const SizedBox(width: 16),
                                 const Text(
                                   "Unlink Partner",
                                   style: TextStyle(
-                                    color: Color(0xFFFF6134), // Turkish Orange
+                                    color: AppColors.turkishOrange, // Turkish Orange
                                     fontFamily: "Geist",
                                     fontSize: 14,
                                     fontWeight: FontWeight.w400,
@@ -351,7 +352,7 @@ class _PartnerPermissionsScreenState extends State<PartnerPermissionsScreen> {
                             ),
                             const Icon(
                               Icons.chevron_right,
-                              color: Color(0xFFFF6134),
+                              color: AppColors.turkishOrange,
                               size: 20,
                             ),
                           ],
@@ -399,7 +400,7 @@ class _PartnerPermissionsScreenState extends State<PartnerPermissionsScreen> {
             value: value,
             onChanged: onChanged,
             activeColor: Colors.white,
-            activeTrackColor: const Color(0xFFFF6134),
+            activeTrackColor: AppColors.turkishOrange,
             inactiveThumbColor: Colors.white,
             inactiveTrackColor: Colors.grey[800],
           ),
@@ -435,7 +436,7 @@ class _PartnerPermissionsScreenState extends State<PartnerPermissionsScreen> {
             },
             child: const Text(
               "Unlink",
-              style: TextStyle(color: Color(0xFFFF6134)),
+              style: TextStyle(color: AppColors.turkishOrange),
             ),
           ),
         ],

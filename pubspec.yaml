@@ -41,6 +41,11 @@ dependencies:
   
   # Backend (Required for Supabase integration)
   supabase_flutter: ^2.8.0
+  equatable: ^2.0.7
+  provider: ^6.1.5+1
+  fl_chart: ^1.1.1
+  intl: ^0.20.2
+  http: ^1.6.0
 
 dev_dependencies:
   flutter_test:
@@ -69,6 +74,7 @@ flutter:
     - assets/icons/
     # This line includes the new folder where you saved the invite partner image
     - assets/images/ 
+    - assets/ 
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:wetwo_app/Design System/colors.dart';
 
 class SecurityScreen extends StatefulWidget {
   const SecurityScreen({super.key});
@@ -59,7 +60,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
                         width: 40,
                         height: 40,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF30303B), // Light Navy Blue
+                          color: AppColors.lightNavyBlue, // Light Navy Blue
                           shape: BoxShape.circle,
                           border: Border.all(
                             color: Colors.white.withOpacity(0.2),
@@ -125,7 +126,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
                               ),
                               const Icon(
                                 Icons.chevron_right,
-                                color: Color(0xFFFF6134),
+                                color: AppColors.turkishOrange,
                                 size: 16,
                               ),
                             ],
@@ -230,7 +231,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
                       TextSpan(
                         text: " ${device['status']}",
                         style: const TextStyle(
-                          color: Color(0xFFFF6134), // Orange for current device
+                          color: AppColors.turkishOrange, // Orange for current device
                           fontFamily: "Geist",
                           fontSize: 14,
                         ),
@@ -308,7 +309,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
             value: value,
             onChanged: onChanged,
             activeColor: Colors.white,
-            activeTrackColor: const Color(0xFFFF6134), // Turkish Orange
+            activeTrackColor: AppColors.turkishOrange, // Turkish Orange
             inactiveThumbColor: Colors.white,
             inactiveTrackColor: Colors.grey[800],
           ),
@@ -344,7 +345,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
                 ),
               ],
             ),
-            const Icon(Icons.chevron_right, color: Color(0xFFFF6134), size: 20),
+            const Icon(Icons.chevron_right, color: AppColors.turkishOrange, size: 20),
           ],
         ),
       ),
