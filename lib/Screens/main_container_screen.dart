@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../Design System/colors.dart';
 import 'menu/menu_screen.dart';
-// import 'home/home_screen.dart'; // IMPORT YOUR EXISTING HOME SCREEN HERE
+import 'home_screen.dart';
 
 class MainContainerScreen extends StatefulWidget {
   const MainContainerScreen({super.key});
@@ -66,7 +66,7 @@ class _MainContainerScreenState extends State<MainContainerScreen>
               borderRadius: BorderRadius.circular(_isDrawerOpen ? 40 : 0),
               // THIS IS WHERE YOUR EXISTING HOME SCREEN GOES
               // Pass the toggle function so the menu button inside Home can work
-              child: TempHomeScreen(onMenuClick: _toggleDrawer),
+              child: HomeScreen(onMenuClick: _toggleDrawer),
             ),
           ),
 
@@ -82,59 +82,6 @@ class _MainContainerScreenState extends State<MainContainerScreen>
               ),
             ),
         ],
-      ),
-    );
-  }
-}
-
-// ==========================================================
-// MOCK HOME SCREEN (Replace this with your actual HomeScreen)
-// ==========================================================
-class TempHomeScreen extends StatelessWidget {
-  final VoidCallback onMenuClick;
-  const TempHomeScreen({super.key, required this.onMenuClick});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white, // Or your app's background
-      body: SafeArea(
-        child: Column(
-          children: [
-            // Header with Menu Button
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16.0,
-                vertical: 10,
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  GestureDetector(
-                    onTap: onMenuClick, // Triggers the slide animation
-                    child: Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: const BoxDecoration(
-                        color: Colors.black,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(Icons.menu, color: Colors.white),
-                    ),
-                  ),
-                  const Text(
-                    "Home",
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(width: 40), // Balance
-                ],
-              ),
-            ),
-
-            const Spacer(),
-            const Center(child: Text("Your Dashboard Content Here")),
-            const Spacer(),
-          ],
-        ),
       ),
     );
   }

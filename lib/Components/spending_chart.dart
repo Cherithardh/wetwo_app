@@ -18,8 +18,13 @@ class CategoryBubbleData {
 
 class SpendingChartSection extends StatelessWidget {
   final List<CategoryBubbleData> items;
+  final Function(CategoryBubbleData)? onCategoryTap;
 
-  const SpendingChartSection({super.key, required this.items});
+  const SpendingChartSection({
+    super.key,
+    required this.items,
+    this.onCategoryTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -53,50 +58,65 @@ class SpendingChartSection extends StatelessWidget {
             Positioned(
               top: 40,
               right: 20,
-              child: _buildSatelliteBubble(
-                data: foodData,
-                size: 83,
-                iconh: 24,
-                iconw: 24,
+              child: GestureDetector(
+                onTap: () => onCategoryTap?.call(foodData),
+                child: _buildSatelliteBubble(
+                  data: foodData,
+                  size: 83,
+                  iconh: 24,
+                  iconw: 24,
+                ),
               ),
             ),
           if (petrolData != null)
             Positioned(
               top: 124,
               right: 23,
-              child: _buildSatelliteBubble(
-                data: petrolData,
-                size: 54,
-                iconh: 24,
-                iconw: 24,
+              child: GestureDetector(
+                onTap: () => onCategoryTap?.call(petrolData),
+                child: _buildSatelliteBubble(
+                  data: petrolData,
+                  size: 54,
+                  iconh: 24,
+                  iconw: 24,
+                ),
               ),
             ),
           if (groceriesData != null)
             Positioned(
               top: 36,
               left: 60,
-              child: _buildSatelliteBubble(
-                data: groceriesData,
-                size: 60,
-                iconh: 18,
-                iconw: 18,
+              child: GestureDetector(
+                onTap: () => onCategoryTap?.call(groceriesData),
+                child: _buildSatelliteBubble(
+                  data: groceriesData,
+                  size: 60,
+                  iconh: 18,
+                  iconw: 18,
+                ),
               ),
             ),
           if (shoppingData != null)
             Positioned(
               top: 82,
               left: 3,
-              child: _buildSatelliteBubble(
-                data: shoppingData,
-                size: 80,
-                iconh: 24,
-                iconw: 24,
+              child: GestureDetector(
+                onTap: () => onCategoryTap?.call(shoppingData),
+                child: _buildSatelliteBubble(
+                  data: shoppingData,
+                  size: 80,
+                  iconh: 24,
+                  iconw: 24,
+                ),
               ),
             ),
           if (essentialData != null)
             Positioned(
               top: 60,
-              child: _buildCentralBubble(data: essentialData, size: 226),
+              child: GestureDetector(
+                onTap: () => onCategoryTap?.call(essentialData),
+                child: _buildCentralBubble(data: essentialData, size: 226),
+              ),
             ),
         ],
       ),

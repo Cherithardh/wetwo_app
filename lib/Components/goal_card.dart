@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
 import '../models/goals_model.dart';
+import '../goals/one_goal_screen.dart';
 
 class GoalCard extends StatelessWidget {
   final GoalsModel goal;
@@ -9,18 +10,36 @@ class GoalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      color: const Color(0xFF1E1E20),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      margin: const EdgeInsets.only(bottom: 16),
-      child: Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: Column(
-          children: [
-            _buildTopRow(context),
-            const SizedBox(height: 20),
-            _buildBottomRow(context),
-          ],
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => OneGoalScreen(
+              title: goal.title,
+              amount: _formatCurrency(goal.targetAmount),
+              savedAmount: _formatCurrencyShort(goal.savedAmount),
+              remainingAmount: _formatCurrencyShort(
+                goal.targetAmount - goal.savedAmount,
+              ),
+              progress: goal.savedAmount / goal.targetAmount,
+            ),
+          ),
+        );
+      },
+      child: Card(
+        color: const Color(0xFF1E1E20),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        margin: const EdgeInsets.only(bottom: 16),
+        child: Padding(
+          padding: const EdgeInsets.all(20.0),
+          child: Column(
+            children: [
+              _buildTopRow(context),
+              const SizedBox(height: 20),
+              _buildBottomRow(context),
+            ],
+          ),
         ),
       ),
     );
@@ -94,10 +113,7 @@ class GoalCard extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Container(
-                  width: 0.6,
-                  color: Colors.grey,
-                ),
+                Container(width: 0.6, color: Colors.grey),
                 Expanded(
                   flex: savedFlex > 0 ? savedFlex : 1,
                   child: Column(
@@ -106,7 +122,10 @@ class GoalCard extends StatelessWidget {
                     children: [
                       const Text(
                         " Saved",
-                        style: TextStyle(color: Color(0x80D6D4CE), fontSize: 10),
+                        style: TextStyle(
+                          color: Color(0x80D6D4CE),
+                          fontSize: 10,
+                        ),
                       ),
                       Text(
                         _formatCurrencyShort(goal.savedAmount),
@@ -131,10 +150,7 @@ class GoalCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                Container(
-                  width: 0.5,
-                  color: Colors.grey,
-                ),
+                Container(width: 0.5, color: Colors.grey),
                 Expanded(
                   flex: remainingFlex > 0 ? remainingFlex : 1,
                   child: Column(
@@ -143,7 +159,10 @@ class GoalCard extends StatelessWidget {
                     children: [
                       const Text(
                         "Remaining ",
-                        style: TextStyle(color: Color(0x80D6D4CE), fontSize: 10),
+                        style: TextStyle(
+                          color: Color(0x80D6D4CE),
+                          fontSize: 10,
+                        ),
                       ),
                       Text(
                         _formatCurrencyShort(remainingAmount),
@@ -168,10 +187,7 @@ class GoalCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                Container(
-                  width: 0.5,
-                  color: Colors.grey,
-                ),
+                Container(width: 0.5, color: Colors.grey),
               ],
             ),
           ),

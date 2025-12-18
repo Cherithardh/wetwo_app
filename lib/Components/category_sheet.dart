@@ -2,7 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 class CategorySheetSection extends StatelessWidget {
-  const CategorySheetSection({super.key});
+  final Function(String categoryName, double amount, Color color)?
+  onCategoryTap;
+  final VoidCallback? onFilterTap;
+
+  const CategorySheetSection({super.key, this.onCategoryTap, this.onFilterTap});
 
   @override
   Widget build(BuildContext context) {
@@ -37,15 +41,18 @@ class CategorySheetSection extends StatelessWidget {
                   Icon(Icons.keyboard_arrow_down, color: Colors.black54),
                 ],
               ),
-              Container(
-                width: 30,
-                height: 30,
-                padding: EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Colors.grey.shade300),
+              GestureDetector(
+                onTap: onFilterTap,
+                child: Container(
+                  width: 30,
+                  height: 30,
+                  padding: EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.grey.shade300),
+                  ),
+                  child: SvgPicture.asset("assets/filter.svg"),
                 ),
-                child: SvgPicture.asset("assets/filter.svg"),
               ),
             ],
           ),
@@ -57,13 +64,15 @@ class CategorySheetSection extends StatelessWidget {
             children: [
               _buildCategoryItem(
                 'Essentials',
-                '35k',
+                45000,
+                '45k',
                 '46%',
                 const Color(0xFFFF6134),
                 "assets/house.svg",
               ),
               _buildCategoryItem(
                 'Food',
+                15000,
                 '15k',
                 '20%',
                 const Color(0xFF7F80E4),
@@ -71,6 +80,7 @@ class CategorySheetSection extends StatelessWidget {
               ),
               _buildCategoryItem(
                 'Shopping',
+                7500,
                 '7.5k',
                 '10%',
                 const Color(0xFFF8BE00),
@@ -78,6 +88,7 @@ class CategorySheetSection extends StatelessWidget {
               ),
               _buildCategoryItem(
                 'Groceries',
+                15500,
                 '15.5k',
                 '21%',
                 const Color(0xFF84B035),
@@ -85,6 +96,7 @@ class CategorySheetSection extends StatelessWidget {
               ),
               _buildCategoryItem(
                 'Petrol',
+                2670,
                 '2,670',
                 '3%',
                 const Color(0xFF7E7E7E),
@@ -100,50 +112,54 @@ class CategorySheetSection extends StatelessWidget {
 
   Widget _buildCategoryItem(
     String title,
-    String amount,
+    double amountValue,
+    String amountDisplay,
     String percentage,
     Color color,
     String icon,
   ) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16.0),
-      child: Row(
-        children: [
-          Container(
-            width: 48,
-            height: 48,
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-            child: SvgPicture.asset(icon, height: 24, width: 24),
-          ),
-          const SizedBox(width: 16),
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: Colors.black87,
+    return GestureDetector(
+      onTap: () => onCategoryTap?.call(title, amountValue, color),
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 16.0),
+        child: Row(
+          children: [
+            Container(
+              width: 48,
+              height: 48,
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+              child: SvgPicture.asset(icon, height: 24, width: 24),
             ),
-          ),
-          const Spacer(),
-          Text(
-            percentage,
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey.shade400,
-              fontWeight: FontWeight.w500,
+            const SizedBox(width: 16),
+            Text(
+              title,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: Colors.black87,
+              ),
             ),
-          ),
-          const SizedBox(width: 16),
-          Text(
-            '₹$amount',
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
-              color: Colors.black,
+            const Spacer(),
+            Text(
+              percentage,
+              style: TextStyle(
+                fontSize: 16,
+                color: Colors.grey.shade400,
+                fontWeight: FontWeight.w500,
+              ),
             ),
-          ),
-        ],
+            const SizedBox(width: 16),
+            Text(
+              '₹$amountDisplay',
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: Colors.black,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screen_question_5.dart'; // Import the new Question 5 screen
-import '../home_screen.dart'; // Keep this for "Skip" logic
+import '../main_screen.dart'; // Keep this for "Skip" logic
 import 'package:wetwo_app/Design System/colors.dart';
 
 class OnboardingScreen4Solo extends StatefulWidget {
@@ -190,7 +190,7 @@ class _OnboardingScreen4SoloState extends State<OnboardingScreen4Solo> {
                       Navigator.pushAndRemoveUntil(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => const HomeScreen(),
+                          builder: (context) => const MainScreen(),
                         ),
                         (route) => false,
                       );

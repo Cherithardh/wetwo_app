@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:wetwo_app/Components/category_sheet.dart';
 import 'package:wetwo_app/Components/monthly_total_card.dart';
 import 'package:wetwo_app/Components/spending_chart.dart';
+import 'package:wetwo_app/Components/transaction_filter_overlay.dart';
+import 'package:wetwo_app/Screens/category_expansion_screen.dart';
 
 class TransactionsScreen extends StatefulWidget {
   const TransactionsScreen({super.key});
@@ -43,25 +45,10 @@ class _TransactionsScreenState extends State<TransactionsScreen>
               child: TabBarView(
                 controller: _tabController,
                 children: [
-                  Center(
-                    child: Text(
-                      'Day View',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ),
-                  Center(
-                    child: Text(
-                      'Week View',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ),
+                  _buildDayView(),
+                  _buildWeekView(),
                   _buildMonthView(),
-                  Center(
-                    child: Text(
-                      'Year View',
-                      style: TextStyle(color: Colors.white),
-                    ),
-                  ),
+                  _buildYearView(),
                 ],
               ),
             ),
@@ -93,11 +80,210 @@ class _TransactionsScreenState extends State<TransactionsScreen>
     );
   }
 
+  void _onCategoryTap(CategoryBubbleData category) {
+    // Mock subcategory data based on category
+    final subcategories = _getSubcategoriesFor(category.title);
+
+    showCategoryExpansionOverlay(
+      context: context,
+      categoryName: category.title,
+      totalAmount: category.amount,
+      categoryColor: category.color,
+      subcategories: subcategories,
+    );
+  }
+
+  List<SubcategoryItem> _getSubcategoriesFor(String categoryName) {
+    switch (categoryName) {
+      case 'Essential Spending':
+      case 'Essentials':
+        return [
+          SubcategoryItem(
+            name: 'Rent',
+            icon: Icons.home_outlined,
+            amount: 20000,
+            percentage: 45,
+          ),
+          SubcategoryItem(
+            name: 'Groceries',
+            icon: Icons.grass_outlined,
+            amount: 15000,
+            percentage: 33,
+          ),
+          SubcategoryItem(
+            name: 'Current Bill',
+            icon: Icons.bolt_outlined,
+            amount: 5000,
+            percentage: 11,
+          ),
+          SubcategoryItem(
+            name: 'Society Maintenance',
+            icon: Icons.people_outline,
+            amount: 5000,
+            percentage: 11,
+          ),
+        ];
+
+      case 'Food':
+        return [
+          SubcategoryItem(
+            name: 'Restaurants',
+            icon: Icons.restaurant_outlined,
+            amount: 7500,
+            percentage: 50,
+          ),
+          SubcategoryItem(
+            name: 'Delivery',
+            icon: Icons.delivery_dining_outlined,
+            amount: 4500,
+            percentage: 30,
+          ),
+          SubcategoryItem(
+            name: 'Snacks',
+            icon: Icons.fastfood_outlined,
+            amount: 3000,
+            percentage: 20,
+          ),
+        ];
+      case 'Groceries':
+        return [
+          SubcategoryItem(
+            name: 'Vegetables',
+            icon: Icons.eco_outlined,
+            amount: 5000,
+            percentage: 32,
+          ),
+          SubcategoryItem(
+            name: 'Dairy',
+            icon: Icons.egg_outlined,
+            amount: 4000,
+            percentage: 26,
+          ),
+          SubcategoryItem(
+            name: 'Staples',
+            icon: Icons.grass_outlined,
+            amount: 3500,
+            percentage: 23,
+          ),
+          SubcategoryItem(
+            name: 'Others',
+            icon: Icons.shopping_basket_outlined,
+            amount: 3000,
+            percentage: 19,
+          ),
+        ];
+      case 'Shopping':
+        return [
+          SubcategoryItem(
+            name: 'Clothing',
+            icon: Icons.checkroom_outlined,
+            amount: 4000,
+            percentage: 53,
+          ),
+          SubcategoryItem(
+            name: 'Electronics',
+            icon: Icons.devices_outlined,
+            amount: 2500,
+            percentage: 33,
+          ),
+          SubcategoryItem(
+            name: 'Others',
+            icon: Icons.shopping_bag_outlined,
+            amount: 1000,
+            percentage: 14,
+          ),
+        ];
+      case 'Petrol':
+        return [
+          SubcategoryItem(
+            name: 'Car Fuel',
+            icon: Icons.local_gas_station_outlined,
+            amount: 2000,
+            percentage: 75,
+          ),
+          SubcategoryItem(
+            name: 'Bike Fuel',
+            icon: Icons.two_wheeler_outlined,
+            amount: 670,
+            percentage: 25,
+          ),
+        ];
+      default:
+        return [];
+    }
+  }
+
+  Widget _buildDayView() {
+    final bubbleData = [
+      CategoryBubbleData(
+        title: "Food",
+        amount: 450,
+        color: const Color(0xFF7F80E4),
+        iconPath: "assets/pizza.svg",
+      ),
+      CategoryBubbleData(
+        title: "Petrol",
+        amount: 200,
+        color: const Color(0xFF7E7E7E),
+        iconPath: "assets/fuel.svg",
+      ),
+      CategoryBubbleData(
+        title: "Essentials",
+        amount: 1500,
+        color: const Color(0xFFFF6134),
+        iconPath: "assets/home.svg",
+      ),
+    ];
+    return _buildPeriodView(
+      title: "Daily Total",
+      amount: "₹2,150",
+      bubbleData: bubbleData,
+      percent: "+2.1%",
+      isPositive: true,
+    );
+  }
+
+  Widget _buildWeekView() {
+    final bubbleData = [
+      CategoryBubbleData(
+        title: "Food",
+        amount: 3200,
+        color: const Color(0xFF7F80E4),
+        iconPath: "assets/pizza.svg",
+      ),
+      CategoryBubbleData(
+        title: "Shopping",
+        amount: 4500,
+        color: const Color(0xFFF8BE00),
+        iconPath: "assets/bag.svg",
+      ),
+      CategoryBubbleData(
+        title: "Essentials",
+        amount: 8500,
+        color: const Color(0xFFFF6134),
+        iconPath: "assets/home.svg",
+      ),
+      CategoryBubbleData(
+        title: "Petrol",
+        amount: 1200,
+        color: const Color(0xFF7E7E7E),
+        iconPath: "assets/fuel.svg",
+      ),
+    ];
+    return _buildPeriodView(
+      title: "Weekly Total",
+      amount: "₹17,400",
+      bubbleData: bubbleData,
+      percent: "-1.2%",
+      isPositive: false,
+    );
+  }
+
   Widget _buildMonthView() {
     final bubbleData = [
       CategoryBubbleData(
         title: "Essential Spending",
-        amount: 35000,
+        amount: 45000,
         color: const Color(0xFFFF6134),
         iconPath: "assets/home.svg",
       ),
@@ -126,6 +312,64 @@ class _TransactionsScreenState extends State<TransactionsScreen>
         iconPath: "assets/fuel.svg",
       ),
     ];
+    return _buildPeriodView(
+      title: "Monthly Total",
+      amount: "₹75,670",
+      bubbleData: bubbleData,
+      percent: "+4.8%",
+      isPositive: true,
+    );
+  }
+
+  Widget _buildYearView() {
+    final bubbleData = [
+      CategoryBubbleData(
+        title: "Essentials",
+        amount: 540000,
+        color: const Color(0xFFFF6134),
+        iconPath: "assets/home.svg",
+      ),
+      CategoryBubbleData(
+        title: "Food",
+        amount: 180000,
+        color: const Color(0xFF7F80E4),
+        iconPath: "assets/pizza.svg",
+      ),
+      CategoryBubbleData(
+        title: "Groceries",
+        amount: 186000,
+        color: const Color(0xFF84B035),
+        iconPath: "assets/cart.svg",
+      ),
+      CategoryBubbleData(
+        title: "Shopping",
+        amount: 90000,
+        color: const Color(0xFFF8BE00),
+        iconPath: "assets/bag.svg",
+      ),
+      CategoryBubbleData(
+        title: "Petrol",
+        amount: 32040,
+        color: const Color(0xFF7E7E7E),
+        iconPath: "assets/fuel.svg",
+      ),
+    ];
+    return _buildPeriodView(
+      title: "Yearly Total",
+      amount: "₹10,28,040",
+      bubbleData: bubbleData,
+      percent: "+5.2%",
+      isPositive: true,
+    );
+  }
+
+  Widget _buildPeriodView({
+    required String title,
+    required String amount,
+    required List<CategoryBubbleData> bubbleData,
+    required String percent,
+    required bool isPositive,
+  }) {
     return SingleChildScrollView(
       physics: const ScrollPhysics(),
       child: Column(
@@ -133,22 +377,52 @@ class _TransactionsScreenState extends State<TransactionsScreen>
           SizedBox(height: 75),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: SpendingChartSection(items: bubbleData),
+            child: SpendingChartSection(
+              items: bubbleData,
+              onCategoryTap: _onCategoryTap,
+            ),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: MonthlyTotalCard(
-              title: "Monthly Total",
-              amount: "₹75,670",
+              title: title,
+              amount: amount,
               showGraph: true,
-              graphAssetPath: 'assets/graph-up.svg',
-              arrowAssetPath: 'assets/up-arrow-green.svg',
-              percent: "+4.8%",
-              percentageColor: Color(0xFF86AD33),
+              graphAssetPath: isPositive
+                  ? 'assets/graph-up.svg'
+                  : 'assets/graph-up.svg', // Assuming a generic graph for now
+              arrowAssetPath: isPositive
+                  ? 'assets/up-arrow-green.svg'
+                  : 'assets/up-arrow-green.svg',
+              percent: percent,
+              percentageColor: isPositive ? Color(0xFF86AD33) : Colors.red,
             ),
           ),
           SizedBox(height: 20),
-          const CategorySheetSection(),
+          CategorySheetSection(
+            onCategoryTap: (name, amount, color) {
+              final subcategories = _getSubcategoriesFor(name);
+              showCategoryExpansionOverlay(
+                context: context,
+                categoryName: name,
+                totalAmount: amount,
+                categoryColor: color,
+                subcategories: subcategories,
+              );
+            },
+            onFilterTap: () {
+              showTransactionFilterOverlay(
+                context: context,
+                onApplyFilter: (filters) {
+                  // Handle filter application
+                  debugPrint('Filters applied: $filters');
+                },
+                onClearFilter: () {
+                  debugPrint('Filters cleared');
+                },
+              );
+            },
+          ),
         ],
       ),
     );

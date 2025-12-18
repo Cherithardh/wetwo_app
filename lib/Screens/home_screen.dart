@@ -6,7 +6,8 @@ import '../Profile/profile_screen.dart';
 import '../Design System/colors.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  final VoidCallback? onMenuClick;
+  const HomeScreen({super.key, this.onMenuClick});
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
@@ -247,28 +248,6 @@ class _HomeScreenState extends State<HomeScreen> {
             );
           },
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () async {
-          final newBill = Bill(
-            name: "New Bill",
-            dueDate: DateTime.now().add(const Duration(days: 3)),
-            amount: 199,
-            icon: Icons.receipt_long,
-          );
-
-          await controller.addNewBill(newBill);
-
-          if (_billsScrollController.hasClients) {
-            _billsScrollController.animateTo(
-              _billsScrollController.position.maxScrollExtent,
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.easeOut,
-            );
-          }
-        },
-        backgroundColor: AppColors.turkishOrange,
-        child: const Icon(Icons.add),
       ),
     );
   }
@@ -621,11 +600,7 @@ class UpcomingBillPill extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20.5),
                 ),
                 child: Center(
-                  child: Icon(
-                    bill.icon,
-                    size: 20,
-                    color: AppColors.fadeWhite,
-                  ),
+                  child: Icon(bill.icon, size: 20, color: AppColors.fadeWhite),
                 ),
               ),
             ),
@@ -1117,11 +1092,7 @@ class BudgetCategoryTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-<<<<<<< Updated upstream
         color: AppColors.surface,
-=======
-        color: AppColors.darkGrey,
->>>>>>> Stashed changes
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
       ),

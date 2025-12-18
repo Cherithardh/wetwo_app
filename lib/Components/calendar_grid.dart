@@ -4,8 +4,14 @@ import 'package:wetwo_app/models/calendar_day_model.dart';
 class CalendarGrid extends StatelessWidget {
   final List<CalendarDayModel> days;
   final int offset;
+  final void Function(CalendarDayModel day)? onDayTap;
 
-  const CalendarGrid({super.key, required this.days, required this.offset});
+  const CalendarGrid({
+    super.key,
+    required this.days,
+    required this.offset,
+    this.onDayTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -67,7 +73,10 @@ class CalendarGrid extends StatelessWidget {
               );
             }
             final day = days[index - offset];
-            return CalendarDayCell(day: day);
+            return CalendarDayCell(
+              day: day,
+              onTap: day.bills.isNotEmpty ? () => onDayTap?.call(day) : null,
+            );
           },
         ),
       ],
@@ -77,34 +86,38 @@ class CalendarGrid extends StatelessWidget {
 
 class CalendarDayCell extends StatelessWidget {
   final CalendarDayModel day;
+  final VoidCallback? onTap;
 
-  const CalendarDayCell({super.key, required this.day});
+  const CalendarDayCell({super.key, required this.day, this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: day.isToday
-            ? Color(0xFF7F80E4)
-            : day.hasMultipleBills
-            ? Colors.transparent
-            : const Color(0xFF151419),
-        image: day.hasMultipleBills
-            ? DecorationImage(
-                image: AssetImage('assets/multi-bill.png'),
-                fit: BoxFit.cover,
-                repeat: ImageRepeat.repeat,
-                opacity: 0.4,
-              )
-            : null,
-        borderRadius: BorderRadius.circular(40),
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: day.isToday
+              ? Color(0xFF7F80E4)
+              : day.hasMultipleBills
+              ? Colors.transparent
+              : const Color(0xFF151419),
+          image: day.hasMultipleBills
+              ? DecorationImage(
+                  image: AssetImage('assets/multi-bill.png'),
+                  fit: BoxFit.cover,
+                  repeat: ImageRepeat.repeat,
+                  opacity: 0.4,
+                )
+              : null,
+          borderRadius: BorderRadius.circular(40),
+        ),
+        child: day.hasMultipleBills
+            ? _buildMultiBillView(day)
+            : day.hasSingleBill
+            ? _buildSingleBillView(day)
+            : _buildEmptyDayView(day),
       ),
-      child: day.hasMultipleBills
-          ? _buildMultiBillView(day)
-          : day.hasSingleBill
-          ? _buildSingleBillView(day)
-          : _buildEmptyDayView(day),
     );
   }
 
@@ -139,7 +152,7 @@ class CalendarDayCell extends StatelessWidget {
             fontWeight: FontWeight.bold,
           ),
         ),
-        const SizedBox(height: 2,),
+        const SizedBox(height: 2),
         if (day.bills.length == 2)
           Image.asset("assets/two-bills.png", width: 20)
         else if (day.bills.length == 3)
