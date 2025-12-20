@@ -36,6 +36,7 @@ class _OnboardingScreen3State extends State<OnboardingScreen3> {
     return Scaffold(
       backgroundColor: Colors.black,
       body: SafeArea(
+        bottom: false,
         child: Column(
           children: [
             const SizedBox(height: 10),
@@ -131,8 +132,12 @@ class _OnboardingScreen3State extends State<OnboardingScreen3> {
             ),
             Container(
               width: double.infinity,
-              height: 160,
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
+              padding: EdgeInsets.fromLTRB(
+                20,
+                16,
+                20,
+                MediaQuery.of(context).padding.bottom + 20,
+              ),
               decoration: const BoxDecoration(
                 color: AppColors.onyx,
                 border: Border(
@@ -140,6 +145,7 @@ class _OnboardingScreen3State extends State<OnboardingScreen3> {
                 ),
               ),
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   SizedBox(
                     width: 353,

@@ -11,6 +11,7 @@ class OnboardingScreen5InvitePartner extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.black,
       body: SafeArea(
+        bottom: false, // Don't apply safe area to bottom
         child: Column(
           children: [
             // --- TOP BAR ---
@@ -104,11 +105,15 @@ class OnboardingScreen5InvitePartner extends StatelessWidget {
               ),
             ),
 
-            // --- BOTTOM BUTTONS ---
+            // --- BOTTOM BUTTONS (Sticky) ---
             Container(
               width: double.infinity,
-              height: 160,
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
+              padding: EdgeInsets.fromLTRB(
+                20,
+                16,
+                20,
+                MediaQuery.of(context).padding.bottom + 20,
+              ),
               decoration: const BoxDecoration(
                 color: AppColors.onyx,
                 border: Border(
@@ -116,6 +121,7 @@ class OnboardingScreen5InvitePartner extends StatelessWidget {
                 ),
               ),
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   // Invite Partner Button
                   SizedBox(

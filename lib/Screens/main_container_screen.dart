@@ -66,7 +66,7 @@ class _MainContainerScreenState extends State<MainContainerScreen>
               borderRadius: BorderRadius.circular(_isDrawerOpen ? 40 : 0),
               // THIS IS WHERE YOUR EXISTING HOME SCREEN GOES
               // Pass the toggle function so the menu button inside Home can work
-              child: HomeScreen(onMenuClick: _toggleDrawer),
+              child: const HomeScreen(),
             ),
           ),
 

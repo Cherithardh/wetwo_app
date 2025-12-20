@@ -311,23 +311,18 @@ class _BillsScreenState extends State<BillsScreen>
           return Column(
             children: [
               Expanded(
-                child: SingleChildScrollView(
-                  physics: NeverScrollableScrollPhysics(),
+                child: Padding(
                   padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: 12),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                          child: CalendarGrid(
-                            days: state.calendarDays,
-                            offset: state.offset,
-                            onDayTap: (day) => _showBillsOverlay(context, day),
-                          ),
-                        ),
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                      child: CalendarGrid(
+                        days: state.calendarDays,
+                        offset: state.offset,
+                        onDayTap: (day) => _showBillsOverlay(context, day),
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),

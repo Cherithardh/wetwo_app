@@ -35,6 +35,7 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
     return Scaffold(
       backgroundColor: Colors.black,
       body: SafeArea(
+        bottom: false,
         child: Column(
           children: [
             const SizedBox(height: 10),
@@ -60,17 +61,18 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
                   ),
                   const SizedBox(width: 24),
                   Expanded(
-                    child: Container(
-                      height: 3,
-                      decoration: BoxDecoration(
-                        color: Colors.grey[800],
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                      child: Row(
-                        children: [
-                          FractionallySizedBox(
-                            widthFactor: 0.8,
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        return Container(
+                          height: 3,
+                          decoration: BoxDecoration(
+                            color: Colors.grey[800],
+                            borderRadius: BorderRadius.circular(30),
+                          ),
+                          child: Align(
+                            alignment: Alignment.centerLeft,
                             child: Container(
+                              width: constraints.maxWidth * 0.8,
                               height: 3,
                               decoration: BoxDecoration(
                                 color: Colors.white,
@@ -78,8 +80,8 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
                               ),
                             ),
                           ),
-                        ],
-                      ),
+                        );
+                      },
                     ),
                   ),
                 ],
@@ -130,8 +132,12 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
             ),
             Container(
               width: double.infinity,
-              height: 160,
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 10),
+              padding: EdgeInsets.fromLTRB(
+                20,
+                16,
+                20,
+                MediaQuery.of(context).padding.bottom + 20,
+              ),
               decoration: const BoxDecoration(
                 color: AppColors.onyx,
                 border: Border(
@@ -139,6 +145,7 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
                 ),
               ),
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   SizedBox(
                     width: 353,
