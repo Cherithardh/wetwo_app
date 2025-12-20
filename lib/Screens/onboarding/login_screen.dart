@@ -34,14 +34,6 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  void _onAppleSignIn() {
-    // TODO: Implement Apple Sign In
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const OnboardingScreen1()),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -94,7 +86,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     fontSize: 16,
                   ),
                   decoration: InputDecoration(
-                    hintText: 'Phone number',
+                    hintText: 'Email',
                     hintStyle: TextStyle(
                       color: Colors.white.withOpacity(0.5),
                       fontFamily: 'Helvetica Neue',
@@ -155,15 +147,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 onPressed: _onGoogleSignIn,
                 icon: _buildGoogleIcon(),
                 label: 'Continue with Google',
-              ),
-
-              const SizedBox(height: 12),
-
-              // Continue with Apple
-              _buildSocialButton(
-                onPressed: _onAppleSignIn,
-                icon: const Icon(Icons.apple, color: Colors.white, size: 20),
-                label: 'Continue with Apple',
               ),
 
               const Spacer(),
