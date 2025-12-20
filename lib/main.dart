@@ -5,14 +5,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wetwo_app/Screens/main_screen.dart';
 import 'package:wetwo_app/repositories/bills_repository.dart';
 import 'package:wetwo_app/repositories/goals_repository.dart';
+import 'package:wetwo_app/backend/supabase_config.dart';
 import 'Screens/onboarding/login_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Supabase.initialize(
-    url: 'YOUR_SUPABASE_PROJECT_URL',
-    anonKey: 'YOUR_SUPABASE_ANON_KEY',
+    url: SupabaseConfig.url,
+    anonKey: SupabaseConfig.anonKey,
   );
 
   runApp(const MyApp());
