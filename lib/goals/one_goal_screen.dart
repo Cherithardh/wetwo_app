@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import '../Design System/colors.dart';
 
@@ -427,12 +428,14 @@ class _AddSavingSheetState extends State<_AddSavingSheet> {
                     fontFamily: "Geist",
                   ),
                 ),
-                Switch(
-                  value: _isSip,
-                  onChanged: (val) => setState(() => _isSip = val),
-                  activeColor: AppColors.turkishOrange, // ORANGE TOGGLE
-                  activeTrackColor: AppColors.turkishOrange.withOpacity(0.2),
-                  inactiveThumbColor: Colors.white,
+                Transform.scale(
+                  scale: 0.8,
+                  child: CupertinoSwitch(
+                    value: _isSip,
+                    activeTrackColor: const Color(0xFFFF6134),
+                    trackColor: Colors.grey.withOpacity(0.3),
+                    onChanged: (val) => setState(() => _isSip = val),
+                  ),
                 ),
               ],
             ),
@@ -656,12 +659,14 @@ class _EditGoalSheetState extends State<_EditGoalSheet> {
                     fontFamily: "Geist",
                   ),
                 ),
-                Switch(
-                  value: _isShared,
-                  onChanged: (val) => setState(() => _isShared = val),
-                  activeColor: AppColors.turkishOrange, // ORANGE TOGGLE
-                  activeTrackColor: AppColors.turkishOrange.withOpacity(0.2),
-                  inactiveThumbColor: Colors.white,
+                Transform.scale(
+                  scale: 0.8,
+                  child: CupertinoSwitch(
+                    value: _isShared,
+                    activeTrackColor: const Color(0xFFFF6134),
+                    trackColor: Colors.grey.withOpacity(0.3),
+                    onChanged: (val) => setState(() => _isShared = val),
+                  ),
                 ),
               ],
             ),

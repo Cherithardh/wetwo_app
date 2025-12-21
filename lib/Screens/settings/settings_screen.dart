@@ -10,7 +10,8 @@ import 'partner_permissions_screen.dart';
 import 'manage_budgets_screen.dart';
 import 'manage_categories_screen.dart';
 import 'about_screen.dart';
-import 'give_feedback_screen.dart'; // NEW IMPORT
+import 'give_feedback_screen.dart';
+import 'notifications_screen.dart';
 import 'widgets/rate_us_dialog.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -139,9 +140,10 @@ class SettingsScreen extends StatelessWidget {
                         icon: Icons.notifications_none_outlined,
                         label: "Notifications",
                         onTap: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text("Notifications coming soon!"),
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const NotificationScreen(),
                             ),
                           );
                         },

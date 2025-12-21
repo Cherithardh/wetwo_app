@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import '../../Design System/colors.dart';
 
@@ -214,13 +215,14 @@ class _ManageBudgetsScreenState extends State<ManageBudgetsScreen> {
             ),
           ],
         ),
-        Switch(
-          value: value,
-          onChanged: onChanged,
-          activeColor: AppColors.cloudWhite,
-          activeTrackColor: AppColors.turkishOrange,
-          inactiveThumbColor: AppColors.cloudWhite,
-          inactiveTrackColor: Colors.grey[800],
+        Transform.scale(
+          scale: 0.8,
+          child: CupertinoSwitch(
+            value: value,
+            activeTrackColor: const Color(0xFFFF6134),
+            trackColor: Colors.white.withOpacity(0.2),
+            onChanged: onChanged,
+          ),
         ),
       ],
     );

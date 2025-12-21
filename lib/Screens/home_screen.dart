@@ -1,11 +1,11 @@
 import 'dart:math';
 import 'dart:ui'; // Required for BackdropFilter
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
 // ---------------------------------------------------------------------------
 // IMPORTS (Replace with your actual file paths)
 // ---------------------------------------------------------------------------
-import '../Design System/colors.dart';
 import '../services/finance_service.dart';
 import '../Profile/profile_screen.dart';
 import 'settings/settings_screen.dart';
@@ -240,10 +240,10 @@ class _IncomeExpenseStack extends StatelessWidget {
                     opacity: 0.3,
                   ),
                 ),
-                child: const Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    const Text(
                       "Income",
                       style: TextStyle(
                         color: Colors.white,
@@ -252,13 +252,17 @@ class _IncomeExpenseStack extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    Text(
-                      "₹24,000",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontFamily: "Geist",
-                        fontSize: 18,
-                        fontWeight: FontWeight.w500,
+                    const Spacer(),
+                    const Align(
+                      alignment: Alignment.bottomRight,
+                      child: Text(
+                        "₹24,000",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontFamily: "Geist",
+                          fontSize: 18,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
                   ],
@@ -2188,9 +2192,21 @@ class _TopNavBar extends StatelessWidget {
             context,
             MaterialPageRoute(builder: (context) => const ProfileScreen()),
           ),
-          child: const CircleAvatar(
-            backgroundColor: Color(0xFF30303B),
-            child: Icon(Icons.person_outline, color: Colors.white),
+          child: Container(
+            padding: const EdgeInsets.all(8),
+            decoration: const BoxDecoration(
+              color: Color(0xFF30303B),
+              shape: BoxShape.circle,
+            ),
+            child: SvgPicture.asset(
+              'assets/user-button.svg',
+              width: 24,
+              height: 24,
+              colorFilter: const ColorFilter.mode(
+                Colors.white,
+                BlendMode.srcIn,
+              ),
+            ),
           ),
         ),
       ],

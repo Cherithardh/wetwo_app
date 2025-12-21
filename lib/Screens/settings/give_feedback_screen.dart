@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import '../../Design System/colors.dart';
 
@@ -214,14 +215,15 @@ class _GiveFeedbackScreenState extends State<GiveFeedbackScreen> {
                             fontWeight: FontWeight.w500,
                           ),
                         ),
-                        Switch(
-                          value: _includeLogs,
-                          onChanged: (val) =>
-                              setState(() => _includeLogs = val),
-                          activeColor: AppColors.cloudWhite,
-                          activeTrackColor: AppColors.turkishOrange,
-                          inactiveThumbColor: AppColors.cloudWhite,
-                          inactiveTrackColor: AppColors.davysGrey,
+                        Transform.scale(
+                          scale: 0.8,
+                          child: CupertinoSwitch(
+                            value: _includeLogs,
+                            activeTrackColor: const Color(0xFFFF6134),
+                            trackColor: AppColors.davysGrey,
+                            onChanged: (val) =>
+                                setState(() => _includeLogs = val),
+                          ),
                         ),
                       ],
                     ),

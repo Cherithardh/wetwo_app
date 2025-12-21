@@ -5,6 +5,7 @@ import 'package:wetwo_app/Screens/goals_screen.dart';
 import 'package:wetwo_app/Screens/monthly_report_screen.dart';
 import 'package:wetwo_app/Screens/transactions_screen.dart';
 import 'package:wetwo_app/Screens/home_screen.dart';
+import 'package:wetwo_app/Profile/profile_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -85,7 +86,12 @@ class _MainScreenState extends State<MainScreen> {
                         BlendMode.srcIn,
                       ),
                     ),
-                    onPressed: () {},
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ProfileScreen(),
+                      ),
+                    ),
                     padding: EdgeInsets.all(8),
                     style: IconButton.styleFrom(
                       backgroundColor: const Color(0xFF2F2F39),

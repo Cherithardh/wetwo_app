@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:wetwo_app/Design System/colors.dart';
 
@@ -231,7 +232,8 @@ class _SecurityScreenState extends State<SecurityScreen> {
                       TextSpan(
                         text: " ${device['status']}",
                         style: const TextStyle(
-                          color: AppColors.turkishOrange, // Orange for current device
+                          color: AppColors
+                              .turkishOrange, // Orange for current device
                           fontFamily: "Geist",
                           fontSize: 14,
                         ),
@@ -305,13 +307,14 @@ class _SecurityScreenState extends State<SecurityScreen> {
               ),
             ],
           ),
-          Switch(
-            value: value,
-            onChanged: onChanged,
-            activeColor: Colors.white,
-            activeTrackColor: AppColors.turkishOrange, // Turkish Orange
-            inactiveThumbColor: Colors.white,
-            inactiveTrackColor: Colors.grey[800],
+          Transform.scale(
+            scale: 0.8,
+            child: CupertinoSwitch(
+              value: value,
+              activeTrackColor: const Color(0xFFFF6134),
+              trackColor: Colors.white.withOpacity(0.2),
+              onChanged: onChanged,
+            ),
           ),
         ],
       ),
@@ -345,7 +348,11 @@ class _SecurityScreenState extends State<SecurityScreen> {
                 ),
               ],
             ),
-            const Icon(Icons.chevron_right, color: AppColors.turkishOrange, size: 20),
+            const Icon(
+              Icons.chevron_right,
+              color: AppColors.turkishOrange,
+              size: 20,
+            ),
           ],
         ),
       ),

@@ -211,17 +211,17 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
                               ),
                             ),
                           ),
+                          const SizedBox(width: 12),
+                          const Text(
+                            "Personal Information",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontFamily: "Helvetica Neue",
+                              fontSize: 22,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
                         ],
-                      ),
-                    ),
-
-                    const Text(
-                      "Personal Information",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontFamily: "Helvetica Neue",
-                        fontSize: 22,
-                        fontWeight: FontWeight.w500,
                       ),
                     ),
 
@@ -271,7 +271,6 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
 
                         const SizedBox(height: 8),
 
-                        // UPDATED: Triggers the Bottom Sheet
                         GestureDetector(
                           onTap: () => _showEditProfileOptions(context),
                           child: const Text(
@@ -281,8 +280,6 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
                               fontFamily: "Geist",
                               fontSize: 16,
                               fontWeight: FontWeight.w500,
-                              decoration: TextDecoration
-                                  .underline, // Optional underline style if desired
                             ),
                           ),
                         ),

@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:wetwo_app/Design System/colors.dart';
 
@@ -184,14 +185,31 @@ class _PartnerPermissionsScreenState extends State<PartnerPermissionsScreen> {
                                     ),
                                   ],
                                 ),
-                                Switch(
-                                  value: _isFullTransparency,
-                                  onChanged: (val) =>
-                                      setState(() => _isFullTransparency = val),
-                                  activeColor: Colors.white,
-                                  activeTrackColor: AppColors.turkishOrange,
-                                  inactiveThumbColor: Colors.white,
-                                  inactiveTrackColor: Colors.grey[800],
+                                Transform.scale(
+                                  scale: 0.8,
+                                  child: CupertinoSwitch(
+                                    value: _isFullTransparency,
+                                    activeTrackColor: const Color(0xFFFF6134),
+                                    trackColor: Colors.white.withOpacity(0.2),
+                                    onChanged: (val) {
+                                      setState(() {
+                                        _isFullTransparency = val;
+                                        if (val) {
+                                          _viewTransactions = true;
+                                          _viewGoals = true;
+                                          _viewBills = true;
+                                          _viewMonthlyReport = true;
+                                          _viewPortfolio = true;
+                                        } else {
+                                          _viewTransactions = false;
+                                          _viewGoals = false;
+                                          _viewBills = false;
+                                          _viewMonthlyReport = false;
+                                          _viewPortfolio = false;
+                                        }
+                                      });
+                                    },
+                                  ),
                                 ),
                               ],
                             ),
@@ -342,7 +360,8 @@ class _PartnerPermissionsScreenState extends State<PartnerPermissionsScreen> {
                                 const Text(
                                   "Unlink Partner",
                                   style: TextStyle(
-                                    color: AppColors.turkishOrange, // Turkish Orange
+                                    color: AppColors
+                                        .turkishOrange, // Turkish Orange
                                     fontFamily: "Geist",
                                     fontSize: 14,
                                     fontWeight: FontWeight.w400,
@@ -396,13 +415,14 @@ class _PartnerPermissionsScreenState extends State<PartnerPermissionsScreen> {
               ),
             ],
           ),
-          Switch(
-            value: value,
-            onChanged: onChanged,
-            activeColor: Colors.white,
-            activeTrackColor: AppColors.turkishOrange,
-            inactiveThumbColor: Colors.white,
-            inactiveTrackColor: Colors.grey[800],
+          Transform.scale(
+            scale: 0.8,
+            child: CupertinoSwitch(
+              value: value,
+              activeTrackColor: const Color(0xFFFF6134),
+              trackColor: Colors.white.withOpacity(0.2),
+              onChanged: onChanged,
+            ),
           ),
         ],
       ),
