@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'package:wetwo_app/repositories/bills_repository.dart';
 import 'package:wetwo_app/repositories/goals_repository.dart';
 import 'package:wetwo_app/backend/supabase_config.dart';
