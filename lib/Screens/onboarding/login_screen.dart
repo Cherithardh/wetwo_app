@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:wetwo_app/Design%20System/colors.dart';
-import 'package:wetwo_app/Design%20System/typography.dart';
 import 'package:wetwo_app/main.dart';
 import 'user_data_screen.dart';
+import 'otp_screen.dart';
+import 'package:wetwo_app/Components/error_message.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -30,55 +30,22 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _onContinue() {
     // Get email from text field
-    final email = _emailController.text;
+    final email = _emailController.text.trim();
 
     //error msg if email field is left empty or invalid format
-    if (_emailController.text.trim().isEmpty ||
-        !_isValidEmail(_emailController.text.trim())) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: TweenAnimationBuilder<double>(
-            tween: Tween(begin: 0.0, end: 1.0),
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.easeOut,
-            builder: (context, value, child) {
-              return Opacity(opacity: value, child: child);
-            },
-            child: Container(
-              padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 28),
-              decoration: BoxDecoration(
-                color: AppColors.red,
-                borderRadius: BorderRadius.circular(30),
-              ),
-              child: Text(
-                'Please enter a valid email',
-                textAlign: TextAlign.center,
-                style: AppTypography.label1.copyWith(
-                  color: AppColors.cloudWhite,
-                ),
-              ),
-            ),
-          ),
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          behavior: SnackBarBehavior.floating,
-          margin: const EdgeInsets.only(left: 10, right: 10),
-          duration: const Duration(seconds: 2),
-        ),
-      );
-    } else {
-      // Navigate to user data screen with email, name, and profile picture
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => UserDataScreen(
-            email: email,
-            name: '', // Empty for email login
-            profilePicture: '', // Empty for email login
-          ),
-        ),
-      );
+    if (email.isEmpty || !_isValidEmail(email)) {
+      showErrorMessage(context, 'Please enter a valid email');
+      return;
     }
+
+    // Navigate to otp screen with email
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => OtpScreen(email: email)),
+    );
+    supabase.auth.signInWithOtp(email: email).catchError((error) {
+      print('Failed to send OTP: $error');
+    });
   }
 
   Future<void> _onGoogleSignIn() async {
