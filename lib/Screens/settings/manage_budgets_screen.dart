@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import '../../Design System/colors.dart';
+import '../../Components/option_selector.dart';
 
 class ManageBudgetsScreen extends StatefulWidget {
   const ManageBudgetsScreen({super.key});
@@ -170,7 +171,11 @@ class _ManageBudgetsScreenState extends State<ManageBudgetsScreen> {
           ),
         ),
         GestureDetector(
-          onTap: () => _showOptionsSheet(options, onChanged),
+          onTap: () => showOptionSelector(
+            context: context,
+            options: options,
+            onSelect: onChanged,
+          ),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
@@ -225,41 +230,6 @@ class _ManageBudgetsScreenState extends State<ManageBudgetsScreen> {
           ),
         ),
       ],
-    );
-  }
-
-  void _showOptionsSheet(List<String> options, Function(String) onSelect) {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: AppColors.darkGrey,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (context) => Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: options
-              .map(
-                (option) => ListTile(
-                  title: Text(
-                    option,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: AppColors.cloudWhite,
-                      fontFamily: "Geist",
-                      fontSize: 16,
-                    ),
-                  ),
-                  onTap: () {
-                    onSelect(option);
-                    Navigator.pop(context);
-                  },
-                ),
-              )
-              .toList(),
-        ),
-      ),
     );
   }
 }

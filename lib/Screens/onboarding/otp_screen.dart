@@ -7,6 +7,7 @@ import 'package:wetwo_app/Design System/typography.dart';
 import 'package:wetwo_app/Components/icon_button.dart';
 import 'package:wetwo_app/main.dart';
 import 'package:wetwo_app/Components/error_message.dart';
+import 'package:wetwo_app/Components/bottom_action_button.dart';
 import 'user_data_screen.dart';
 
 class OtpScreen extends StatefulWidget {
@@ -255,39 +256,7 @@ class _OtpScreenState extends State<OtpScreen> {
             ),
           ),
           // Bottom Button
-          Padding(
-            padding: EdgeInsets.fromLTRB(
-              20,
-              16,
-              20,
-              MediaQuery.of(context).padding.bottom + 20,
-            ),
-            child: SizedBox(
-              width: double.infinity,
-              height: 46,
-              child: ElevatedButton(
-                onPressed: () {
-                  _verifyOtp();
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.white,
-                  foregroundColor: Colors.black,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                  elevation: 0,
-                ),
-                child: const Text(
-                  'Verify Mail',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    fontFamily: 'Helvetica Neue',
-                  ),
-                ),
-              ),
-            ),
-          ),
+          BottomActionButton(text: 'Verify Mail', onPressed: _verifyOtp),
         ],
       ),
     );
@@ -309,6 +278,9 @@ class _OtpScreenState extends State<OtpScreen> {
           textAlign: TextAlign.center,
           keyboardType: TextInputType.number,
           maxLength: 1,
+          textInputAction: index == 5
+              ? TextInputAction.done
+              : TextInputAction.next,
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
           style: const TextStyle(
             fontSize: 24,
@@ -323,14 +295,19 @@ class _OtpScreenState extends State<OtpScreen> {
             // Prevent default focus behavior
             _focusFirstEmptyBox();
           },
+          onSubmitted: (_) {
+            if (index == 5) {
+              _verifyOtp();
+            }
+          },
           onChanged: (value) {
             if (value.isNotEmpty) {
               // Move to next box if not last
               if (index < 5) {
                 _focusNodes[index + 1].requestFocus();
               } else {
-                // Last box - unfocus keyboard
-                _focusNodes[index].unfocus();
+                // Last box - verify OTP automatically
+                _verifyOtp();
               }
             } else if (value.isEmpty && index > 0) {
               // Move to previous box on delete

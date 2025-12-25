@@ -128,6 +128,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: TextField(
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.go,
+                  onSubmitted: (_) => _onContinue(),
                   style: const TextStyle(
                     color: Colors.white,
                     fontFamily: 'Helvetica Neue',
