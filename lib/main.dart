@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wetwo_app/repositories/bills_repository.dart';
 import 'package:wetwo_app/repositories/goals_repository.dart';
 import 'package:wetwo_app/backend/supabase_config.dart';
-import 'Screens/onboarding/login_screen.dart';
+import 'Screens/main_screen.dart'; // TODO: Change back to login_screen.dart
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -38,7 +38,7 @@ class MyApp extends StatelessWidget {
         title: 'Expense Tracker',
         debugShowCheckedModeBanner: false,
         theme: ThemeData.dark().copyWith(scaffoldBackgroundColor: Colors.black),
-        home: const LoginScreen(),
+        home: const MainScreen(), // TODO: Change back to LoginScreen()
       ),
     );
   }

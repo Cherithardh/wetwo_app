@@ -119,13 +119,13 @@ class _MainScreenState extends State<MainScreen> {
 
   Widget _buildCustomNavigationBar() {
     return Container(
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).padding.bottom + 28,
-        left: 16,
-        right: 16,
-      ),
+      width: 393,
+      height: 88,
+      margin: EdgeInsets.only(top: 16, left: 4),
+      padding: EdgeInsets.only(bottom: 28, left: 16, right: 16),
       color: Colors.transparent,
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // Pills container with nav items - takes full available width
           Expanded(
