@@ -364,8 +364,8 @@ class _IncomeExpenseStack extends StatelessWidget {
                     opacity: 0.3,
                   ),
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       isShared ? "Combined Income" : "Income", // Dynamic Label
@@ -376,13 +376,18 @@ class _IncomeExpenseStack extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    const Text(
-                      "₹24,000",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontFamily: "Geist",
-                        fontSize: 18,
-                        fontWeight: FontWeight.w500,
+                    const Spacer(),
+                    const Align(
+                      alignment: Alignment.centerRight,
+                      child: Text(
+                        "₹24,000",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontFamily: "Helvetica Neue",
+                          fontSize: 18,
+                          fontWeight: FontWeight.w500,
+                          height: 1.22, // line-height 22px / font-size 18px
+                        ),
                       ),
                     ),
                   ],
@@ -435,9 +440,10 @@ class _IncomeExpenseStack extends StatelessWidget {
                         "₹19,500",
                         style: TextStyle(
                           color: Colors.white,
-                          fontFamily: "Geist",
-                          fontSize: 22,
-                          fontWeight: FontWeight.w700,
+                          fontFamily: "Helvetica Neue",
+                          fontSize: 18,
+                          fontWeight: FontWeight.w500,
+                          height: 1.22, // line-height 22px / font-size 18px
                         ),
                       ),
                     ),
@@ -464,6 +470,114 @@ class _BudgetCardState extends State<_BudgetCard> {
   String _selectedMonth = "April";
   final List<String> _months = ["January", "February", "March", "April"];
 
+  void _showMonthDropdown(BuildContext context) {
+    final RenderBox button = context.findRenderObject() as RenderBox;
+    final RenderBox overlay =
+        Navigator.of(context).overlay!.context.findRenderObject() as RenderBox;
+    final Offset position = button.localToGlobal(
+      Offset.zero,
+      ancestor: overlay,
+    );
+
+    // Get months that are not currently selected
+    final otherMonths = _months.where((m) => m != _selectedMonth).toList();
+
+    showDialog(
+      context: context,
+      barrierColor: Colors.transparent,
+      builder: (dialogContext) => Stack(
+        children: [
+          Positioned.fill(
+            child: GestureDetector(
+              onTap: () => Navigator.pop(dialogContext),
+              child: Container(color: Colors.transparent),
+            ),
+          ),
+          Positioned(
+            top: position.dy,
+            right: 32,
+            child: Material(
+              color: Colors.transparent,
+              child: Container(
+                width: 120,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF1E1E20),
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                    color: Colors.white.withOpacity(0.2),
+                    width: 1,
+                  ),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Selected month header
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            _selectedMonth,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontFamily: "Helvetica Neue",
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                          Icon(
+                            Icons.keyboard_arrow_down,
+                            color: Colors.white.withOpacity(0.6),
+                            size: 18,
+                          ),
+                        ],
+                      ),
+                    ),
+                    // Divider
+                    Divider(
+                      color: Colors.white.withOpacity(0.2),
+                      height: 1,
+                      thickness: 1,
+                    ),
+                    // Other month options
+                    ...otherMonths.map(
+                      (month) => InkWell(
+                        onTap: () {
+                          setState(() => _selectedMonth = month);
+                          Navigator.pop(dialogContext);
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 10,
+                          ),
+                          child: Text(
+                            month,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontFamily: "Helvetica Neue",
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _showBudgetMenu(BuildContext context) {
     final RenderBox button = context.findRenderObject() as RenderBox;
     final RenderBox overlay =
@@ -487,99 +601,109 @@ class _BudgetCardState extends State<_BudgetCard> {
           Positioned(
             top: position.dy + 30,
             right: 32,
-            child: Material(
-              color: Colors.transparent,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: const Color(0xFF1A1A1E),
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.3),
-                      blurRadius: 20,
-                      offset: const Offset(0, 4),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
+                child: Material(
+                  color: Colors.transparent,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF1A1A1E).withOpacity(0.75),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: Colors.white.withOpacity(0.15),
+                        width: 1,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.3),
+                          blurRadius: 20,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Edit Budget option
-                    InkWell(
-                      onTap: () {
-                        Navigator.pop(context);
-                        _showManageBudgetsSheet(context);
-                      },
-                      borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(20),
-                        topRight: Radius.circular(20),
-                      ),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 16,
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.edit_outlined,
-                              color: Colors.white.withOpacity(0.7),
-                              size: 20,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Edit Budget option
+                        InkWell(
+                          onTap: () {
+                            Navigator.pop(context);
+                            _showManageBudgetsSheet(context);
+                          },
+                          borderRadius: const BorderRadius.only(
+                            topLeft: Radius.circular(20),
+                            topRight: Radius.circular(20),
+                          ),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 20,
+                              vertical: 16,
                             ),
-                            const SizedBox(width: 12),
-                            const Text(
-                              "Edit Budget",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontFamily: "Geist",
-                                fontSize: 16,
-                                fontWeight: FontWeight.w400,
-                              ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.edit_outlined,
+                                  color: Colors.white.withOpacity(0.7),
+                                  size: 20,
+                                ),
+                                const SizedBox(width: 12),
+                                const Text(
+                                  "Edit Budget",
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontFamily: "Geist",
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
+                          ),
                         ),
-                      ),
+                        // Add Budget option
+                        InkWell(
+                          onTap: () {
+                            Navigator.pop(context);
+                            _showAddBudgetSheet(context);
+                          },
+                          borderRadius: const BorderRadius.only(
+                            bottomLeft: Radius.circular(20),
+                            bottomRight: Radius.circular(20),
+                          ),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 20,
+                              vertical: 16,
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.add,
+                                  color: Colors.white.withOpacity(0.7),
+                                  size: 20,
+                                ),
+                                const SizedBox(width: 12),
+                                const Text(
+                                  "Add Budget",
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontFamily: "Geist",
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                    // Add Budget option
-                    InkWell(
-                      onTap: () {
-                        Navigator.pop(context);
-                        _showAddBudgetSheet(context);
-                      },
-                      borderRadius: const BorderRadius.only(
-                        bottomLeft: Radius.circular(20),
-                        bottomRight: Radius.circular(20),
-                      ),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 16,
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.add,
-                              color: Colors.white.withOpacity(0.7),
-                              size: 20,
-                            ),
-                            const SizedBox(width: 12),
-                            const Text(
-                              "Add Budget",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontFamily: "Geist",
-                                fontSize: 16,
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -1092,40 +1216,33 @@ class _BudgetCardState extends State<_BudgetCard> {
             padding: const EdgeInsets.only(right: 16.0),
             child: Align(
               alignment: Alignment.centerRight,
-              child: Container(
-                height: 32,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.white.withOpacity(0.3)),
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: DropdownButtonHideUnderline(
-                  child: DropdownButton<String>(
-                    value: _selectedMonth,
-                    icon: const Padding(
-                      padding: EdgeInsets.only(left: 4.0),
-                      child: Icon(
+              child: GestureDetector(
+                onTap: () => _showMonthDropdown(context),
+                child: Container(
+                  height: 32,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.white.withOpacity(0.3)),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        _selectedMonth,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontFamily: "Helvetica Neue",
+                          fontSize: 12,
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      const Icon(
                         Icons.keyboard_arrow_down,
                         color: Colors.white,
                         size: 16,
                       ),
-                    ),
-                    dropdownColor: const Color(0xFF1E1E20),
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontFamily: "Helvetica Neue",
-                      fontSize: 12,
-                    ),
-                    onChanged: (String? newValue) =>
-                        setState(() => _selectedMonth = newValue!),
-                    items: _months
-                        .map<DropdownMenuItem<String>>(
-                          (String value) => DropdownMenuItem<String>(
-                            value: value,
-                            child: Text(value),
-                          ),
-                        )
-                        .toList(),
+                    ],
                   ),
                 ),
               ),
@@ -1293,15 +1410,21 @@ class _SafeToSpendComponent extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          const Align(
+          Align(
             alignment: Alignment.centerLeft,
-            child: Text(
-              "Safe to Spend",
-              style: TextStyle(
-                color: Color(0xFF8E8E93),
-                fontFamily: "Geist",
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
+            child: Padding(
+              padding: const EdgeInsets.only(left: 8),
+              child: Text(
+                "Safe to Spend",
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: Color(0xFF8E8E93),
+                  fontFamily: "Geist",
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  height: 1.0, // line-height 100%
+                  letterSpacing: 0,
+                ),
               ),
             ),
           ),
@@ -1316,46 +1439,50 @@ class _SafeToSpendComponent extends StatelessWidget {
                   size: const Size(100, 60),
                   painter: _ArcGaugePainter(percentage: percentage),
                 ),
-                const Positioned(
+                Positioned(
                   bottom: 0,
-                  child: Icon(
-                    Icons.arrow_drop_up,
-                    color: Colors.white,
-                    size: 24,
+                  child: Transform.rotate(
+                    // Rotate arrow: -90° at 0%, 0° at 50%, +90° at 100%
+                    // For 62%, angle = (0.62 - 0.5) * 180° = 21.6°
+                    angle: (percentage - 0.5) * 3.14159,
+                    child: const Icon(
+                      Icons.arrow_drop_up,
+                      color: Colors.white,
+                      size: 24,
+                    ),
                   ),
                 ),
               ],
             ),
           ),
           const Spacer(),
-          FittedBox(
+          SizedBox(
+            width: 130,
+            height: 18,
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "₹12,456",
+                  "₹12,456/20k",
                   style: const TextStyle(
                     color: Colors.white,
                     fontFamily: "Geist",
                     fontSize: 14,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w500,
+                    height: 1.0, // line-height 100%
+                    letterSpacing: 0,
                   ),
                 ),
                 Text(
-                  "/20k",
-                  style: TextStyle(
-                    color: Colors.white.withOpacity(0.5),
-                    fontFamily: "Geist",
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                const SizedBox(width: 4),
-                const Text(
                   "62%",
+                  textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Color(0xFF8E8E93),
                     fontFamily: "Geist",
-                    fontSize: 10,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    height: 1.0, // line-height 100%
+                    letterSpacing: 0,
                   ),
                 ),
               ],
@@ -1511,7 +1638,7 @@ class _UpcomingBillsSection extends StatelessWidget {
                         width: 36,
                         height: 36,
                         decoration: const BoxDecoration(
-                          color: Colors.black,
+                          color: Color(0xFF151419),
                           shape: BoxShape.circle,
                         ),
                         child: Icon(bill.icon, color: Colors.white, size: 18),
@@ -1778,12 +1905,13 @@ class _BudgetCategoryItem extends StatefulWidget {
   State<_BudgetCategoryItem> createState() => _BudgetCategoryItemState();
 }
 
-class _BudgetCategoryItemState extends State<_BudgetCategoryItem> {
+class _BudgetCategoryItemState extends State<_BudgetCategoryItem>
+    with SingleTickerProviderStateMixin {
   bool _isExpanded = false;
+
   @override
   Widget build(BuildContext context) {
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 300),
+    return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         border: Border.all(color: Colors.white.withOpacity(0.3)),
@@ -1859,12 +1987,20 @@ class _BudgetCategoryItemState extends State<_BudgetCategoryItem> {
               minHeight: 4,
             ),
           ),
-          if (_isExpanded) ...[
-            const SizedBox(height: 16),
-            Divider(color: Colors.white.withOpacity(0.1), height: 1),
-            const SizedBox(height: 8),
-            ...widget.subItems,
-          ],
+          AnimatedSize(
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.easeInOut,
+            child: _isExpanded
+                ? Column(
+                    children: [
+                      const SizedBox(height: 16),
+                      Divider(color: Colors.white.withOpacity(0.1), height: 1),
+                      const SizedBox(height: 8),
+                      ...widget.subItems,
+                    ],
+                  )
+                : const SizedBox.shrink(),
+          ),
         ],
       ),
     );
@@ -2287,10 +2423,14 @@ class _TransactionItemRow extends StatelessWidget {
       ),
       Text(
         data.amount,
+        textAlign: TextAlign.right,
         style: const TextStyle(
-          color: Color(0xFF010101),
+          color: AppColors.lightPurple,
+          fontFamily: "Helvetica Neue",
           fontSize: 16,
           fontWeight: FontWeight.w500,
+          height: 1.375, // line-height 22px / font-size 16px
+          letterSpacing: 0.8, // 5% of 16px
         ),
       ),
     ],
