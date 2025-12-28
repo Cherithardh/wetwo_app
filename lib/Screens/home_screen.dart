@@ -469,106 +469,89 @@ class _BudgetCard extends StatefulWidget {
 class _BudgetCardState extends State<_BudgetCard> {
   String _selectedMonth = "April";
   final List<String> _months = ["January", "February", "March", "April"];
+  bool _isMonthExpanded = false;
+  OverlayEntry? _monthOverlay;
+  final GlobalKey _monthButtonKey = GlobalKey();
 
-  void _showMonthDropdown(BuildContext context) {
-    final RenderBox button = context.findRenderObject() as RenderBox;
-    final RenderBox overlay =
-        Navigator.of(context).overlay!.context.findRenderObject() as RenderBox;
-    final Offset position = button.localToGlobal(
-      Offset.zero,
-      ancestor: overlay,
-    );
+  void _toggleMonthDropdown() {
+    if (_isMonthExpanded) {
+      _hideMonthDropdown();
+    } else {
+      _showMonthDropdown();
+    }
+  }
 
-    // Get months that are not currently selected
-    final otherMonths = _months.where((m) => m != _selectedMonth).toList();
+  void _showMonthDropdown() {
+    final RenderBox button =
+        _monthButtonKey.currentContext!.findRenderObject() as RenderBox;
+    final Offset buttonPosition = button.localToGlobal(Offset.zero);
 
-    showDialog(
-      context: context,
-      barrierColor: Colors.transparent,
-      builder: (dialogContext) => Stack(
+    _monthOverlay = OverlayEntry(
+      builder: (context) => Stack(
         children: [
+          // Tap outside to close
           Positioned.fill(
             child: GestureDetector(
-              onTap: () => Navigator.pop(dialogContext),
+              behavior: HitTestBehavior.opaque,
+              onTap: _hideMonthDropdown,
               child: Container(color: Colors.transparent),
             ),
           ),
+          // Dropdown
           Positioned(
-            top: position.dy,
-            right: 32,
+            top: buttonPosition.dy + 32,
+            left: buttonPosition.dx,
             child: Material(
               color: Colors.transparent,
               child: Container(
-                width: 120,
+                width: 83,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1E1E20),
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(
-                    color: Colors.white.withOpacity(0.2),
-                    width: 1,
+                  color: AppColors.darkGrey,
+                  border: Border(
+                    left: BorderSide(color: Colors.white.withOpacity(0.3)),
+                    right: BorderSide(color: Colors.white.withOpacity(0.3)),
+                    bottom: BorderSide(color: Colors.white.withOpacity(0.3)),
+                  ),
+                  borderRadius: const BorderRadius.only(
+                    bottomLeft: Radius.circular(6),
+                    bottomRight: Radius.circular(6),
                   ),
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // Selected month header
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 10,
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            _selectedMonth,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontFamily: "Helvetica Neue",
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
+                  children: _months
+                      .where((m) => m != _selectedMonth)
+                      .map(
+                        (month) => GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () {
+                            setState(() => _selectedMonth = month);
+                            _hideMonthDropdown();
+                          },
+                          child: Container(
+                            height: 32,
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            decoration: BoxDecoration(
+                              border: Border(
+                                top: BorderSide(
+                                  color: Colors.white.withOpacity(0.15),
+                                ),
+                              ),
                             ),
-                          ),
-                          Icon(
-                            Icons.keyboard_arrow_down,
-                            color: Colors.white.withOpacity(0.6),
-                            size: 18,
-                          ),
-                        ],
-                      ),
-                    ),
-                    // Divider
-                    Divider(
-                      color: Colors.white.withOpacity(0.2),
-                      height: 1,
-                      thickness: 1,
-                    ),
-                    // Other month options
-                    ...otherMonths.map(
-                      (month) => InkWell(
-                        onTap: () {
-                          setState(() => _selectedMonth = month);
-                          Navigator.pop(dialogContext);
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 10,
-                          ),
-                          child: Text(
-                            month,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontFamily: "Helvetica Neue",
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              month,
+                              style: TextStyle(
+                                color: Colors.white.withOpacity(0.8),
+                                fontFamily: "Helvetica Neue",
+                                fontSize: 12,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ),
-                  ],
+                      )
+                      .toList(),
                 ),
               ),
             ),
@@ -576,6 +559,15 @@ class _BudgetCardState extends State<_BudgetCard> {
         ],
       ),
     );
+
+    Overlay.of(context).insert(_monthOverlay!);
+    setState(() => _isMonthExpanded = true);
+  }
+
+  void _hideMonthDropdown() {
+    _monthOverlay?.remove();
+    _monthOverlay = null;
+    setState(() => _isMonthExpanded = false);
   }
 
   void _showBudgetMenu(BuildContext context) {
@@ -599,7 +591,7 @@ class _BudgetCardState extends State<_BudgetCard> {
             ),
           ),
           Positioned(
-            top: position.dy + 30,
+            top: position.dy + 10,
             right: 32,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(20),
@@ -1217,16 +1209,23 @@ class _BudgetCardState extends State<_BudgetCard> {
             child: Align(
               alignment: Alignment.centerRight,
               child: GestureDetector(
-                onTap: () => _showMonthDropdown(context),
+                key: _monthButtonKey,
+                onTap: _toggleMonthDropdown,
                 child: Container(
+                  width: 83,
                   height: 32,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
                   decoration: BoxDecoration(
                     border: Border.all(color: Colors.white.withOpacity(0.3)),
-                    borderRadius: BorderRadius.circular(6),
+                    borderRadius: _isMonthExpanded
+                        ? const BorderRadius.only(
+                            topLeft: Radius.circular(6),
+                            topRight: Radius.circular(6),
+                          )
+                        : BorderRadius.circular(6),
                   ),
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
                   child: Row(
-                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
                         _selectedMonth,
@@ -1236,11 +1235,14 @@ class _BudgetCardState extends State<_BudgetCard> {
                           fontSize: 12,
                         ),
                       ),
-                      const SizedBox(width: 4),
-                      const Icon(
-                        Icons.keyboard_arrow_down,
-                        color: Colors.white,
-                        size: 16,
+                      AnimatedRotation(
+                        turns: _isMonthExpanded ? 0.5 : 0,
+                        duration: const Duration(milliseconds: 300),
+                        child: const Icon(
+                          Icons.keyboard_arrow_down,
+                          color: Colors.white,
+                          size: 16,
+                        ),
                       ),
                     ],
                   ),

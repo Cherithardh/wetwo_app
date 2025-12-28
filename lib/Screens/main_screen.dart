@@ -122,101 +122,198 @@ class _MainScreenState extends State<MainScreen> {
   }
 
   Widget _buildCustomNavigationBar() {
-    return Container(
-      width: 393,
+    return SizedBox(
       height: 88,
-      margin: EdgeInsets.only(top: 16, left: 0),
-      padding: EdgeInsets.only(bottom: 28, left: 12, right: 8),
-      color: Colors.transparent,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: Stack(
         children: [
-          // Pills container with nav items - takes full available width
-          Expanded(
-            child: Container(
-              height: 60,
-              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-              decoration: BoxDecoration(
-                color: const Color(0xFF010101),
-                borderRadius: BorderRadius.circular(40),
-              ),
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final availableWidth = constraints.maxWidth;
-                  final selectedWidth = _getSelectedWidth(_getSelectedLabel());
-                  final unselectedWidth = (availableWidth - selectedWidth) / 3;
-
-                  return Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      _buildNavItemDynamic(
-                        asset: 'assets/home.svg',
-                        index: 0,
-                        label: "Home",
-                        width: _selectedIndex == 0
-                            ? selectedWidth
-                            : unselectedWidth,
-                      ),
-                      _buildNavItemDynamic(
-                        asset: 'assets/goals.svg',
-                        index: 1,
-                        label: "Goals",
-                        width: _selectedIndex == 1
-                            ? selectedWidth
-                            : unselectedWidth,
-                      ),
-                      _buildNavItemDynamic(
-                        asset: 'assets/bill.svg',
-                        index: 2,
-                        label: "Bills",
-                        width: _selectedIndex == 2
-                            ? selectedWidth
-                            : unselectedWidth,
-                      ),
-                      _buildNavItemDynamic(
-                        asset: 'assets/wallet.svg',
-                        index: 3,
-                        label: "Transactions",
-                        width: _selectedIndex == 3
-                            ? selectedWidth
-                            : unselectedWidth,
-                      ),
-                    ],
-                  );
-                },
+          // Gradient blur background - minimal blur starting from lower middle
+          Positioned.fill(
+            child: ClipRect(
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 1, sigmaY: 1),
+                child: ShaderMask(
+                  shaderCallback: (Rect bounds) {
+                    return const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.transparent,
+                        Colors.transparent,
+                        Colors.black,
+                      ],
+                      stops: [0.0, 0.65, 1.0],
+                    ).createShader(bounds);
+                  },
+                  blendMode: BlendMode.dstIn,
+                  child: Container(color: Colors.white.withOpacity(0.03)),
+                ),
               ),
             ),
           ),
-          const SizedBox(width: 8),
-          // FAB Button with long-press menu
-          GestureDetector(
-            key: _fabKey,
-            onTap: () {},
-            onLongPressStart: (details) {
-              _dragPosition = details.globalPosition;
-              _showQuickActionsOverlay(context);
-            },
-            onLongPressMoveUpdate: (details) {
-              _dragPosition = details.globalPosition;
-              _quickActionsOverlay?.markNeedsBuild();
-            },
-            onLongPressEnd: (details) {
-              _handleQuickActionSelection(details.globalPosition);
-              _hideQuickActionsOverlay();
-            },
-            child: Container(
-              width: 60,
-              height: 60,
-              decoration: const BoxDecoration(
-                color: Color(0xFF010101),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(Icons.add, color: Colors.white, size: 28),
+          // Navigation bar content
+          Positioned(
+            left: 16,
+            right: 16,
+            bottom: 28,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // Nav bar pill container
+                Expanded(
+                  child: Container(
+                    height: 60,
+                    padding: const EdgeInsets.only(
+                      top: 4,
+                      right: 5,
+                      bottom: 4,
+                      left: 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF010101),
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        _buildNavItem(
+                          asset: 'assets/home_icon.png',
+                          index: 0,
+                          label: "Home",
+                          width: 91,
+                        ),
+                        _buildNavItem(
+                          asset: 'assets/goals.svg',
+                          index: 1,
+                          label: "Goals",
+                          width: 91,
+                        ),
+                        _buildNavItem(
+                          asset: 'assets/bill.svg',
+                          index: 2,
+                          label: "Bills",
+                          width: 85,
+                        ),
+                        _buildNavItem(
+                          asset: 'assets/wallet.svg',
+                          index: 3,
+                          label: "Transactions",
+                          width: 128,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                // Add button
+                GestureDetector(
+                  key: _fabKey,
+                  onTap: () {},
+                  onLongPressStart: (details) {
+                    _dragPosition = details.globalPosition;
+                    _showQuickActionsOverlay(context);
+                  },
+                  onLongPressMoveUpdate: (details) {
+                    _dragPosition = details.globalPosition;
+                    _quickActionsOverlay?.markNeedsBuild();
+                  },
+                  onLongPressEnd: (details) {
+                    _handleQuickActionSelection(details.globalPosition);
+                    _hideQuickActionsOverlay();
+                  },
+                  child: Container(
+                    width: 60,
+                    height: 60,
+                    decoration: const BoxDecoration(
+                      color: Color(0xFF010101),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Center(
+                      child: SvgPicture.asset(
+                        'assets/add-button.svg',
+                        width: 32,
+                        height: 32,
+                        colorFilter: const ColorFilter.mode(
+                          Colors.white,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
       ),
     );
+  }
+
+  Widget _buildNavItem({
+    required String asset,
+    required int index,
+    required String label,
+    required double width,
+  }) {
+    final bool isSelected = _selectedIndex == index;
+    final Color inactiveColor = Colors.grey;
+
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          _selectedIndex = index;
+        });
+      },
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeIn,
+        width: isSelected ? width : 48,
+        height: 52,
+        padding: EdgeInsets.symmetric(
+          horizontal: isSelected ? 12 : 0,
+          vertical: 14,
+        ),
+        decoration: BoxDecoration(
+          color: isSelected ? const Color(0xFFFCF3EC) : Colors.transparent,
+          borderRadius: BorderRadius.circular(30),
+        ),
+        child: isSelected
+            ? Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  _buildIcon(asset, 20, Colors.black),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      label,
+                      style: const TextStyle(
+                        color: Colors.black,
+                        fontWeight: FontWeight.w500,
+                        fontSize: 12,
+                        fontFamily: "Geist",
+                        height: 1.0,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              )
+            : Center(child: _buildIcon(asset, 22, inactiveColor)),
+      ),
+    );
+  }
+
+  Widget _buildIcon(String asset, double size, Color color) {
+    if (asset.endsWith('.svg')) {
+      return SvgPicture.asset(
+        asset,
+        width: size,
+        height: size,
+        colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+      );
+    } else {
+      return Image.asset(asset, width: size, height: size, color: color);
+    }
   }
 
   void _handleQuickActionSelection(Offset globalPosition) {
@@ -409,102 +506,5 @@ class _MainScreenState extends State<MainScreen> {
         child: Icon(icon, color: Colors.white, size: 28),
       ),
     );
-  }
-
-  Widget _buildNavItemDynamic({
-    required String asset,
-    required int index,
-    required String label,
-    required double width,
-  }) {
-    final bool isSelected = _selectedIndex == index;
-    final Color inactiveColor = Colors.grey;
-
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          _selectedIndex = index;
-        });
-      },
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 250),
-        curve: Curves.easeInOut,
-        width: width,
-        height: 48,
-        decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFFCF3EC) : Colors.transparent,
-          borderRadius: BorderRadius.circular(30),
-        ),
-        child: Center(
-          child: isSelected
-              ? Row(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SvgPicture.asset(
-                      asset,
-                      width: 22,
-                      height: 22,
-                      colorFilter: const ColorFilter.mode(
-                        Colors.black,
-                        BlendMode.srcIn,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        label,
-                        style: const TextStyle(
-                          color: Colors.black,
-                          fontWeight: FontWeight.w500,
-                          fontSize: 10,
-                          fontFamily: "Geist",
-                          height: 1.0,
-                          letterSpacing: 0.5, // 5% of 10px
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ],
-                )
-              : SvgPicture.asset(
-                  asset,
-                  width: 22,
-                  height: 22,
-                  colorFilter: ColorFilter.mode(inactiveColor, BlendMode.srcIn),
-                ),
-        ),
-      ),
-    );
-  }
-
-  String _getSelectedLabel() {
-    switch (_selectedIndex) {
-      case 0:
-        return "Home";
-      case 1:
-        return "Goals";
-      case 2:
-        return "Bills";
-      case 3:
-        return "Transactions";
-      default:
-        return "Home";
-    }
-  }
-
-  double _getSelectedWidth(String label) {
-    switch (label) {
-      case "Home":
-        return 85;
-      case "Goals":
-        return 90;
-      case "Bills":
-        return 80;
-      case "Transactions":
-        return 125;
-      default:
-        return 85;
-    }
   }
 }
