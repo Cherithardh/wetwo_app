@@ -39,8 +39,8 @@ class _ManageBudgetsScreenState extends State<ManageBudgetsScreen> {
                   GestureDetector(
                     onTap: () => Navigator.pop(context),
                     child: Container(
-                      width: 40,
-                      height: 40,
+                      width: 44,
+                      height: 44,
                       decoration: BoxDecoration(
                         color: AppColors.lightNavyBlue,
                         shape: BoxShape.circle,

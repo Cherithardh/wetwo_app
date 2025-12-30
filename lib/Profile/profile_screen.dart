@@ -28,8 +28,8 @@ class ProfileScreen extends StatelessWidget {
                       GestureDetector(
                         onTap: () => Navigator.pop(context),
                         child: Container(
-                          width: 40,
-                          height: 40,
+                          width: 44,
+                          height: 44,
                           decoration: BoxDecoration(
                             color: AppColors.lightNavyBlue,
                             shape: BoxShape.circle,
@@ -55,8 +55,8 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ),
                       Container(
-                        width: 40,
-                        height: 40,
+                        width: 44,
+                        height: 44,
                         decoration: BoxDecoration(
                           color: AppColors.lightNavyBlue,
                           shape: BoxShape.circle,
@@ -707,8 +707,8 @@ class _ManageSIPsScreen extends StatelessWidget {
                     GestureDetector(
                       onTap: () => Navigator.pop(context),
                       child: Container(
-                        width: 40,
-                        height: 40,
+                        width: 44,
+                        height: 44,
                         decoration: BoxDecoration(
                           color: AppColors.lightNavyBlue,
                           shape: BoxShape.circle,
@@ -1162,8 +1162,8 @@ class _AchievedGoalsScreen extends StatelessWidget {
                       GestureDetector(
                         onTap: () => Navigator.pop(context),
                         child: Container(
-                          width: 40,
-                          height: 40,
+                          width: 44,
+                          height: 44,
                           decoration: BoxDecoration(
                             color: AppColors.lightNavyBlue,
                             shape: BoxShape.circle,
@@ -1375,8 +1375,8 @@ class _InvitePartnerScreenState extends State<_InvitePartnerScreen> {
                   GestureDetector(
                     onTap: () => Navigator.pop(context),
                     child: Container(
-                      width: 40,
-                      height: 40,
+                      width: 44,
+                      height: 44,
                       decoration: BoxDecoration(
                         color: AppColors.lightNavyBlue,
                         shape: BoxShape.circle,

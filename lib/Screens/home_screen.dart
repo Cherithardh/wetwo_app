@@ -50,67 +50,80 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
-      body: SafeArea(
-        bottom: false,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 8),
-              _TopNavBar(isShared: _isShared, onToggle: _toggleMode),
+      body: GestureDetector(
+        onHorizontalDragEnd: (details) {
+          // Swipe left (negative velocity) to switch to shared mode
+          // Swipe right (positive velocity) to switch to personal mode
+          if (details.primaryVelocity != null) {
+            if (details.primaryVelocity! < -300 && !_isShared) {
+              _toggleMode(); // Swipe left → shared
+            } else if (details.primaryVelocity! > 300 && _isShared) {
+              _toggleMode(); // Swipe right → personal
+            }
+          }
+        },
+        child: SafeArea(
+          bottom: false,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 8),
+                _TopNavBar(isShared: _isShared, onToggle: _toggleMode),
 
-              const SizedBox(height: 20),
+                const SizedBox(height: 20),
 
-              // Dashboard Main
-              DashboardMainSection(
-                totalBalance: controller.totalBalance,
-                isShared: _isShared,
-              ),
+                // Dashboard Main
+                DashboardMainSection(
+                  totalBalance: controller.totalBalance,
+                  isShared: _isShared,
+                ),
 
-              const SizedBox(height: 4),
+                const SizedBox(height: 4),
 
-              // Safe to Spend & Bills
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: SizedBox(
-                  height: 118,
-                  child: Row(
-                    children: [
-                      SizedBox(
-                        width: 145,
-                        child: _SafeToSpendComponent(
-                          amount: 12456,
-                          limit: 20000,
-                          percentage: 0.62,
+                // Safe to Spend & Bills
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: SizedBox(
+                    height: 118,
+                    child: Row(
+                      children: [
+                        SizedBox(
+                          width: 145,
+                          child: _SafeToSpendComponent(
+                            amount: 12456,
+                            limit: 20000,
+                            percentage: 0.62,
+                          ),
                         ),
-                      ),
-                      Container(
-                        width: 1,
-                        height: 80,
-                        margin: const EdgeInsets.symmetric(horizontal: 12),
-                        color: Colors.white.withOpacity(0.3),
-                      ),
-                      Expanded(
-                        child: _UpcomingBillsSection(bills: controller.bills),
-                      ),
-                    ],
+                        Container(
+                          width: 1,
+                          height: 80,
+                          margin: const EdgeInsets.symmetric(horizontal: 12),
+                          color: Colors.white.withOpacity(0.3),
+                        ),
+                        Expanded(
+                          child: _UpcomingBillsSection(bills: controller.bills),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
 
-              const SizedBox(height: 16),
+                const SizedBox(height: 16),
 
-              // Budget Card
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: _BudgetCard(isShared: _isShared),
-              ),
+                // Budget Card
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: _BudgetCard(isShared: _isShared),
+                ),
 
-              const SizedBox(height: 12),
+                const SizedBox(height: 12),
 
-              // Transactions
-              const _RecentTransactionsList(),
-            ],
+                // Transactions
+                const _RecentTransactionsList(),
+              ],
+            ),
           ),
         ),
       ),
@@ -182,15 +195,22 @@ class _TopNavBar extends StatelessWidget {
           // Spacer pushes profile button to the right
           const Spacer(),
 
-          // Right: Profile button (tap/swipe to toggle)
+          // Right: Profile button (tap to go to profile, swipe to toggle mode)
           GestureDetector(
             onHorizontalDragEnd: (details) {
+              // Swipe left or right to toggle between personal and shared mode
               if ((details.primaryVelocity! < 0 && !isShared) ||
                   (details.primaryVelocity! > 0 && isShared)) {
                 onToggle();
               }
             },
-            onTap: onToggle,
+            onTap: () {
+              // Tap navigates to the profile screen
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const ProfileScreen()),
+              );
+            },
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 250),
               curve: Curves.easeOutCubic,
@@ -358,11 +378,6 @@ class _IncomeExpenseStack extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: const Color(0xFF333333),
                   borderRadius: BorderRadius.circular(10),
-                  image: const DecorationImage(
-                    image: AssetImage('assets/income_bg.png'),
-                    fit: BoxFit.cover,
-                    opacity: 0.3,
-                  ),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

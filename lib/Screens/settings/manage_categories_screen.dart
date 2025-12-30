@@ -30,8 +30,8 @@ class ManageCategoriesScreen extends StatelessWidget {
                     GestureDetector(
                       onTap: () => Navigator.pop(context),
                       child: Container(
-                        width: 40,
-                        height: 40,
+                        width: 44,
+                        height: 44,
                         decoration: BoxDecoration(
                           color: AppColors.lightNavyBlue, // UPDATED
                           shape: BoxShape.circle,
@@ -225,10 +225,7 @@ class _EditCategoriesScreenState extends State<EditCategoriesScreen> {
     if (result != null) {
       setState(() => _categories.add(result));
       if (mounted)
-        _showToast(
-          "'${result['name']}' category added!",
-          AppColors.green,
-        );
+        _showToast("'${result['name']}' category added!", AppColors.green);
     }
   }
 
@@ -242,8 +239,7 @@ class _EditCategoriesScreenState extends State<EditCategoriesScreen> {
 
     if (result == 'delete') {
       setState(() => _categories.removeAt(index));
-      if (mounted)
-        _showToast("'${category['name']}' deleted", AppColors.red);
+      if (mounted) _showToast("'${category['name']}' deleted", AppColors.red);
     }
   }
 
@@ -274,8 +270,8 @@ class _EditCategoriesScreenState extends State<EditCategoriesScreen> {
                       GestureDetector(
                         onTap: () => Navigator.pop(context),
                         child: Container(
-                          width: 40,
-                          height: 40,
+                          width: 44,
+                          height: 44,
                           decoration: BoxDecoration(
                             color: AppColors.lightNavyBlue,
                             shape: BoxShape.circle,
@@ -348,7 +344,9 @@ class _EditCategoriesScreenState extends State<EditCategoriesScreen> {
                               decoration: BoxDecoration(
                                 color: AppColors.darkGrey,
                                 borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: const Color(0x1AFFFFFF)),
+                                border: Border.all(
+                                  color: const Color(0x1AFFFFFF),
+                                ),
                               ),
                               child: const Text(
                                 "Edit",
@@ -775,8 +773,8 @@ class _SmartCategorizeScreenState extends State<SmartCategorizeScreen> {
                       GestureDetector(
                         onTap: () => Navigator.pop(context),
                         child: Container(
-                          width: 40,
-                          height: 40,
+                          width: 44,
+                          height: 44,
                           decoration: BoxDecoration(
                             color: AppColors.lightNavyBlue,
                             shape: BoxShape.circle,

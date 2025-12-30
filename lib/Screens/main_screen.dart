@@ -55,51 +55,67 @@ class _MainScreenState extends State<MainScreen> {
                 backgroundColor: Color(0xFF010101),
                 leading: Padding(
                   padding: const EdgeInsets.only(left: 16.0),
-                  child: IconButton(
-                    onPressed: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) => MonthlyReportScreen(),
-                        ),
-                      );
-                    },
-                    icon: SvgPicture.asset(
-                      'assets/menu-button.svg',
-                      width: 24,
-                      height: 24,
-                      colorFilter: ColorFilter.mode(
-                        Colors.white,
-                        BlendMode.srcIn,
+                  child: Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF30303B),
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: Colors.white.withOpacity(0.2),
+                        width: 1,
                       ),
                     ),
-                    padding: EdgeInsets.all(8),
-                    style: IconButton.styleFrom(
-                      backgroundColor: const Color(0xFF2F2F39),
-                      shape: const CircleBorder(),
+                    child: IconButton(
+                      onPressed: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => MonthlyReportScreen(),
+                          ),
+                        );
+                      },
+                      icon: SvgPicture.asset(
+                        'assets/menu-button.svg',
+                        width: 24,
+                        height: 24,
+                        colorFilter: ColorFilter.mode(
+                          Colors.white,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                      padding: EdgeInsets.zero,
                     ),
                   ),
                 ),
                 actions: [
-                  IconButton(
-                    icon: SvgPicture.asset(
-                      'assets/user-button.svg',
-                      width: 24,
-                      height: 24,
-                      colorFilter: ColorFilter.mode(
-                        Colors.white,
-                        BlendMode.srcIn,
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF30303B),
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: Colors.white.withOpacity(0.2),
+                        width: 1,
                       ),
                     ),
-                    onPressed: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const ProfileScreen(),
+                    child: IconButton(
+                      icon: SvgPicture.asset(
+                        'assets/user-button.svg',
+                        width: 24,
+                        height: 24,
+                        colorFilter: ColorFilter.mode(
+                          Colors.white,
+                          BlendMode.srcIn,
+                        ),
                       ),
-                    ),
-                    padding: EdgeInsets.all(8),
-                    style: IconButton.styleFrom(
-                      backgroundColor: const Color(0xFF2F2F39),
-                      shape: const CircleBorder(),
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ProfileScreen(),
+                        ),
+                      ),
+                      padding: EdgeInsets.zero,
                     ),
                   ),
                 ],
