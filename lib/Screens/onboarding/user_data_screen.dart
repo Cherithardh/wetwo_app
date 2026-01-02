@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:wetwo_app/Design%20System/colors.dart';
@@ -6,6 +7,7 @@ import 'package:wetwo_app/Components/icon_button.dart';
 import 'package:wetwo_app/Components/option_selector.dart';
 import 'package:wetwo_app/Components/bottom_action_button.dart';
 import 'package:wetwo_app/Components/edit_profile_picture_overlay.dart';
+import 'package:wetwo_app/Components/toast_message.dart';
 
 class UserDataScreen extends StatefulWidget {
   final String email;
@@ -29,6 +31,7 @@ class _UserDataScreenState extends State<UserDataScreen> {
 
   DateTime? _selectedDOB; //To see if DOB is selected or not
   String? _selectedGender; // To store selected gender
+  File? _profileImage; // To store captured/selected profile image
   // Clean up controllers when screen is destroyed to prevent memory leaks
   @override
   void dispose() {
@@ -102,15 +105,6 @@ class _UserDataScreenState extends State<UserDataScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    // Profile Picture section (PP Box)
-                    Center(
-                      child: Text(
-                        'Profile Picture',
-                        style: AppTypography.label1.copyWith(
-                          color: AppColors.primaryText,
-                        ),
-                      ),
-                    ),
                     const SizedBox(height: 8),
                     // Circular profile picture (105px diameter)
                     // Shows Google profile pic or first letter of name
@@ -120,20 +114,30 @@ class _UserDataScreenState extends State<UserDataScreen> {
                           context: context,
                           backgroundColor: Colors.transparent,
                           builder: (context) => EditProfilePictureOverlay(
-                            onTakePhoto: () {
-                              Navigator.pop(context);
-                              // TODO: Implement take photo
-                              print('Take Photo tapped');
-                            },
-                            onChoosePhoto: () {
-                              Navigator.pop(context);
-                              // TODO: Implement choose photo
-                              print('Choose Photo tapped');
+                            onImageSelected: (File image) {
+                              setState(() {
+                                _profileImage = image;
+                              });
                             },
                             onDeletePhoto: () {
-                              Navigator.pop(context);
-                              // TODO: Implement delete photo
-                              print('Delete Photo tapped');
+                              // Check if there's a photo to delete
+                              if (_profileImage != null ||
+                                  widget.profilePicture.isNotEmpty) {
+                                setState(() {
+                                  _profileImage = null;
+                                });
+                                showToastMessage(
+                                  context,
+                                  'Profile photo deleted',
+                                  type: 'normal',
+                                );
+                              } else {
+                                showToastMessage(
+                                  context,
+                                  'No profile photo to delete',
+                                  type: 'error',
+                                );
+                              }
                             },
                           ),
                         );
@@ -141,10 +145,14 @@ class _UserDataScreenState extends State<UserDataScreen> {
                       child: CircleAvatar(
                         radius: 52.5,
                         backgroundColor: Colors.grey,
-                        backgroundImage: widget.profilePicture.isNotEmpty
+                        backgroundImage: _profileImage != null
+                            ? FileImage(_profileImage!)
+                            : widget.profilePicture.isNotEmpty
                             ? NetworkImage(widget.profilePicture)
                             : null,
-                        child: widget.profilePicture.isEmpty
+                        child:
+                            _profileImage == null &&
+                                widget.profilePicture.isEmpty
                             ? Text(
                                 _nameController.text.isNotEmpty
                                     ? _nameController.text[0].toUpperCase()
@@ -154,6 +162,16 @@ class _UserDataScreenState extends State<UserDataScreen> {
                                 ),
                               )
                             : null,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    // Profile Picture section (PP Box)
+                    Center(
+                      child: Text(
+                        'Profile Picture',
+                        style: AppTypography.label1.copyWith(
+                          color: AppColors.primaryText,
+                        ),
                       ),
                     ),
                     // 48px gap between profile picture and input fields

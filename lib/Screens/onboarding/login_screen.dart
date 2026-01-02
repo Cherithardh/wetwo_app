@@ -5,7 +5,7 @@ import 'package:wetwo_app/main.dart';
 import 'package:wetwo_app/constants/app_icons.dart';
 import 'user_data_screen.dart';
 import 'otp_screen.dart';
-import 'package:wetwo_app/Components/error_message.dart';
+import 'package:wetwo_app/Components/toast_message.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -35,7 +35,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
     //error msg if email field is left empty or invalid format
     if (email.isEmpty || !_isValidEmail(email)) {
-      showErrorMessage(context, 'Please enter a valid email');
+      showToastMessage(context, 'Please enter a valid email', type: 'error');
       return;
     }
 

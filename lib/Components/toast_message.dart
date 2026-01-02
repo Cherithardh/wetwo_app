@@ -2,13 +2,33 @@ import 'package:flutter/material.dart';
 import 'package:wetwo_app/Design%20System/colors.dart';
 import 'package:wetwo_app/Design%20System/typography.dart';
 
-/// Shows a custom error message SnackBar with fade-in animation
+/// Shows a custom toast message SnackBar with fade-in animation
 ///
 /// Usage:
 /// ```dart
-/// showErrorMessage(context, 'Your error message here');
+/// // Error message (red)
+/// showToastMessage(context, 'Error occurred', type: 'error');
+///
+/// // Normal message (purple)
+/// showToastMessage(context, 'Profile photo deleted', type: 'normal');
 /// ```
-void showErrorMessage(BuildContext context, String message) {
+void showToastMessage(
+  BuildContext context,
+  String message, {
+  String type = 'error',
+}) {
+  // Determine color based on type
+  Color backgroundColor;
+  switch (type) {
+    case 'normal':
+      backgroundColor = AppColors.purple;
+      break;
+    case 'error':
+    default:
+      backgroundColor = AppColors.red;
+      break;
+  }
+
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
       content: TweenAnimationBuilder<double>(
@@ -21,7 +41,7 @@ void showErrorMessage(BuildContext context, String message) {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 28),
           decoration: BoxDecoration(
-            color: AppColors.red,
+            color: backgroundColor,
             borderRadius: BorderRadius.circular(30),
           ),
           child: Text(

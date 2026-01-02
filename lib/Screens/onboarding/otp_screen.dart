@@ -6,7 +6,7 @@ import 'package:wetwo_app/Design%20System/colors.dart';
 import 'package:wetwo_app/Design System/typography.dart';
 import 'package:wetwo_app/Components/icon_button.dart';
 import 'package:wetwo_app/main.dart';
-import 'package:wetwo_app/Components/error_message.dart';
+import 'package:wetwo_app/Components/toast_message.dart';
 import 'package:wetwo_app/Components/bottom_action_button.dart';
 import 'user_data_screen.dart';
 
@@ -86,7 +86,7 @@ class _OtpScreenState extends State<OtpScreen> {
     final otpCode = _getOtpCode();
 
     if (otpCode.length != 6) {
-      showErrorMessage(context, 'Please enter all 6 digits');
+      showToastMessage(context, 'Please enter all 6 digits', type: 'error');
       return;
     }
     try {
@@ -113,7 +113,11 @@ class _OtpScreenState extends State<OtpScreen> {
       // Focus first box
       _focusNodes[0].requestFocus();
 
-      showErrorMessage(context, 'Invalid OTP code. Please try again.');
+      showToastMessage(
+        context,
+        'Invalid OTP code. Please try again.',
+        type: 'error',
+      );
     }
   }
 
@@ -150,7 +154,7 @@ class _OtpScreenState extends State<OtpScreen> {
         }
       });
     } catch (error) {
-      showErrorMessage(context, 'Failed to resend: $error');
+      showToastMessage(context, 'Failed to resend: $error', type: 'error');
     }
   }
 

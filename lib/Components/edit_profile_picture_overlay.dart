@@ -1,26 +1,83 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:wetwo_app/Design%20System/colors.dart';
 import 'package:wetwo_app/constants/app_icons.dart';
+import 'package:wetwo_app/Components/toast_message.dart';
 
 /// Edit Profile Picture Overlay
-/// Shows options to take photo, choose photo, or delete photo
+/// Self-contained component that handles camera, gallery, and delete options
+/// Returns the selected/captured image via onImageSelected callback
 class EditProfilePictureOverlay extends StatelessWidget {
-  final VoidCallback onTakePhoto;
-  final VoidCallback onChoosePhoto;
+  /// Called when user captures/selects an image, returns the File
+  final Function(File) onImageSelected;
+
+  /// Called when user wants to delete their profile picture
   final VoidCallback onDeletePhoto;
 
   const EditProfilePictureOverlay({
     super.key,
-    required this.onTakePhoto,
-    required this.onChoosePhoto,
+    required this.onImageSelected,
     required this.onDeletePhoto,
   });
+
+  // Handle taking photo with camera
+  Future<void> _handleTakePhoto(BuildContext context) async {
+    final ImagePicker picker = ImagePicker();
+
+    try {
+      final XFile? photo = await picker.pickImage(
+        source: ImageSource.camera,
+        imageQuality: 80,
+        preferredCameraDevice: CameraDevice.front,
+      );
+
+      if (photo != null) {
+        Navigator.pop(context);
+        onImageSelected(File(photo.path));
+      }
+    } catch (e) {
+      // Handle camera access denied or error
+      if (context.mounted) {
+        showToastMessage(context, 'Could not access camera', type: 'error');
+      }
+    }
+  }
+
+  // Handle choosing photo from gallery
+  Future<void> _handleChoosePhoto(BuildContext context) async {
+    final ImagePicker picker = ImagePicker();
+
+    try {
+      final XFile? photo = await picker.pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 80,
+        maxWidth: 1080,
+        maxHeight: 1080,
+      );
+
+      if (photo != null) {
+        Navigator.pop(context);
+        onImageSelected(File(photo.path));
+      }
+    } catch (e) {
+      // Handle gallery access denied or error
+      if (context.mounted) {
+        showToastMessage(context, 'Could not access photos', type: 'error');
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(8, 8, 8, 16),
+      padding: EdgeInsets.fromLTRB(
+        8,
+        8,
+        8,
+        MediaQuery.of(context).padding.bottom + 16,
+      ),
       decoration: const BoxDecoration(
         color: Color(0xFF1E1E20), // Dark Grey
         borderRadius: BorderRadius.vertical(top: Radius.circular(14)),
@@ -70,7 +127,7 @@ class EditProfilePictureOverlay extends StatelessWidget {
               children: [
                 // Option 1: Take Photo
                 GestureDetector(
-                  onTap: onTakePhoto,
+                  onTap: () => _handleTakePhoto(context),
                   child: Container(
                     height: 36,
                     padding: const EdgeInsets.only(bottom: 12),
@@ -112,9 +169,10 @@ class EditProfilePictureOverlay extends StatelessWidget {
 
                 // Option 2: Choose Photo
                 GestureDetector(
-                  onTap: onChoosePhoto,
-                  child: SizedBox(
+                  onTap: () => _handleChoosePhoto(context),
+                  child: Container(
                     height: 24,
+                    color: Colors.transparent,
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -148,7 +206,10 @@ class EditProfilePictureOverlay extends StatelessWidget {
 
           // Delete Photo Section
           GestureDetector(
-            onTap: onDeletePhoto,
+            onTap: () {
+              Navigator.pop(context);
+              onDeletePhoto();
+            },
             child: Container(
               padding: const EdgeInsets.fromLTRB(20, 16, 16, 16),
               decoration: BoxDecoration(
