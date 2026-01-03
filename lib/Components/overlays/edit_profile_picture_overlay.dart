@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:wetwo_app/Design%20System/colors.dart';
 import 'package:wetwo_app/constants/app_icons.dart';
 import 'package:wetwo_app/Components/feedback/toast_message.dart';
+import 'package:wetwo_app/Components/overlays/image_cropper_preview.dart';
 
 /// Edit Profile Picture Overlay
 /// Self-contained component that handles camera, gallery, and delete options
@@ -58,8 +59,20 @@ class EditProfilePictureOverlay extends StatelessWidget {
       );
 
       if (photo != null) {
-        Navigator.pop(context);
-        onImageSelected(File(photo.path));
+        Navigator.pop(context); // Close the overlay
+
+        // Navigate to cropper and wait for result
+        final File? croppedPhoto = await Navigator.push<File>(
+          context,
+          MaterialPageRoute(
+            builder: (context) => ImageCropperPreview(photo: File(photo.path)),
+          ),
+        );
+
+        // If user chose a photo in cropper, return it
+        if (croppedPhoto != null) {
+          onImageSelected(croppedPhoto);
+        }
       }
     } catch (e) {
       // Handle gallery access denied or error
