@@ -5,7 +5,7 @@ import 'package:wetwo_app/main.dart';
 import 'package:wetwo_app/constants/app_icons.dart';
 import 'user_data_screen.dart';
 import 'otp_screen.dart';
-import 'package:wetwo_app/Components/toast_message.dart';
+import 'package:wetwo_app/Components/feedback/toast_message.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});

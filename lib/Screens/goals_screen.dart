@@ -4,8 +4,8 @@ import 'package:wetwo_app/blocs/goals/goals_bloc.dart';
 import 'package:wetwo_app/blocs/goals/goals_event.dart';
 import 'package:wetwo_app/blocs/goals/goals_state.dart';
 import 'package:wetwo_app/repositories/goals_repository.dart';
-import 'package:wetwo_app/Components/goal_card.dart';
-import 'package:wetwo_app/Components/monthly_contribution_card.dart';
+import 'package:wetwo_app/Components/cards/goal_card.dart';
+import 'package:wetwo_app/Components/cards/monthly_contribution_card.dart';
 
 class GoalsScreen extends StatefulWidget {
   const GoalsScreen({super.key});
@@ -44,7 +44,12 @@ class _GoalsScreenState extends State<GoalsScreen> {
         }
         if (state is GoalsLoadSuccess) {
           return SingleChildScrollView(
-            padding: const EdgeInsets.only(left: 20, right: 20, top: 14, bottom: 20),
+            padding: const EdgeInsets.only(
+              left: 20,
+              right: 20,
+              top: 14,
+              bottom: 20,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

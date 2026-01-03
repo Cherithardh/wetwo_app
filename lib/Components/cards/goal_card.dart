@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
-import '../models/goals_model.dart';
-import '../goals/one_goal_screen.dart';
+import 'package:wetwo_app/models/goals_model.dart';
+import 'package:wetwo_app/goals/one_goal_screen.dart';
 
 class GoalCard extends StatelessWidget {
   final GoalsModel goal;

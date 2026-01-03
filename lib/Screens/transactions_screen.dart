@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:wetwo_app/Components/category_sheet.dart';
-import 'package:wetwo_app/Components/monthly_total_card.dart';
-import 'package:wetwo_app/Components/spending_chart.dart';
-import 'package:wetwo_app/Components/transaction_filter_overlay.dart';
+import 'package:wetwo_app/Components/overlays/category_sheet.dart';
+import 'package:wetwo_app/Components/cards/monthly_total_card.dart';
+import 'package:wetwo_app/Components/charts/spending_chart.dart';
+import 'package:wetwo_app/Components/overlays/transaction_filter_overlay.dart';
 import 'package:wetwo_app/Screens/category_expansion_screen.dart';
 
 class TransactionsScreen extends StatefulWidget {

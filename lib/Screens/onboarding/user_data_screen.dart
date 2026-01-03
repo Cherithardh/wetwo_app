@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:wetwo_app/Design%20System/colors.dart';
 import 'package:wetwo_app/Design System/typography.dart';
-import 'package:wetwo_app/Components/icon_button.dart';
-import 'package:wetwo_app/Components/option_selector.dart';
-import 'package:wetwo_app/Components/bottom_action_button.dart';
-import 'package:wetwo_app/Components/edit_profile_picture_overlay.dart';
-import 'package:wetwo_app/Components/toast_message.dart';
+import 'package:wetwo_app/Components/buttons/icon_button.dart';
+import 'package:wetwo_app/Components/overlays/option_selector.dart';
+import 'package:wetwo_app/Components/buttons/bottom_action_button.dart';
+import 'package:wetwo_app/Components/overlays/edit_profile_picture_overlay.dart';
+import 'package:wetwo_app/Components/feedback/toast_message.dart';
 
 class UserDataScreen extends StatefulWidget {
   final String email;

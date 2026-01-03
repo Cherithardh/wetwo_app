@@ -4,10 +4,10 @@ import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:wetwo_app/Design%20System/colors.dart';
 import 'package:wetwo_app/Design System/typography.dart';
-import 'package:wetwo_app/Components/icon_button.dart';
+import 'package:wetwo_app/Components/buttons/icon_button.dart';
 import 'package:wetwo_app/main.dart';
-import 'package:wetwo_app/Components/toast_message.dart';
-import 'package:wetwo_app/Components/bottom_action_button.dart';
+import 'package:wetwo_app/Components/feedback/toast_message.dart';
+import 'package:wetwo_app/Components/buttons/bottom_action_button.dart';
 import 'user_data_screen.dart';
 
 class OtpScreen extends StatefulWidget {

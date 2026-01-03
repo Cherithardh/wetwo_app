@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:wetwo_app/Components/bill_card.dart';
-import 'package:wetwo_app/Components/budget_card.dart';
-import 'package:wetwo_app/Components/goal_status_card.dart';
-import 'package:wetwo_app/Components/goals_greeting_card.dart';
-import 'package:wetwo_app/Components/insight_text_card.dart';
-import 'package:wetwo_app/Components/large_transaction_card.dart';
-import 'package:wetwo_app/Components/milestone_card.dart';
-import 'package:wetwo_app/Components/month_selector.dart';
-import 'package:wetwo_app/Components/portfolio_card.dart';
-import 'package:wetwo_app/Components/spending_overview_card.dart';
-import 'package:wetwo_app/Components/stat_card.dart';
 import 'package:wetwo_app/constants/app_icons.dart';
+import 'package:wetwo_app/Components/cards/bill_card.dart';
+import 'package:wetwo_app/Components/cards/budget_card.dart';
+import 'package:wetwo_app/Components/cards/goal_status_card.dart';
+import 'package:wetwo_app/Components/cards/goals_greeting_card.dart';
+import 'package:wetwo_app/Components/cards/insight_text_card.dart';
+import 'package:wetwo_app/Components/cards/large_transaction_card.dart';
+import 'package:wetwo_app/Components/cards/milestone_card.dart';
+import 'package:wetwo_app/Components/charts/month_selector.dart';
+import 'package:wetwo_app/Components/cards/portfolio_card.dart';
+import 'package:wetwo_app/Components/cards/spending_overview_card.dart';
+import 'package:wetwo_app/Components/cards/stat_card.dart';
 
 class MonthlyReportScreen extends StatefulWidget {
   const MonthlyReportScreen({super.key});

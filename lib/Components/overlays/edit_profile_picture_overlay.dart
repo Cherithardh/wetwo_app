@@ -4,7 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:wetwo_app/Design%20System/colors.dart';
 import 'package:wetwo_app/constants/app_icons.dart';
-import 'package:wetwo_app/Components/toast_message.dart';
+import 'package:wetwo_app/Components/feedback/toast_message.dart';
 
 /// Edit Profile Picture Overlay
 /// Self-contained component that handles camera, gallery, and delete options

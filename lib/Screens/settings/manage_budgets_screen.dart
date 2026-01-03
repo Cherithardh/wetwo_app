@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import '../../Design System/colors.dart';
-import '../../Components/option_selector.dart';
+import 'package:wetwo_app/Design%20System/colors.dart';
+import 'package:wetwo_app/Components/overlays/option_selector.dart';
 
 class ManageBudgetsScreen extends StatefulWidget {
   const ManageBudgetsScreen({super.key});
