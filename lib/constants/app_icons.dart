@@ -128,6 +128,7 @@ class AppIcons {
   static const String coinStack = '$_otherPath/coin_stack_icon.svg';
   static const String moneyBagHeld = '$_otherPath/money_bag_held_icon.svg';
   static const String piggyBank = '$_otherPath/piggy_bank_icon.svg';
+  static const String piggyBankSaving = '$_otherPath/piggy_bank.svg';
   static const String piggyCoinDrop = '$_otherPath/piggy_coin_drop_icon.svg';
   static const String receipt = '$_otherPath/reciept.svg';
 
