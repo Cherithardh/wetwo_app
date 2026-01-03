@@ -223,13 +223,17 @@ class _OnboardingScreen3State extends State<OnboardingScreen3> {
   Widget _buildOptionButton(String text, bool isSelected) {
     return GestureDetector(
       onTap: () => _toggleSelection(text),
-      child: Container(
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
         padding: const EdgeInsets.symmetric(vertical: 22, horizontal: 16),
         decoration: BoxDecoration(
-          color: Colors.transparent,
+          color: isSelected ? const Color(0xFFFF6134) : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? Colors.white : const Color(0xFF333333),
+            color: isSelected
+                ? const Color(0xFFFF6134)
+                : const Color(0xFF333333),
             width: 1,
           ),
         ),

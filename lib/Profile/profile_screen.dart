@@ -1,13 +1,27 @@
 import 'package:flutter/material.dart';
 import '../Design System/colors.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import '../constants/app_icons.dart';
 import '../Screens/settings/settings_screen.dart';
 import '../goals/one_goal_screen.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
   final String? partnerName = "Priya";
   static const Color _cardColor = Color(0xFF202027);
+
+  // Track expansion state for each section
+  final Map<String, bool> _expandedSections = {
+    'Gold': false,
+    'Equity': false,
+    'Crypto': false,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -25,34 +39,39 @@ class ProfileScreen extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      GestureDetector(
-                        onTap: () => Navigator.pop(context),
-                        child: Container(
-                          width: 44,
-                          height: 44,
-                          decoration: BoxDecoration(
-                            color: AppColors.lightNavyBlue,
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: AppColors.cloudWhite.withOpacity(0.2),
-                              width: 1,
+                      Row(
+                        children: [
+                          GestureDetector(
+                            onTap: () => Navigator.pop(context),
+                            child: Container(
+                              width: 44,
+                              height: 44,
+                              decoration: BoxDecoration(
+                                color: AppColors.lightNavyBlue,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: AppColors.cloudWhite.withOpacity(0.2),
+                                  width: 1,
+                                ),
+                              ),
+                              child: const Icon(
+                                Icons.chevron_left,
+                                color: AppColors.cloudWhite,
+                                size: 24,
+                              ),
                             ),
                           ),
-                          child: const Icon(
-                            Icons.chevron_left,
-                            color: AppColors.cloudWhite,
-                            size: 24,
+                          const SizedBox(width: 16),
+                          const Text(
+                            "Profile",
+                            style: TextStyle(
+                              color: AppColors.cloudWhite,
+                              fontFamily: "Helvetica Neue",
+                              fontSize: 22,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
-                        ),
-                      ),
-                      const Text(
-                        "Profile",
-                        style: TextStyle(
-                          color: AppColors.cloudWhite,
-                          fontFamily: "Helvetica Neue",
-                          fontSize: 22,
-                          fontWeight: FontWeight.w500,
-                        ),
+                        ],
                       ),
                       Container(
                         width: 44,
@@ -249,10 +268,10 @@ class ProfileScreen extends StatelessWidget {
                         ),
                         child: Row(
                           children: [
-                            const Icon(
-                              Icons.local_fire_department,
-                              color: Colors.orange,
-                              size: 32,
+                            Image.asset(
+                              AppIcons.fireIcon,
+                              width: 32,
+                              height: 32,
                             ),
                             const SizedBox(width: 12),
                             Column(
@@ -294,10 +313,10 @@ class ProfileScreen extends StatelessWidget {
                         ),
                         child: Row(
                           children: [
-                            const Icon(
-                              Icons.savings,
-                              color: Color(0xFFE57373),
-                              size: 32,
+                            SvgPicture.asset(
+                              AppIcons.piggyBank,
+                              width: 32,
+                              height: 32,
                             ),
                             const SizedBox(width: 12),
                             Column(
@@ -455,11 +474,35 @@ class ProfileScreen extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 16),
-                      _buildAssetRow("Gold", "₹3,63,952", AppColors.cyan),
+                      _buildExpandableAssetSection(
+                        "Gold",
+                        "₹3,63,952",
+                        AppColors.cyan,
+                        [
+                          {'name': 'Sovereign Gold Bonds', 'value': '₹2,33,952'},
+                          {'name': 'Gold Coins', 'value': '₹1,33,952'},
+                        ],
+                      ),
                       const SizedBox(height: 12),
-                      _buildAssetRow("Equity", "₹12,46,780", AppColors.green),
+                      _buildExpandableAssetSection(
+                        "Equity",
+                        "₹12,46,780",
+                        AppColors.green,
+                        [
+                          {'name': 'Parag Parik Flexi Cap Fund', 'value': '₹8,33,952'},
+                          {'name': 'HDFC BlueChip Fund', 'value': '₹4,12,828'},
+                        ],
+                      ),
                       const SizedBox(height: 12),
-                      _buildAssetRow("Crypto", "₹2,10,102", AppColors.red),
+                      _buildExpandableAssetSection(
+                        "Crypto",
+                        "₹2,10,102",
+                        AppColors.red,
+                        [
+                          {'name': 'Bitcoin', 'value': '₹1,50,100'},
+                          {'name': 'Solana', 'value': '₹60,002'},
+                        ],
+                      ),
                     ],
                   ),
                 ),
@@ -572,8 +615,25 @@ class ProfileScreen extends StatelessWidget {
   }
 
   // --- WIDGET HELPERS ---
-  Widget _buildAssetRow(String name, String value, Color dotColor) {
-    return Row(
+  Widget _buildExpandableAssetSection(
+    String name,
+    String value,
+    Color dotColor,
+    List<Map<String, String>> subItems,
+  ) {
+    final isExpanded = _expandedSections[name] ?? false;
+
+    return Column(
+      children: [
+        GestureDetector(
+          onTap: () {
+            setState(() {
+              _expandedSections[name] = !isExpanded;
+            });
+          },
+          child: Container(
+            color: Colors.transparent,
+            child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Row(
@@ -609,14 +669,71 @@ class ProfileScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            const Icon(
+                    AnimatedRotation(
+                      turns: isExpanded ? 0.5 : 0.0,
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeInOut,
+                      child: const Icon(
               Icons.keyboard_arrow_down,
               color: Color(0xFF717171),
               size: 18,
             ),
+              ),
+            ),
           ],
         ),
+              ],
+            ),
+          ),
+        ),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeInOut,
+          child: isExpanded
+              ? Column(
+                  children: [
+                    const SizedBox(height: 12),
+                    ...subItems.map(
+                      (item) => Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: _buildSubItem(
+                          item['name']!,
+                          item['value']!,
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              : const SizedBox.shrink(),
+        ),
       ],
+    );
+  }
+
+  Widget _buildSubItem(String name, String value) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 20),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            name,
+            style: TextStyle(
+              color: AppColors.cloudWhite.withOpacity(0.7),
+              fontSize: 13,
+              fontFamily: "Geist",
+            ),
+          ),
+          Text(
+            value,
+            style: TextStyle(
+              color: AppColors.cloudWhite.withOpacity(0.7),
+              fontSize: 13,
+              fontFamily: "Geist",
+            ),
+          ),
+        ],
+      ),
     );
   }
 

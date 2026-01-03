@@ -1,4 +1,5 @@
 import 'package:wetwo_app/models/monthly_contri_model.dart';
+import 'package:wetwo_app/constants/app_icons.dart';
 import '../models/goals_model.dart';
 
 final MonthlyContributionModel mockContributionData = MonthlyContributionModel(
@@ -19,7 +20,7 @@ final List<GoalsModel> mockGoalsData = [
     date: DateTime(2025, 11, 23),
     targetAmount: 300000,
     savedAmount: 166000,
-    iconData: 'assets/cheers.svg',
+    iconData: AppIcons.goalCheers,
     participants: [
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOALqcMjby_cOSIr-3GFWRO_zY_j0qcB4zRA&s',
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOALqcMjby_cOSIr-3GFWRO_zY_j0qcB4zRA&s',
@@ -30,7 +31,7 @@ final List<GoalsModel> mockGoalsData = [
     date: DateTime(2025, 10, 30),
     targetAmount: 180000,
     savedAmount: 118800,
-    iconData: 'assets/bank.svg',
+    iconData: AppIcons.goalPiggyBank,
     participants: [],
   ),
   GoalsModel(
@@ -38,7 +39,7 @@ final List<GoalsModel> mockGoalsData = [
     date: DateTime(2027, 8, 23),
     targetAmount: 30000000,
     savedAmount: 24000000,
-    iconData: 'assets/home.svg', 
+    iconData: AppIcons.goalHome,
     participants: [
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOALqcMjby_cOSIr-3GFWRO_zY_j0qcB4zRA&s',
       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOALqcMjby_cOSIr-3GFWRO_zY_j0qcB4zRA&s',

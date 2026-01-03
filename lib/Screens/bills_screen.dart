@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
 import 'dart:ui';
 import 'package:wetwo_app/blocs/bills/bills_bloc.dart';
@@ -584,11 +585,10 @@ class _MonthExpansionTileState extends State<_MonthExpansionTile> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Image.asset(
+        SvgPicture.asset(
           bill.iconAsset,
           height: 18,
-          errorBuilder: (_, __, ___) =>
-              const Icon(Icons.receipt, size: 18, color: Colors.white54),
+          colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
         ),
       ],
     );
@@ -772,10 +772,14 @@ class _BillCardState extends State<_BillCard> {
                             shape: BoxShape.circle,
                           ),
                           child: Center(
-                            child: Image.asset(
+                            child: SvgPicture.asset(
                               widget.bill.iconAsset,
                               width: 32,
                               height: 32,
+                              colorFilter: const ColorFilter.mode(
+                                Colors.white,
+                                BlendMode.srcIn,
+                              ),
                             ),
                           ),
                         ),

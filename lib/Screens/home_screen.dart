@@ -2,6 +2,7 @@ import 'dart:math';
 import 'dart:ui'; // Required for BackdropFilter
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:wetwo_app/constants/app_icons.dart';
 
 // ---------------------------------------------------------------------------
 // IMPORTS (Replace with your actual file paths)
@@ -239,7 +240,7 @@ class _TopNavBar extends StatelessWidget {
                         size: 24,
                       )
                     : SvgPicture.asset(
-                        'assets/user-button.svg',
+                        AppIcons.user,
                         key: const ValueKey('personal'),
                         width: 24,
                         height: 24,
@@ -2014,6 +2015,8 @@ class _BudgetCategoryItemState extends State<_BudgetCategoryItem>
                       Divider(color: Colors.white.withOpacity(0.1), height: 1),
                       const SizedBox(height: 8),
                       ...widget.subItems,
+                      const SizedBox(height: 8),
+                      Divider(color: Colors.white.withOpacity(0.1), height: 1),
                     ],
                   )
                 : const SizedBox.shrink(),
@@ -2033,52 +2036,61 @@ class _BudgetSubItem extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
-      child: Row(
-        children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: const Icon(Icons.child_care, color: Colors.black, size: 20),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                  ),
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8.0),
+          child: Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                Text(
-                  date,
-                  style: TextStyle(
-                    color: Colors.white.withOpacity(0.5),
-                    fontSize: 12,
-                  ),
+                child: const Icon(
+                  Icons.child_care,
+                  color: Colors.black,
+                  size: 20,
                 ),
-              ],
-            ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    Text(
+                      date,
+                      style: TextStyle(
+                        color: Colors.white.withOpacity(0.5),
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Text(
+                amount,
+                style: TextStyle(
+                  color: Colors.white.withOpacity(0.7),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
           ),
-          Text(
-            amount,
-            style: TextStyle(
-              color: Colors.white.withOpacity(0.7),
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
-      ),
+        ),
+        Divider(color: Colors.white.withOpacity(0.1), height: 1, thickness: 1),
+      ],
     );
   }
 }
@@ -2100,7 +2112,7 @@ class _RecentTransactionsList extends StatelessWidget {
         "Chips",
         "Wednesday 10:08am",
         "- ₹35",
-        Icons.local_pizza_outlined,
+        AppIcons.categoryPizza,
         "Food",
         "Cash",
       ),
@@ -2108,7 +2120,7 @@ class _RecentTransactionsList extends StatelessWidget {
         "Onam Event",
         "Wednesday 8:23am",
         "- ₹99",
-        Icons.confirmation_number_outlined,
+        AppIcons.categoryEntertainment,
         "Entertainment",
         "UPI",
       ),
@@ -2116,48 +2128,57 @@ class _RecentTransactionsList extends StatelessWidget {
         "California Burrito",
         "Tuesday 5:53pm",
         "- ₹1,375",
-        Icons.lunch_dining,
+        AppIcons.merchantCaliforniaBurrito,
         "Food",
         "Cash",
       ),
       _TransactionData(
-        "Uber Ride",
-        "Tuesday 2:30pm",
-        "- ₹245",
-        Icons.local_taxi,
-        "Transport",
+        "McDonald's",
+        "07 Sep 12:36pm",
+        "- ₹630",
+        AppIcons.merchantMcdonalds,
+        "Food",
         "UPI",
       ),
       _TransactionData(
-        "Netflix",
-        "Monday 11:00pm",
-        "- ₹649",
-        Icons.movie_outlined,
-        "Entertainment",
+        "Metro Hyderabad",
+        "07 Sep 11:23am",
+        "- ₹102",
+        AppIcons.merchantMetroHyd,
+        "Transport",
         "Card",
       ),
       _TransactionData(
-        "Groceries",
-        "Monday 6:45pm",
-        "- ₹2,340",
-        Icons.shopping_cart,
-        "Shopping",
-        "UPI",
+        "Bike Maintenance",
+        "03 Sep 6:33pm",
+        "- ₹200",
+        AppIcons.categoryWrench,
+        "Transport",
+        "Cash",
       ),
       _TransactionData(
-        "Coffee",
-        "Sunday 9:15am",
-        "- ₹180",
-        Icons.coffee,
+        "Petrol",
+        "03 Sep 6:26pm",
+        "- ₹1,144",
+        AppIcons.categoryFuel,
+        "Transport",
+        "Cash",
+      ),
+
+      _TransactionData(
+        "Bheemas",
+        "01 Sep 11:37am",
+        "- ₹80",
+        AppIcons.merchantSwiggy,
         "Food",
         "Cash",
       ),
       _TransactionData(
-        "Electricity Bill",
-        "Saturday 3:00pm",
-        "- ₹1,850",
-        Icons.bolt,
-        "Utilities",
+        "PVR",
+        "28 Aug 9:53pm",
+        "- ₹400",
+        AppIcons.merchantPvr,
+        "Entertainment",
         "Card",
       ),
     ];
@@ -2218,151 +2239,207 @@ class _TransactionDetailModal extends StatelessWidget {
             child: GestureDetector(
               onTap: () {}, // Prevent close when tapping modal
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
+                padding: const EdgeInsets.symmetric(horizontal: 18),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Header section
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Icon
-                        Container(
-                          width: 70,
-                          height: 70,
-                          decoration: const BoxDecoration(
-                            color: Colors.white,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(data.icon, color: Colors.black, size: 35),
-                        ),
-                        const SizedBox(width: 16),
-                        // Info
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "10 Sep, 10:08 AM",
-                                style: TextStyle(
-                                  color: Colors.white.withOpacity(0.6),
-                                  fontFamily: "Geist",
-                                  fontSize: 14,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Row(
-                                children: [
-                                  const Text(
-                                    "Alankar",
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontFamily: "Geist",
-                                      fontSize: 24,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    "(Madineni Anitha)",
-                                    style: TextStyle(
-                                      color: Colors.white.withOpacity(0.5),
-                                      fontFamily: "Geist",
-                                      fontSize: 14,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                        // Edit button
-                        Row(
-                          children: [
-                            Text(
-                              "Edit",
-                              style: TextStyle(
-                                color: Colors.white.withOpacity(0.7),
-                                fontFamily: "Geist",
-                                fontSize: 14,
-                              ),
-                            ),
-                            const SizedBox(width: 4),
-                            Icon(
-                              Icons.edit_outlined,
-                              color: Colors.white.withOpacity(0.7),
-                              size: 16,
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 20),
-                    // Details card
-                    Container(
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF2A2A2E),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border(
-                          left: BorderSide(
-                            color: Colors.orange.shade400,
-                            width: 4,
-                          ),
-                        ),
-                      ),
-                      child: Column(
+                    // Header section (outside scalloped container)
+                    Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          _buildDetailRow(
-                            "Amount",
-                            data.amount.replaceAll("- ", "") + "0",
+                          // Icon - 66x66 container with 42x42 icon
+                          Container(
+                            width: 66,
+                            height: 66,
+                            padding: const EdgeInsets.all(12),
+                            decoration: const BoxDecoration(
+                              color: Colors.white,
+                              shape: BoxShape.circle,
+                            ),
+                            child: data.iconPath.toLowerCase().endsWith('.svg')
+                                ? SvgPicture.asset(
+                                    data.iconPath,
+                                    width: 42,
+                                    height: 42,
+                                    fit: BoxFit.contain,
+                                    colorFilter: const ColorFilter.mode(
+                                      Colors.black,
+                                      BlendMode.srcIn,
+                                    ),
+                                  )
+                                : Image.asset(
+                                    data.iconPath,
+                                    width: 42,
+                                    height: 42,
+                                    fit: BoxFit.contain,
+                                  ),
                           ),
-                          const SizedBox(height: 16),
-                          _buildDetailRow("What you bought", data.title),
-                          const SizedBox(height: 16),
-                          _buildDetailRow("Category", data.category),
-                          const SizedBox(height: 16),
-                          _buildDetailRow("Payment Method", data.method),
-                          const SizedBox(height: 16),
-                          _buildDetailRow("UPI Transaction ID", "520899237896"),
+                          const SizedBox(width: 20),
+                          // Info
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      "10 Sep, 10:08 AM",
+                                      style: const TextStyle(
+                                        color: Color(0xFF646470),
+                                        fontFamily: "Geist",
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w500,
+                                        height: 1.0,
+                                      ),
+                                    ),
+                                    // Edit button
+                                    GestureDetector(
+                                      onTap: () {},
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(1),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Text(
+                                              "Edit",
+                                              style: TextStyle(
+                                                color: Colors.white.withOpacity(
+                                                  0.7,
+                                                ),
+                                                fontFamily: "Geist",
+                                                fontSize: 14,
+                                              ),
+                                            ),
+                                            const SizedBox(width: 4),
+                                            Icon(
+                                              Icons.edit_outlined,
+                                              color: Colors.white.withOpacity(
+                                                0.7,
+                                              ),
+                                              size: 14,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 8),
+                                Row(
+                                  children: [
+                                    const Text(
+                                      "Alankar",
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontFamily: "Geist",
+                                        fontSize: 26,
+                                        fontWeight: FontWeight.w500,
+                                        height: 1.0,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Flexible(
+                                      child: Text(
+                                        "(Madineni Anitha)",
+                                        style: TextStyle(
+                                          color: Colors.white.withOpacity(0.5),
+                                          fontFamily: "Geist",
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w500,
+                                          height: 1.0,
+                                          letterSpacing: 0.5,
+                                        ),
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                     ),
-                    const SizedBox(height: 100),
-                    // Call for Dispute button
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.pop(context);
-                        // TODO: Handle dispute call
-                      },
+                    const SizedBox(height: 20),
+                    // Details card with scalloped bottom edge
+                    ClipPath(
+                      clipper: _ScallopedClipper(),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 32,
-                          vertical: 16,
-                        ),
+                        width: double.infinity,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFF8A65),
-                          borderRadius: BorderRadius.circular(30),
+                          color: const Color(0xFF2A2A2E),
+                          borderRadius: BorderRadius.circular(20),
                         ),
-                        child: Row(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
-                          children: const [
-                            Icon(
-                              Icons.phone_outlined,
-                              color: Colors.white,
-                              size: 22,
+                          children: [
+                            _buildDetailRow(
+                              "Amount",
+                              data.amount.replaceAll("- ", "") + "0",
                             ),
-                            SizedBox(width: 12),
-                            Text(
-                              "Call for Dispute",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontFamily: "Geist",
-                                fontSize: 18,
-                                fontWeight: FontWeight.w600,
-                              ),
+                            const SizedBox(height: 16),
+                            _buildDetailRow("What you bought", data.title),
+                            const SizedBox(height: 16),
+                            _buildDetailRow("Category", data.category),
+                            const SizedBox(height: 16),
+                            _buildDetailRow("Payment Method", data.method),
+                            const SizedBox(height: 16),
+                            _buildDetailRow(
+                              "UPI Transaction ID",
+                              "520899237896",
                             ),
+                            const SizedBox(height: 16),
                           ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 32),
+                    // Call button
+                    Center(
+                      child: GestureDetector(
+                        onTap: () {
+                          Navigator.pop(context);
+                          // TODO: Handle dispute call
+                        },
+                        child: Container(
+                          height: 57,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 24,
+                            vertical: 16,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFF6134),
+                            borderRadius: BorderRadius.circular(30),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: const [
+                              Icon(
+                                Icons.phone_outlined,
+                                color: Colors.white,
+                                size: 20,
+                              ),
+                              SizedBox(width: 10),
+                              Text(
+                                "Call for Dispute",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontFamily: "Geist",
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                  height: 1.0,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -2379,6 +2456,7 @@ class _TransactionDetailModal extends StatelessWidget {
   Widget _buildDetailRow(String label, String value) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Text(
           label,
@@ -2386,20 +2464,68 @@ class _TransactionDetailModal extends StatelessWidget {
             color: Colors.white.withOpacity(0.6),
             fontFamily: "Geist",
             fontSize: 16,
-          ),
-        ),
-        Text(
-          value,
-          style: const TextStyle(
-            color: Colors.white,
-            fontFamily: "Geist",
-            fontSize: 16,
             fontWeight: FontWeight.w500,
+          ),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        const SizedBox(width: 16),
+        Flexible(
+          child: Text(
+            value,
+            style: const TextStyle(
+              color: Colors.white,
+              fontFamily: "Geist",
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
+            ),
+            textAlign: TextAlign.right,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
         ),
       ],
     );
   }
+}
+
+// Custom clipper for scalloped bottom edge
+class _ScallopedClipper extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) {
+    final path = Path();
+    const scallops = 15; // Number of scallops
+    final scallopWidth = size.width / scallops;
+    final scallopRadius = scallopWidth / 2;
+
+    // Start from top-left
+    path.moveTo(0, 0);
+
+    // Top edge
+    path.lineTo(size.width, 0);
+
+    // Right edge
+    path.lineTo(size.width, size.height - scallopRadius);
+
+    // Bottom edge with scallops (right to left)
+    for (int i = scallops - 1; i >= 0; i--) {
+      final x = i * scallopWidth;
+      path.arcToPoint(
+        Offset(x, size.height - scallopRadius),
+        radius: Radius.circular(scallopRadius),
+        clockwise: false,
+      );
+    }
+
+    // Left edge
+    path.lineTo(0, 0);
+    path.close();
+
+    return path;
+  }
+
+  @override
+  bool shouldReclip(CustomClipper<Path> oldClipper) => false;
 }
 
 class _TransactionItemRow extends StatelessWidget {
@@ -2415,7 +2541,27 @@ class _TransactionItemRow extends StatelessWidget {
           color: Colors.black,
           borderRadius: BorderRadius.circular(12),
         ),
-        child: Icon(data.icon, color: Colors.white, size: 20),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: Center(
+            child: data.iconPath.toLowerCase().endsWith('.svg')
+                ? SvgPicture.asset(
+                    data.iconPath,
+                    width: 28,
+                    height: 28,
+                    colorFilter: const ColorFilter.mode(
+                      Colors.white,
+                      BlendMode.srcIn,
+                    ),
+                  )
+                : Image.asset(
+                    data.iconPath,
+                    width: 32,
+                    height: 32,
+                    fit: BoxFit.contain,
+                  ),
+          ),
+        ),
       ),
       const SizedBox(width: 16),
       Expanded(
@@ -2456,12 +2602,12 @@ class _TransactionItemRow extends StatelessWidget {
 
 class _TransactionData {
   final String title, date, amount, category, method;
-  final IconData icon;
+  final String iconPath;
   _TransactionData(
     this.title,
     this.date,
     this.amount,
-    this.icon,
+    this.iconPath,
     this.category,
     this.method,
   );
@@ -2542,7 +2688,7 @@ class _IncomeSourceModal extends StatelessWidget {
     insetPadding: const EdgeInsets.symmetric(horizontal: 20),
     child: Container(
       width: 337,
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+      clipBehavior: Clip.hardEdge,
       decoration: BoxDecoration(
         color: const Color(0xFF1E1E20),
         borderRadius: BorderRadius.circular(25),
@@ -2550,77 +2696,97 @@ class _IncomeSourceModal extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                "Income Source",
-                style: TextStyle(
-                  color: Colors.white,
-                  fontFamily: "Geist",
-                  fontSize: 22,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              GestureDetector(
-                onTap: () => Navigator.pop(context),
-                child: Container(
-                  padding: const EdgeInsets.all(4),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.1),
-                    shape: BoxShape.circle,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  "Income Source",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontFamily: "Geist",
+                    fontSize: 22,
+                    fontWeight: FontWeight.w500,
                   ),
-                  child: const Icon(Icons.close, color: Colors.white, size: 20),
                 ),
-              ),
-            ],
+                GestureDetector(
+                  onTap: () => Navigator.pop(context),
+                  child: Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.1),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.close,
+                      color: Colors.white,
+                      size: 20,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 16),
+          // Total Card
           Container(
             width: double.infinity,
-            height: 80,
+            height: 60,
             decoration: BoxDecoration(
-              color: const Color(0xFF333333),
+              color: const Color(0xFF1E1E20),
               borderRadius: BorderRadius.circular(15),
+              // Could add pattern image here if available, e.g.
+              // image: DecorationImage(image: AssetImage('assets/bar-texture.png'), fit: BoxFit.cover, opacity: 0.2),
             ),
-            child: const Column(
+            alignment: Alignment.center,
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: [
+              children: const [
                 Text(
                   "₹24,000",
                   style: TextStyle(
                     color: Colors.white,
-                    fontFamily: "Geist",
-                    fontSize: 32,
+                    fontFamily: "Helvetica Neue",
+                    fontSize: 26, // Updated font size
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                SizedBox(height: 2),
+                SizedBox(height: 4),
                 Text(
                   "Earned this Month",
                   style: TextStyle(
                     color: Color(0xFF8E8E93),
                     fontFamily: "Geist",
-                    fontSize: 12,
+                    fontSize: 10, // Updated font size
                     fontWeight: FontWeight.w500,
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 24),
-          const _IncomeListItem(
-            icon: Icons.work_outline,
-            label: "Salary",
-            percent: "83%",
-            amount: "₹20k",
-          ),
-          const SizedBox(height: 16),
-          const _IncomeListItem(
-            icon: Icons.code,
-            label: "Coding Freelance",
-            percent: "17%",
-            amount: "₹4k",
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+            child: Column(
+              children: const [
+                _IncomeListItem(
+                  icon: Icons.work_outline,
+                  label: "Salary",
+                  percent: "83%",
+                  amount: "₹20k",
+                  isSelected:
+                      true, // To show the blue border/highlight style if needed
+                ),
+                const SizedBox(height: 16),
+                _IncomeListItem(
+                  icon: Icons.code,
+                  label: "Coding Freelance",
+                  percent: "17%",
+                  amount: "₹4k",
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -2631,11 +2797,13 @@ class _IncomeSourceModal extends StatelessWidget {
 class _IncomeListItem extends StatelessWidget {
   final IconData icon;
   final String label, percent, amount;
+  final bool isSelected;
   const _IncomeListItem({
     required this.icon,
     required this.label,
     required this.percent,
     required this.amount,
+    this.isSelected = false,
   });
   @override
   Widget build(BuildContext context) => Row(
@@ -2649,7 +2817,7 @@ class _IncomeListItem extends StatelessWidget {
         ),
         child: Icon(icon, color: Colors.black, size: 22),
       ),
-      const SizedBox(width: 16),
+      const SizedBox(width: 14),
       Text(
         label,
         style: const TextStyle(
@@ -2663,13 +2831,13 @@ class _IncomeListItem extends StatelessWidget {
       Text(
         percent,
         style: const TextStyle(
-          color: Color(0xFF8E8E93),
+          color: Color(0xFF636366),
           fontFamily: "Geist",
           fontSize: 14,
           fontWeight: FontWeight.w500,
         ),
       ),
-      const SizedBox(width: 12),
+      const SizedBox(width: 8),
       Text(
         amount,
         style: const TextStyle(

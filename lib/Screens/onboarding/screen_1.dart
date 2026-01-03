@@ -198,14 +198,18 @@ class _OnboardingScreen1State extends State<OnboardingScreen1> {
     final isSelected = _selectedOption == id;
     return GestureDetector(
       onTap: () => setState(() => _selectedOption = id),
-      child: Container(
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
         width: double.infinity,
         padding: const EdgeInsets.symmetric(vertical: 24),
         decoration: BoxDecoration(
-          color: Colors.transparent,
+          color: isSelected ? const Color(0xFFFF6134) : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? Colors.white : const Color(0xFF333333),
+            color: isSelected
+                ? const Color(0xFFFF6134)
+                : const Color(0xFF333333),
             width: 1,
           ),
         ),

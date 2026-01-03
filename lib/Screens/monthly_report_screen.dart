@@ -11,6 +11,7 @@ import 'package:wetwo_app/Components/month_selector.dart';
 import 'package:wetwo_app/Components/portfolio_card.dart';
 import 'package:wetwo_app/Components/spending_overview_card.dart';
 import 'package:wetwo_app/Components/stat_card.dart';
+import 'package:wetwo_app/constants/app_icons.dart';
 
 class MonthlyReportScreen extends StatefulWidget {
   const MonthlyReportScreen({super.key});
@@ -44,7 +45,7 @@ class _MonthlyReportScreenState extends State<MonthlyReportScreen> {
                 Navigator.of(context).pop();
               },
               icon: SvgPicture.asset(
-                'assets/back-button.svg',
+                AppIcons.chevronLeft,
                 width: 24,
                 height: 24,
                 colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn),
@@ -59,7 +60,7 @@ class _MonthlyReportScreenState extends State<MonthlyReportScreen> {
           actions: [
             IconButton(
               icon: SvgPicture.asset(
-                'assets/share-button.svg',
+                AppIcons.share,
                 width: 18,
                 height: 18,
                 colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn),
@@ -118,7 +119,7 @@ class _MonthlyReportScreenState extends State<MonthlyReportScreen> {
                   Padding(
                     padding: const EdgeInsets.all(2),
                     child: SvgPicture.asset(
-                      "assets/down-arrow-button.svg",
+                      AppIcons.chevronDown,
                       width: 14,
                       height: 7,
                       colorFilter: ColorFilter.mode(
@@ -168,7 +169,7 @@ class _MonthlyReportScreenState extends State<MonthlyReportScreen> {
                   Padding(
                     padding: const EdgeInsets.all(2),
                     child: SvgPicture.asset(
-                      "assets/right-arrow-button.svg",
+                      AppIcons.chevronRight,
                       width: 7,
                       height: 14,
                       colorFilter: ColorFilter.mode(
@@ -434,7 +435,7 @@ class _MonthlyReportScreenState extends State<MonthlyReportScreen> {
                 title: "Vacation",
                 amount: "₹300,000",
                 date: "Nov 23, 2025",
-                iconPath: "assets/cheers.svg",
+                iconPath: AppIcons.goalCheers,
                 isAchieved: true,
                 isShared: true,
                 sharedAvatarUrls: [
@@ -447,7 +448,7 @@ class _MonthlyReportScreenState extends State<MonthlyReportScreen> {
                 title: "Bike",
                 amount: "₹4,50,000",
                 date: "Nov 23, 2025",
-                iconPath: "assets/cheers.svg",
+                iconPath: AppIcons.goalCheers,
                 isAchieved: true,
                 isShared: false,
               ),
@@ -456,7 +457,7 @@ class _MonthlyReportScreenState extends State<MonthlyReportScreen> {
                 title: "Emergency Fund",
                 amount: "₹180,000",
                 date: "Oct 30, 2025",
-                iconPath: "assets/bank.svg",
+                iconPath: AppIcons.goalPiggyBank,
                 progress: 0.65,
                 isAchieved: false,
                 savedAmount: "₹1.18L",

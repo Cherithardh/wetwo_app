@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wetwo_app/models/calendar_day_model.dart';
 
 class CalendarGrid extends StatelessWidget {
@@ -135,7 +136,13 @@ class CalendarDayCell extends StatelessWidget {
   Widget _buildSingleBillView(CalendarDayModel day) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
-      children: [Image.asset(day.bills[0].iconAsset, height: 24)],
+      children: [
+        SvgPicture.asset(
+          day.bills[0].iconAsset,
+          height: 24,
+          colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+        ),
+      ],
     );
   }
 

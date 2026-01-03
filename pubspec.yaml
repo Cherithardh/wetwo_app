@@ -60,6 +60,7 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^3.0.0
   flutter_launcher_icons: ^0.14.3
+  image: ^4.7.2
 
 flutter_launcher_icons:
   ios: true
@@ -83,6 +84,11 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/icons/
+    - assets/icons/goals/
+    - assets/icons/bills/
+    - assets/icons/merchants/
+    - assets/icons/category/
+    - assets/icons/other/
     # This line includes the new folder where you saved the invite partner image
     - assets/images/ 
     - assets/ 

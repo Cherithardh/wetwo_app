@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wetwo_app/Design%20System/colors.dart';
+import 'package:wetwo_app/constants/app_icons.dart';
 
 /// Edit Profile Picture Overlay
 /// Shows options to take photo, choose photo, or delete photo
@@ -94,7 +95,7 @@ class EditProfilePictureOverlay extends StatelessWidget {
                           ),
                         ),
                         SvgPicture.asset(
-                          'assets/icons/Camera Icon.svg',
+                          AppIcons.camera,
                           width: 24,
                           height: 24,
                           colorFilter: const ColorFilter.mode(
@@ -127,7 +128,7 @@ class EditProfilePictureOverlay extends StatelessWidget {
                           ),
                         ),
                         SvgPicture.asset(
-                          'assets/icons/Gallery Icon.svg',
+                          AppIcons.gallery,
                           width: 24,
                           height: 24,
                           colorFilter: const ColorFilter.mode(
@@ -167,7 +168,7 @@ class EditProfilePictureOverlay extends StatelessWidget {
                     ),
                   ),
                   SvgPicture.asset(
-                    'assets/icons/Delete Icon.svg',
+                    AppIcons.delete,
                     width: 24,
                     height: 24,
                     colorFilter: const ColorFilter.mode(

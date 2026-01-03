@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:wetwo_app/main.dart';
+import 'package:wetwo_app/constants/app_icons.dart';
 import 'user_data_screen.dart';
 import 'otp_screen.dart';
 import 'package:wetwo_app/Components/error_message.dart';
@@ -245,10 +246,6 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _buildGoogleIcon() {
-    return SvgPicture.asset(
-      'assets/icons/google_logo.svg',
-      width: 20,
-      height: 20,
-    );
+    return SvgPicture.asset(AppIcons.merchantGoogle, width: 20, height: 20);
   }
 }

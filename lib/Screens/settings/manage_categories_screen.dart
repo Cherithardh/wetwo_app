@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../Design System/colors.dart';
+import '../../constants/app_icons.dart';
 
 // ==============================================================================
 // 1. MAIN MENU: MANAGE CATEGORIES
@@ -693,19 +694,19 @@ class _SmartCategorizeScreenState extends State<SmartCategorizeScreen> {
   final List<Map<String, dynamic>> _merchants = [
     {
       "name": "Netflix",
-      "icon": Icons.movie_creation_outlined,
+      "icon": AppIcons.merchantNetflix,
       "color": AppColors.red,
       "category": "Entertainment",
     },
     {
       "name": "Swiggy",
-      "icon": Icons.delivery_dining,
+      "icon": AppIcons.merchantSwiggy,
       "color": AppColors.turkishOrange,
       "category": "Food",
     },
     {
       "name": "McDonald’s",
-      "icon": Icons.fastfood,
+      "icon": AppIcons.merchantMcdonalds,
       "color": const Color(0xFFFFB300),
       "category": "Food",
     },
@@ -812,11 +813,18 @@ class _SmartCategorizeScreenState extends State<SmartCategorizeScreen> {
                       final merchant = _merchants[index];
                       return Row(
                         children: [
-                          Icon(
-                            merchant['icon'],
-                            color: merchant['color'],
-                            size: 24,
-                          ),
+                          merchant['icon'] is String
+                              ? Image.asset(
+                                  merchant['icon'],
+                                  width: 24,
+                                  height: 24,
+                                  fit: BoxFit.contain,
+                                )
+                              : Icon(
+                                  merchant['icon'],
+                                  color: merchant['color'],
+                                  size: 24,
+                                ),
                           const SizedBox(width: 16),
                           SizedBox(
                             width: 100,

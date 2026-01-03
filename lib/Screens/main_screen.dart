@@ -7,6 +7,7 @@ import 'package:wetwo_app/Screens/monthly_report_screen.dart';
 import 'package:wetwo_app/Screens/transactions_screen.dart';
 import 'package:wetwo_app/Screens/home_screen.dart';
 import 'package:wetwo_app/Profile/profile_screen.dart';
+import 'package:wetwo_app/constants/app_icons.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -75,7 +76,7 @@ class _MainScreenState extends State<MainScreen> {
                         );
                       },
                       icon: SvgPicture.asset(
-                        'assets/menu-button.svg',
+                        AppIcons.hamburgerMenu,
                         width: 24,
                         height: 24,
                         colorFilter: ColorFilter.mode(
@@ -101,7 +102,7 @@ class _MainScreenState extends State<MainScreen> {
                     ),
                     child: IconButton(
                       icon: SvgPicture.asset(
-                        'assets/user-button.svg',
+                        AppIcons.user,
                         width: 24,
                         height: 24,
                         colorFilter: ColorFilter.mode(
@@ -192,25 +193,25 @@ class _MainScreenState extends State<MainScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         _buildNavItem(
-                          asset: 'assets/home_icon.png',
+                          asset: AppIcons.home,
                           index: 0,
                           label: "Home",
                           width: 91,
                         ),
                         _buildNavItem(
-                          asset: 'assets/goals.svg',
+                          asset: AppIcons.goalIcon,
                           index: 1,
                           label: "Goals",
                           width: 91,
                         ),
                         _buildNavItem(
-                          asset: 'assets/bill.svg',
+                          asset: AppIcons.receipt,
                           index: 2,
                           label: "Bills",
                           width: 85,
                         ),
                         _buildNavItem(
-                          asset: 'assets/wallet.svg',
+                          asset: AppIcons.wallet,
                           index: 3,
                           label: "Transactions",
                           width: 128,

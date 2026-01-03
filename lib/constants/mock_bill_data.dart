@@ -1,35 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:wetwo_app/models/bill_info_model.dart';
 import 'package:wetwo_app/models/calendar_day_model.dart';
+import 'package:wetwo_app/constants/app_icons.dart';
 
 const _netflix = BillInfoModel(
   name: "Netflix",
   amount: 649,
-  iconAsset: "assets/netflix.png",
+  iconAsset: AppIcons.billNetflix,
   dotColor: Colors.red,
 );
 const _spotify = BillInfoModel(
   name: "Spotify",
   amount: 129,
-  iconAsset: "assets/airtel.png",
+  iconAsset: AppIcons.billAirtel,
   dotColor: Colors.green,
 );
 const _bank = BillInfoModel(
   name: "Bank",
   amount: 1722,
-  iconAsset: "assets/bank.svg",
+  iconAsset: AppIcons.goalPiggyBank,
   dotColor: Colors.yellow,
 );
 const _electricity = BillInfoModel(
   name: "Electricity",
   amount: 2500,
-  iconAsset: "assets/airtel.png",
+  iconAsset: AppIcons.billThunder,
   dotColor: Colors.orange,
 );
 const _internet = BillInfoModel(
   name: "Internet",
   amount: 999,
-  iconAsset: "assets/airtel.png",
+  iconAsset: AppIcons.billAirtel,
   dotColor: Colors.blue,
 );
 

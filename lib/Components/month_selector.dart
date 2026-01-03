@@ -1,6 +1,6 @@
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:wetwo_app/constants/app_icons.dart';
 
 class MonthSelector extends StatelessWidget {
   const MonthSelector({super.key});
@@ -10,14 +10,11 @@ class MonthSelector extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Transform.rotate(
-          angle: pi,
-          child: SvgPicture.asset(
-            "assets/right-arrow-button.svg",
-            width: 7,
-            height: 14,
-            colorFilter: ColorFilter.mode(Colors.grey, BlendMode.srcIn),
-          ),
+        SvgPicture.asset(
+          AppIcons.chevronLeft,
+          width: 14,
+          height: 14,
+          colorFilter: ColorFilter.mode(Colors.grey, BlendMode.srcIn),
         ),
         const SizedBox(width: 20),
         const Text(
@@ -30,8 +27,8 @@ class MonthSelector extends StatelessWidget {
         ),
         const SizedBox(width: 20),
         SvgPicture.asset(
-          "assets/right-arrow-button.svg",
-          width: 7,
+          AppIcons.chevronRight,
+          width: 14,
           height: 14,
           colorFilter: ColorFilter.mode(Colors.grey, BlendMode.srcIn),
         ),

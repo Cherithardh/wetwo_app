@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:wetwo_app/constants/app_icons.dart';
 
 class CategorySheetSection extends StatelessWidget {
   final Function(String categoryName, double amount, Color color)?
@@ -51,7 +52,7 @@ class CategorySheetSection extends StatelessWidget {
                     shape: BoxShape.circle,
                     border: Border.all(color: Colors.grey.shade300),
                   ),
-                  child: SvgPicture.asset("assets/filter.svg"),
+                  child: SvgPicture.asset(AppIcons.filter),
                 ),
               ),
             ],
@@ -68,7 +69,7 @@ class CategorySheetSection extends StatelessWidget {
                 '45k',
                 '46%',
                 const Color(0xFFFF6134),
-                "assets/house.svg",
+                AppIcons.categoryHouse,
               ),
               _buildCategoryItem(
                 'Food',
@@ -76,7 +77,7 @@ class CategorySheetSection extends StatelessWidget {
                 '15k',
                 '20%',
                 const Color(0xFF7F80E4),
-                "assets/pizza.svg",
+                AppIcons.categoryPizza,
               ),
               _buildCategoryItem(
                 'Shopping',
@@ -84,7 +85,7 @@ class CategorySheetSection extends StatelessWidget {
                 '7.5k',
                 '10%',
                 const Color(0xFFF8BE00),
-                "assets/bag.svg",
+                AppIcons.categoryShoppingBag,
               ),
               _buildCategoryItem(
                 'Groceries',
@@ -92,7 +93,7 @@ class CategorySheetSection extends StatelessWidget {
                 '15.5k',
                 '21%',
                 const Color(0xFF84B035),
-                "assets/grocery.svg",
+                AppIcons.categoryWheat,
               ),
               _buildCategoryItem(
                 'Petrol',
@@ -100,7 +101,7 @@ class CategorySheetSection extends StatelessWidget {
                 '2,670',
                 '3%',
                 const Color(0xFF7E7E7E),
-                "assets/fuel.svg",
+                AppIcons.categoryFuel,
               ),
               const SizedBox(height: 65),
             ],
