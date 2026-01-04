@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:wetwo_app/Design%20System/colors.dart';
 import 'package:wetwo_app/constants/app_icons.dart';
 import 'package:wetwo_app/Components/feedback/toast_message.dart';
@@ -25,6 +26,27 @@ class EditProfilePictureOverlay extends StatelessWidget {
 
   // Handle taking photo with camera
   Future<void> _handleTakePhoto(BuildContext context) async {
+    // Request camera permission first
+    final cameraStatus = await Permission.camera.request();
+
+    if (!cameraStatus.isGranted) {
+      // Close overlay first so toast appears on top
+      Navigator.pop(context);
+
+      if (context.mounted) {
+        if (cameraStatus.isPermanentlyDenied) {
+          showToastMessage(
+            context,
+            'Enable camera access in Settings',
+            type: 'error',
+          );
+        } else {
+          showToastMessage(context, 'Camera permission denied', type: 'error');
+        }
+      }
+      return;
+    }
+
     final ImagePicker picker = ImagePicker();
 
     try {
@@ -40,6 +62,7 @@ class EditProfilePictureOverlay extends StatelessWidget {
       }
     } catch (e) {
       // Handle camera access denied or error
+      Navigator.pop(context);
       if (context.mounted) {
         showToastMessage(context, 'Could not access camera', type: 'error');
       }
@@ -48,6 +71,27 @@ class EditProfilePictureOverlay extends StatelessWidget {
 
   // Handle choosing photo from gallery
   Future<void> _handleChoosePhoto(BuildContext context) async {
+    // Request photos permission first
+    final photosStatus = await Permission.photos.request();
+
+    if (!photosStatus.isGranted) {
+      // Close overlay first so toast appears on top
+      Navigator.pop(context);
+
+      if (context.mounted) {
+        if (photosStatus.isPermanentlyDenied) {
+          showToastMessage(
+            context,
+            'Enable photo access in Settings',
+            type: 'error',
+          );
+        } else {
+          showToastMessage(context, 'Photos permission denied', type: 'error');
+        }
+      }
+      return;
+    }
+
     final ImagePicker picker = ImagePicker();
 
     try {
@@ -76,6 +120,7 @@ class EditProfilePictureOverlay extends StatelessWidget {
       }
     } catch (e) {
       // Handle gallery access denied or error
+      Navigator.pop(context);
       if (context.mounted) {
         showToastMessage(context, 'Could not access photos', type: 'error');
       }

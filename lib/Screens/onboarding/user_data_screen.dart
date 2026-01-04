@@ -304,6 +304,7 @@ class _UserDataScreenState extends State<UserDataScreen> {
                                   color: AppColors.primaryText,
                                 ),
                               ),
+                              const SizedBox(width: 12),
                               Flexible(
                                 child: TextField(
                                   controller: _nameController,
@@ -346,6 +347,8 @@ class _UserDataScreenState extends State<UserDataScreen> {
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment
+                                .start, // Align to top if wraps
                             children: [
                               Text(
                                 'Email',
@@ -353,12 +356,15 @@ class _UserDataScreenState extends State<UserDataScreen> {
                                   color: AppColors.primaryText,
                                 ),
                               ),
-                              Text(
-                                widget.email,
-                                textAlign: TextAlign.right,
-                                style: AppTypography.label1.copyWith(
-                                  color: AppColors.primaryText.withValues(
-                                    alpha: 0.40,
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  widget.email,
+                                  textAlign: TextAlign.right,
+                                  style: AppTypography.label1.copyWith(
+                                    color: AppColors.primaryText.withValues(
+                                      alpha: 0.40,
+                                    ),
                                   ),
                                 ),
                               ),
