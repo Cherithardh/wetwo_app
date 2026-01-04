@@ -1716,184 +1716,216 @@ class _HomeBillCardState extends State<_HomeBillCard> {
 
   @override
   Widget build(BuildContext context) {
-    final dateStr =
+    final String formattedDate =
         "${widget.bill.dueDate.day} ${widget.monthName(widget.bill.dueDate.month)}";
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: Material(
-        color: Colors.transparent,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(24),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-            child: Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: const Color(0xFF1A1A1E).withOpacity(0.85),
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(
-                  color: Colors.white.withOpacity(0.1),
-                  width: 1,
-                ),
+    return Center(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(40), // Border Radius: 40px
+        child: BackdropFilter(
+          // Background blur: 20px (sigmaX/Y)
+          filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+          child: Container(
+            width: 258, // Fixed Width: 258px
+            height: 180, // Fixed Height: 180px
+            padding: const EdgeInsets.symmetric(
+              vertical: 24,
+            ), // Vertical Padding: 24px
+            decoration: BoxDecoration(
+              color: const Color(
+                0xFF1E1E20,
+              ).withOpacity(0.0), // Transparent background
+              borderRadius: BorderRadius.circular(40),
+              border: Border.all(
+                color: Colors.white.withOpacity(0.1), // Subtle border
+                width: 1,
               ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Left side content
-                  Flexible(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              width: 64,
-                              height: 64,
-                              decoration: const BoxDecoration(
-                                color: Color(0xFF2A2A2E),
-                                shape: BoxShape.circle,
-                              ),
-                              child: Center(
-                                child: Icon(
-                                  widget.bill.icon,
-                                  color: Colors.white,
-                                  size: 32,
+            ),
+            child: Stack(
+              children: [
+                // Main Content Column
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // --- TOP SECTION: Logo + Name + Date ---
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: Row(
+                        children: [
+                          // Logo Box (66x66)
+                          Container(
+                            width: 66,
+                            height: 66,
+                            padding: const EdgeInsets.all(12),
+                            decoration: const BoxDecoration(
+                              color: Color(0xFF1E1E20), // Dark Grey for logo bg
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(
+                              widget.bill.icon,
+                              color: Colors.white,
+                              size: 32,
+                            ),
+                          ),
+                          const SizedBox(width: 16), // Gap: 16px
+                          // Name & Date Wrapper
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  widget.bill.name, // e.g., "Netflix"
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontFamily: "Geist",
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.w500, // Medium
+                                    height: 1.0,
+                                  ),
                                 ),
-                              ),
-                            ),
-                            const SizedBox(width: 16),
-                            Flexible(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    widget.bill.name,
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 22,
-                                      fontWeight: FontWeight.w600,
-                                      fontFamily: "Geist",
-                                    ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  formattedDate, // e.g., "12 July"
+                                  style: const TextStyle(
+                                    color: Color(0xFFFCF3EC), // Fade White
+                                    fontFamily: "Geist",
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w500, // Medium
+                                    height: 1.6, // line-height 16px
                                   ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    dateStr,
-                                    style: TextStyle(
-                                      color: Colors.white.withOpacity(0.5),
-                                      fontSize: 14,
-                                      fontFamily: "Geist",
-                                    ),
-                                  ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                        const SizedBox(height: 24),
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.baseline,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            Text(
-                              '₹${widget.bill.amount.toInt()}',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 42,
-                                fontWeight: FontWeight.w600,
-                                fontFamily: "Geist",
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              '/month',
-                              style: TextStyle(
-                                color: Colors.white.withOpacity(0.4),
-                                fontSize: 22,
-                                fontWeight: FontWeight.w400,
-                                fontFamily: "Geist",
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  // Right side - Paid? toggle
-                  Container(
-                    width: 42,
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFCF3EC).withOpacity(0.25),
-                      borderRadius: BorderRadius.circular(30),
+
+                    // --- BOTTOM SECTION: Amount ---
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.baseline,
+                        textBaseline: TextBaseline.alphabetic,
+                        children: [
+                          Text(
+                            '₹${widget.bill.amount.toInt()}', // e.g., ₹499
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontFamily: "Geist",
+                              fontSize: 28, // Reduced to prevent slider overlay
+                              fontWeight: FontWeight.w700, // Bold
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            '/month',
+                            style: TextStyle(
+                              color: Colors.white.withOpacity(0.4),
+                              fontFamily: "Geist",
+                              fontSize: 20,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
+                  ],
+                ),
+
+                // --- RIGHT SIDE: Paid? Toggle Slider ---
+                Positioned(
+                  right: 16,
+                  top: 0, // Align with top content roughly
+                  bottom: 0, // Stretch vertically to center
+                  child: Center(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 4),
-                          child: Text(
-                            'Paid?',
-                            style: TextStyle(
-                              color: Colors.white.withOpacity(0.6),
-                              fontSize: 10,
-                              fontWeight: FontWeight.w500,
-                              fontFamily: "Geist",
-                            ),
+                        Text(
+                          "Paid?",
+                          style: TextStyle(
+                            color: Colors.white.withOpacity(0.6),
+                            fontFamily: "Geist",
+                            fontSize: 10,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                         const SizedBox(height: 4),
-                        GestureDetector(
-                          onTap: () {
-                            setState(() => _isPaid = false);
-                            Navigator.pop(context);
-                          },
-                          child: Container(
-                            width: 34,
-                            height: 34,
-                            decoration: const BoxDecoration(
-                              color: Color(0xFF7F80E4),
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(
-                              Icons.close,
-                              color: Colors.white,
-                              size: 20,
-                            ),
+
+                        // The Slider Container (42x83)
+                        Container(
+                          width: 42,
+                          height: 83,
+                          padding: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            color: const Color(
+                              0xFFFCF3EC,
+                            ).withOpacity(0.1), // Faint background
+                            borderRadius: BorderRadius.circular(30),
                           ),
-                        ),
-                        const SizedBox(height: 9),
-                        GestureDetector(
-                          onTap: () {
-                            setState(() => _isPaid = true);
-                            Navigator.pop(context);
-                          },
-                          child: Container(
-                            width: 34,
-                            height: 34,
-                            decoration: BoxDecoration(
-                              color: _isPaid == true
-                                  ? const Color(0xFF4CAF50)
-                                  : const Color(0xFF2A2A2E),
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(
-                              Icons.check,
-                              color: Colors.white,
-                              size: 20,
-                            ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              // Cross Button (Close/No)
+                              GestureDetector(
+                                onTap: () {
+                                  setState(() => _isPaid = false);
+                                  Navigator.pop(context); // Close modal
+                                },
+                                child: Container(
+                                  width: 34,
+                                  height: 34,
+                                  decoration: const BoxDecoration(
+                                    color: Color(
+                                      0xFF7F80E4,
+                                    ), // Purple/Blue accent from screenshot
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Icon(
+                                    Icons.close,
+                                    color: Colors.white,
+                                    size: 20,
+                                  ),
+                                ),
+                              ),
+
+                              // Tick Button (Yes/Paid)
+                              GestureDetector(
+                                onTap: () {
+                                  setState(() => _isPaid = true);
+                                  // Add logic to mark bill as paid here
+                                  Navigator.pop(context);
+                                },
+                                child: Container(
+                                  width:
+                                      34, // Slightly smaller visual touch target in stack
+                                  height: 34,
+                                  decoration: BoxDecoration(
+                                    // If paid, show green, else show dark grey placeholder
+                                    color: _isPaid == true
+                                        ? const Color(0xFF4CAF50)
+                                        : Colors.transparent,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Icon(
+                                    Icons.check,
+                                    color: Colors.white.withOpacity(
+                                      0.3,
+                                    ), // Faded tick initially
+                                    size: 20,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
@@ -2005,21 +2037,27 @@ class _BudgetCategoryItemState extends State<_BudgetCategoryItem>
               minHeight: 4,
             ),
           ),
-          AnimatedSize(
+          TweenAnimationBuilder<double>(
+            tween: Tween<double>(begin: 0.0, end: _isExpanded ? 1.0 : 0.0),
             duration: const Duration(milliseconds: 300),
             curve: Curves.easeInOut,
-            child: _isExpanded
-                ? Column(
-                    children: [
-                      const SizedBox(height: 16),
-                      Divider(color: Colors.white.withOpacity(0.1), height: 1),
-                      const SizedBox(height: 8),
-                      ...widget.subItems,
-                      const SizedBox(height: 8),
-                      Divider(color: Colors.white.withOpacity(0.1), height: 1),
-                    ],
-                  )
-                : const SizedBox.shrink(),
+            builder: (context, value, child) {
+              return ClipRect(
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  heightFactor: value,
+                  child: child,
+                ),
+              );
+            },
+            child: Column(
+              children: [
+                const SizedBox(height: 16),
+                Divider(color: Colors.white.withOpacity(0.1), height: 1),
+                const SizedBox(height: 8),
+                ...widget.subItems,
+              ],
+            ),
           ),
         ],
       ),

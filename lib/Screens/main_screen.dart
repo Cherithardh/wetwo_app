@@ -138,6 +138,21 @@ class _MainScreenState extends State<MainScreen> {
     );
   }
 
+  double _getNavBarWidth() {
+    switch (_selectedIndex) {
+      case 0: // Home
+        return 269;
+      case 1: // Goals
+        return 269;
+      case 2: // Bills
+        return 263;
+      case 3: // Transactions
+        return 302;
+      default:
+        return 269;
+    }
+  }
+
   Widget _buildCustomNavigationBar() {
     return SizedBox(
       height: 88,
@@ -169,95 +184,111 @@ class _MainScreenState extends State<MainScreen> {
           ),
           // Navigation bar content
           Positioned(
-            left: 16,
-            right: 16,
+            left: 12,
+            right: 12,
             bottom: 28,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                // Nav bar pill container
-                Expanded(
-                  child: Container(
-                    height: 60,
-                    padding: const EdgeInsets.only(
-                      top: 4,
-                      right: 5,
-                      bottom: 4,
-                      left: 5,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                // Calculate max width for nav bar (total width - add button - gap)
+                final double gap = (_selectedIndex == 0 || _selectedIndex == 3)
+                    ? 1.0
+                    : 0.0;
+                final double maxNavBarWidth = constraints.maxWidth - 60 - gap;
+                final double navBarWidth = _getNavBarWidth().clamp(
+                  0.0,
+                  maxNavBarWidth,
+                );
+
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // Nav bar pill container
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeInOut,
+                      width: navBarWidth,
+                      height: 60,
+                      padding: const EdgeInsets.only(
+                        top: 4,
+                        right: 5,
+                        bottom: 4,
+                        left: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF010101),
+                        borderRadius: BorderRadius.circular(30),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          _buildNavItem(
+                            asset: AppIcons.home,
+                            index: 0,
+                            label: "Home",
+                            width: 91,
+                          ),
+                          _buildNavItem(
+                            asset: AppIcons.goalIcon,
+                            index: 1,
+                            label: "Goals",
+                            width: 91,
+                          ),
+                          _buildNavItem(
+                            asset: AppIcons.receipt,
+                            index: 2,
+                            label: "Bills",
+                            width: 85,
+                          ),
+                          _buildNavItem(
+                            asset: AppIcons.wallet,
+                            index: 3,
+                            label: "Transactions",
+                            width: 128,
+                          ),
+                        ],
+                      ),
                     ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF010101),
-                      borderRadius: BorderRadius.circular(30),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        _buildNavItem(
-                          asset: AppIcons.home,
-                          index: 0,
-                          label: "Home",
-                          width: 91,
+                    if (_selectedIndex == 0 || _selectedIndex == 3)
+                      const SizedBox(width: 1),
+                    // Add button
+                    GestureDetector(
+                      key: _fabKey,
+                      onTap: () {},
+                      onLongPressStart: (details) {
+                        _dragPosition = details.globalPosition;
+                        _showQuickActionsOverlay(context);
+                      },
+                      onLongPressMoveUpdate: (details) {
+                        _dragPosition = details.globalPosition;
+                        _quickActionsOverlay?.markNeedsBuild();
+                      },
+                      onLongPressEnd: (details) {
+                        _handleQuickActionSelection(details.globalPosition);
+                        _hideQuickActionsOverlay();
+                      },
+                      child: Container(
+                        width: 60,
+                        height: 60,
+                        decoration: const BoxDecoration(
+                          color: Color(0xFF010101),
+                          shape: BoxShape.circle,
                         ),
-                        _buildNavItem(
-                          asset: AppIcons.goalIcon,
-                          index: 1,
-                          label: "Goals",
-                          width: 91,
-                        ),
-                        _buildNavItem(
-                          asset: AppIcons.receipt,
-                          index: 2,
-                          label: "Bills",
-                          width: 85,
-                        ),
-                        _buildNavItem(
-                          asset: AppIcons.wallet,
-                          index: 3,
-                          label: "Transactions",
-                          width: 128,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                // Add button
-                GestureDetector(
-                  key: _fabKey,
-                  onTap: () {},
-                  onLongPressStart: (details) {
-                    _dragPosition = details.globalPosition;
-                    _showQuickActionsOverlay(context);
-                  },
-                  onLongPressMoveUpdate: (details) {
-                    _dragPosition = details.globalPosition;
-                    _quickActionsOverlay?.markNeedsBuild();
-                  },
-                  onLongPressEnd: (details) {
-                    _handleQuickActionSelection(details.globalPosition);
-                    _hideQuickActionsOverlay();
-                  },
-                  child: Container(
-                    width: 60,
-                    height: 60,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFF010101),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Center(
-                      child: SvgPicture.asset(
-                        'assets/add-button.svg',
-                        width: 32,
-                        height: 32,
-                        colorFilter: const ColorFilter.mode(
-                          Colors.white,
-                          BlendMode.srcIn,
+                        child: Center(
+                          child: SvgPicture.asset(
+                            'assets/add-button.svg',
+                            width: 32,
+                            height: 32,
+                            colorFilter: const ColorFilter.mode(
+                              Colors.white,
+                              BlendMode.srcIn,
+                            ),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ),
-              ],
+                  ],
+                );
+              },
             ),
           ),
         ],
