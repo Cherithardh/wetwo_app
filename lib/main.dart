@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wetwo_app/Screens/home_screen.dart';
 import 'package:wetwo_app/Screens/onboarding/login_screen.dart';
 import 'package:wetwo_app/repositories/bills_repository.dart';
-import 'package:wetwo_app/repositories/goals_repository.dart';
+import 'repositories/goals_repository.dart';
 import 'package:wetwo_app/backend/supabase_config.dart';
 import 'Screens/onboarding/screen_1.dart';
 import 'Screens/main_screen.dart';
@@ -41,7 +42,7 @@ class MyApp extends StatelessWidget {
         title: 'Expense Tracker',
         debugShowCheckedModeBanner: false,
         theme: ThemeData.dark().copyWith(scaffoldBackgroundColor: Colors.black),
-        home: const UserDataScreen(
+        home: UserDataScreen(
           email: 'madhavbhaskar2005@gmail.com',
           name: 'Madhav Bhaskar',
           profilePicture: '',

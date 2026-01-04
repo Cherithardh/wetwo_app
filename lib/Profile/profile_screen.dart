@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import '../Design System/colors.dart';
+import 'package:wetwo_app/Design System/colors.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../constants/app_icons.dart';
-import '../Screens/settings/settings_screen.dart';
-import '../goals/one_goal_screen.dart';
+import 'package:wetwo_app/constants/app_icons.dart';
+import 'package:wetwo_app/Screens/settings/settings_screen.dart';
+import 'package:wetwo_app/goals/one_goal_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -50,7 +50,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 color: AppColors.lightNavyBlue,
                                 shape: BoxShape.circle,
                                 border: Border.all(
-                                  color: AppColors.cloudWhite.withOpacity(0.2),
+                                  color: AppColors.cloudWhite.withValues(
+                                    alpha: 0.2,
+                                  ),
                                   width: 1,
                                 ),
                               ),
@@ -80,7 +82,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           color: AppColors.lightNavyBlue,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: AppColors.cloudWhite.withOpacity(0.2),
+                            color: AppColors.cloudWhite.withValues(alpha: 0.2),
                             width: 1,
                           ),
                         ),
@@ -138,7 +140,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             Text(
                               "+91 83287 69264",
                               style: TextStyle(
-                                color: AppColors.cloudWhite.withOpacity(0.5),
+                                color: AppColors.cloudWhite.withValues(
+                                  alpha: 0.5,
+                                ),
                                 fontFamily: "Helvetica Neue",
                                 fontSize: 14,
                               ),
@@ -172,11 +176,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         color: _cardColor,
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: Row(
+                      child: const Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Row(
-                            children: const [
+                            children: [
                               Icon(
                                 Icons.supervised_user_circle_outlined,
                                 color: AppColors.cloudWhite,
@@ -194,7 +198,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                             ],
                           ),
-                          const Icon(
+                          Icon(
                             Icons.chevron_right,
                             color: AppColors.turkishOrange,
                             size: 20,
@@ -230,7 +234,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             Text(
                               partnerName!,
                               style: TextStyle(
-                                color: AppColors.cloudWhite.withOpacity(0.7),
+                                color: AppColors.cloudWhite.withValues(
+                                  alpha: 0.7,
+                                ),
                                 fontFamily: "Geist",
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
@@ -274,10 +280,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               height: 32,
                             ),
                             const SizedBox(width: 12),
-                            Column(
+                            const Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisAlignment: MainAxisAlignment.center,
-                              children: const [
+                              children: [
                                 Text(
                                   "Budget Streak",
                                   style: TextStyle(
@@ -319,10 +325,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               height: 32,
                             ),
                             const SizedBox(width: 12),
-                            Column(
+                            const Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisAlignment: MainAxisAlignment.center,
-                              children: const [
+                              children: [
                                 Text(
                                   "Saving Streak",
                                   style: TextStyle(
@@ -372,9 +378,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Row(
+                      const Row(
                         crossAxisAlignment: CrossAxisAlignment.end,
-                        children: const [
+                        children: [
                           Text(
                             "₹20,25,626",
                             style: TextStyle(
@@ -414,7 +420,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           Text(
                             "₹17,56,680",
                             style: TextStyle(
-                              color: AppColors.cloudWhite.withOpacity(0.7),
+                              color: AppColors.cloudWhite.withValues(
+                                alpha: 0.7,
+                              ),
                               fontFamily: "Helvetica Neue",
                               fontSize: 16,
                             ),
@@ -443,8 +451,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Row(
-                        children: const [
+                      const Row(
+                        children: [
                           SizedBox(
                             width: 20,
                             child: Text(
@@ -479,7 +487,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         "₹3,63,952",
                         AppColors.cyan,
                         [
-                          {'name': 'Sovereign Gold Bonds', 'value': '₹2,33,952'},
+                          {
+                            'name': 'Sovereign Gold Bonds',
+                            'value': '₹2,33,952',
+                          },
                           {'name': 'Gold Coins', 'value': '₹1,33,952'},
                         ],
                       ),
@@ -489,7 +500,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         "₹12,46,780",
                         AppColors.green,
                         [
-                          {'name': 'Parag Parik Flexi Cap Fund', 'value': '₹8,33,952'},
+                          {
+                            'name': 'Parag Parik Flexi Cap Fund',
+                            'value': '₹8,33,952',
+                          },
                           {'name': 'HDFC BlueChip Fund', 'value': '₹4,12,828'},
                         ],
                       ),
@@ -600,7 +614,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Text(
                   "Member Since August 2025",
                   style: TextStyle(
-                    color: AppColors.cloudWhite.withOpacity(0.4),
+                    color: AppColors.cloudWhite.withValues(alpha: 0.4),
                     fontFamily: "Helvetica Neue",
                     fontSize: 12,
                   ),
@@ -634,54 +648,53 @@ class _ProfileScreenState extends State<ProfileScreen> {
           child: Container(
             color: Colors.transparent,
             child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Row(
-          children: [
-            Container(
-              width: 8,
-              height: 8,
-              decoration: BoxDecoration(
-                color: dotColor,
-                shape: BoxShape.circle,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Text(
-              name,
-              style: const TextStyle(
-                color: AppColors.cloudWhite,
-                fontSize: 14,
-                fontFamily: "Geist",
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ],
-        ),
-        Row(
-          children: [
-            Text(
-              value,
-              style: TextStyle(
-                color: AppColors.cloudWhite.withOpacity(0.9),
-                fontSize: 14,
-                fontFamily: "Geist",
-              ),
-            ),
-            const SizedBox(width: 8),
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      width: 8,
+                      height: 8,
+                      decoration: BoxDecoration(
+                        color: dotColor,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Text(
+                      name,
+                      style: const TextStyle(
+                        color: AppColors.cloudWhite,
+                        fontSize: 14,
+                        fontFamily: "Geist",
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+                Row(
+                  children: [
+                    Text(
+                      value,
+                      style: TextStyle(
+                        color: AppColors.cloudWhite.withValues(alpha: 0.9),
+                        fontSize: 14,
+                        fontFamily: "Geist",
+                      ),
+                    ),
+                    const SizedBox(width: 8),
                     AnimatedRotation(
                       turns: isExpanded ? 0.5 : 0.0,
                       duration: const Duration(milliseconds: 300),
                       curve: Curves.easeInOut,
                       child: const Icon(
-              Icons.keyboard_arrow_down,
-              color: Color(0xFF717171),
-              size: 18,
-            ),
-              ),
-            ),
-          ],
-        ),
+                        Icons.keyboard_arrow_down,
+                        color: Color(0xFF717171),
+                        size: 18,
+                      ),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
@@ -696,10 +709,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ...subItems.map(
                       (item) => Padding(
                         padding: const EdgeInsets.only(bottom: 12),
-                        child: _buildSubItem(
-                          item['name']!,
-                          item['value']!,
-                        ),
+                        child: _buildSubItem(item['name']!, item['value']!),
                       ),
                     ),
                   ],
@@ -719,7 +729,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Text(
             name,
             style: TextStyle(
-              color: AppColors.cloudWhite.withOpacity(0.7),
+              color: AppColors.cloudWhite.withValues(alpha: 0.7),
               fontSize: 13,
               fontFamily: "Geist",
             ),
@@ -727,7 +737,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Text(
             value,
             style: TextStyle(
-              color: AppColors.cloudWhite.withOpacity(0.7),
+              color: AppColors.cloudWhite.withValues(alpha: 0.7),
               fontSize: 13,
               fontFamily: "Geist",
             ),
@@ -787,7 +797,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildDivider() {
-    return Container(height: 1, color: AppColors.cloudWhite.withOpacity(0.1));
+    return Container(
+      height: 1,
+      color: AppColors.cloudWhite.withValues(alpha: 0.1),
+    );
   }
 }
 
@@ -830,7 +843,7 @@ class _ManageSIPsScreen extends StatelessWidget {
                           color: AppColors.lightNavyBlue,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: AppColors.cloudWhite.withOpacity(0.2),
+                            color: AppColors.cloudWhite.withValues(alpha: 0.2),
                             width: 1,
                           ),
                         ),
@@ -911,7 +924,7 @@ class _SipItem extends StatelessWidget {
         Text(
           amount,
           style: TextStyle(
-            color: Colors.white.withOpacity(0.5),
+            color: Colors.white.withValues(alpha: 0.5),
             fontSize: 16,
             fontWeight: FontWeight.w500,
             fontFamily: "Geist",
@@ -1045,8 +1058,8 @@ class _EditSipSheetState extends State<_EditSipSheet> {
                     color: const Color(0xFF4A4A4A),
                     borderRadius: BorderRadius.circular(6),
                   ),
-                  child: Row(
-                    children: const [
+                  child: const Row(
+                    children: [
                       CircleAvatar(
                         radius: 8,
                         backgroundColor: Colors.orange,
@@ -1285,7 +1298,9 @@ class _AchievedGoalsScreen extends StatelessWidget {
                             color: AppColors.lightNavyBlue,
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: AppColors.cloudWhite.withOpacity(0.2),
+                              color: AppColors.cloudWhite.withValues(
+                                alpha: 0.2,
+                              ),
                               width: 1,
                             ),
                           ),
@@ -1310,14 +1325,14 @@ class _AchievedGoalsScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 10),
-                _GoalCard(
+                const _GoalCard(
                   title: "Vacation",
                   date: "Achieved on Nov 23, 2025",
                   amount: "₹300,000",
                   isShared: true,
                 ),
                 const SizedBox(height: 16),
-                _GoalCard(
+                const _GoalCard(
                   title: "Bike",
                   date: "Achieved on Nov 23, 2025",
                   amount: "₹4,50,000",
@@ -1400,7 +1415,7 @@ class _GoalCard extends StatelessWidget {
                   Text(
                     date,
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.5),
+                      color: Colors.white.withValues(alpha: 0.5),
                       fontSize: 12,
                       fontFamily: "Geist",
                     ),
@@ -1412,7 +1427,7 @@ class _GoalCard extends StatelessWidget {
                         Text(
                           "Shared Goal",
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.5),
+                            color: Colors.white.withValues(alpha: 0.5),
                             fontSize: 12,
                             fontFamily: "Geist",
                           ),
@@ -1498,7 +1513,7 @@ class _InvitePartnerScreenState extends State<_InvitePartnerScreen> {
                         color: AppColors.lightNavyBlue,
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: AppColors.cloudWhite.withOpacity(0.2),
+                          color: AppColors.cloudWhite.withValues(alpha: 0.2),
                           width: 1,
                         ),
                       ),

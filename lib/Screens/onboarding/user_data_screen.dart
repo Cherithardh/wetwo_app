@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:wetwo_app/Design%20System/colors.dart';
@@ -52,13 +53,115 @@ class _UserDataScreenState extends State<UserDataScreen> {
   }
 
   Future<void> _selectDate() async {
-    final DateTime? picked = await showDatePicker(
+    if (Platform.isIOS) {
+      // iOS: Show Cupertino wheel picker
+      await _showCupertinoDatePicker();
+    } else {
+      // Android: Show Material calendar picker
+      await _showMaterialDatePicker();
+    }
+  }
+
+  // iOS-style date picker (wheel/slider)
+  Future<void> _showCupertinoDatePicker() async {
+    DateTime tempDate =
+        _selectedDOB ?? DateTime.now().subtract(const Duration(days: 365 * 18));
+
+    await showCupertinoModalPopup<void>(
       context: context,
-      initialDate: DateTime.now().subtract(
-        const Duration(days: 365 * 18),
-      ), // Default to 18 years ago
-      firstDate: DateTime(1900), // Oldest selectable date
-      lastDate: DateTime.now(), // Can't select future dates
+      builder: (BuildContext context) {
+        return Container(
+          height: 300,
+          padding: const EdgeInsets.only(top: 6),
+          margin: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+          ),
+          color: CupertinoColors.systemBackground.resolveFrom(context),
+          child: SafeArea(
+            top: false,
+            child: Column(
+              children: [
+                // Done button row
+                Container(
+                  color: CupertinoColors.systemBackground.resolveFrom(context),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      CupertinoButton(
+                        child: Text(
+                          'Cancel',
+                          style: TextStyle(color: AppColors.turkishOrange),
+                        ),
+                        onPressed: () => Navigator.pop(context),
+                      ),
+                      CupertinoButton(
+                        child: Text(
+                          'Done',
+                          style: TextStyle(color: AppColors.turkishOrange),
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            _selectedDOB = tempDate;
+                          });
+                          Navigator.pop(context);
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+                // The date picker
+                Expanded(
+                  child: CupertinoDatePicker(
+                    mode: CupertinoDatePickerMode.date,
+                    initialDateTime: tempDate,
+                    minimumDate: DateTime(1900),
+                    maximumDate: DateTime.now(),
+                    onDateTimeChanged: (DateTime newDate) {
+                      tempDate = newDate;
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  // Android-style date picker (calendar) with smooth animation
+  Future<void> _showMaterialDatePicker() async {
+    final DateTime initialDate =
+        _selectedDOB ?? DateTime.now().subtract(const Duration(days: 365 * 18));
+
+    final DateTime? picked = await showGeneralDialog<DateTime>(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: 'Date Picker',
+      barrierColor: Colors.black54,
+      transitionDuration: const Duration(milliseconds: 300),
+      transitionBuilder: (context, animation, secondaryAnimation, child) {
+        // Slide up + fade animation
+        return SlideTransition(
+          position:
+              Tween<Offset>(
+                begin: const Offset(0, 0.3), // Start slightly below
+                end: Offset.zero,
+              ).animate(
+                CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+              ),
+          child: FadeTransition(opacity: animation, child: child),
+        );
+      },
+      pageBuilder: (context, animation, secondaryAnimation) {
+        return Center(
+          child: DatePickerDialog(
+            initialDate: initialDate,
+            firstDate: DateTime(1900),
+            lastDate: DateTime.now(),
+          ),
+        );
+      },
     );
 
     if (picked != null) {
