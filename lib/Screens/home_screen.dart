@@ -99,7 +99,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         Container(
                           width: 1,
-                          height: 80,
+                          height: 100,
                           margin: const EdgeInsets.symmetric(horizontal: 12),
                           color: Colors.white.withOpacity(0.3),
                         ),
@@ -370,44 +370,10 @@ class _IncomeExpenseStack extends StatelessWidget {
             right: 0,
             child: GestureDetector(
               onTap: () => _showIncomeDetails(context),
-              child: Container(
+              child: Image.asset(
+                'assets/Income.png',
                 height: 87,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 12,
-                ),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF333333),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      isShared ? "Combined Income" : "Income", // Dynamic Label
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontFamily: "Geist",
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    const Spacer(),
-                    const Align(
-                      alignment: Alignment.centerRight,
-                      child: Text(
-                        "₹24,000",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontFamily: "Helvetica Neue",
-                          fontSize: 18,
-                          fontWeight: FontWeight.w500,
-                          height: 1.22, // line-height 22px / font-size 18px
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+                fit: BoxFit.cover,
               ),
             ),
           ),
@@ -2028,14 +1994,30 @@ class _BudgetCategoryItemState extends State<_BudgetCategoryItem>
             ),
           ),
           const SizedBox(height: 12),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(2),
-            child: LinearProgressIndicator(
-              value: widget.progress,
-              backgroundColor: const Color(0xFF2C2C2E),
-              valueColor: AlwaysStoppedAnimation<Color>(widget.color),
-              minHeight: 4,
-            ),
+          Row(
+            children: [
+              Expanded(
+                flex: (widget.progress * 100).toInt(),
+                child: Container(
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: widget.color,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 4),
+              Expanded(
+                flex: ((1 - widget.progress) * 100).toInt(),
+                child: Container(
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF2C2C2E),
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+              ),
+            ],
           ),
           TweenAnimationBuilder<double>(
             tween: Tween<double>(begin: 0.0, end: _isExpanded ? 1.0 : 0.0),
@@ -2809,7 +2791,7 @@ class _IncomeSourceModal extends StatelessWidget {
             child: Column(
               children: const [
                 _IncomeListItem(
-                  icon: Icons.work_outline,
+                  icon: Icons.business,
                   label: "Salary",
                   percent: "83%",
                   amount: "₹20k",
@@ -2818,7 +2800,7 @@ class _IncomeSourceModal extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 _IncomeListItem(
-                  icon: Icons.code,
+                  icon: Icons.code_rounded,
                   label: "Coding Freelance",
                   percent: "17%",
                   amount: "₹4k",
@@ -2850,10 +2832,10 @@ class _IncomeListItem extends StatelessWidget {
         width: 44,
         height: 44,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: const Color(0xFFD1D1D6),
           borderRadius: BorderRadius.circular(12),
         ),
-        child: Icon(icon, color: Colors.black, size: 22),
+        child: Icon(icon, color: const Color(0xFF3C3C43), size: 24),
       ),
       const SizedBox(width: 14),
       Text(

@@ -171,6 +171,7 @@ class AppIcons {
   static const String workflowMilestones =
       '$_otherPath/workflow_milestones_icon.svg';
   static const String whatsapp = '$_otherPath/whatsapp.svg';
+  static const String moreDetailsBox = 'assets/More_details_box.svg';
 
   // Devices
   static const String desktop = '$_otherPath/desktop_icon.svg';

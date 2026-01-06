@@ -372,6 +372,7 @@ class _TransactionsScreenState extends State<TransactionsScreen>
   }) {
     return SingleChildScrollView(
       physics: const ScrollPhysics(),
+      padding: const EdgeInsets.only(bottom: 100), // Increased scrollable area
       child: Column(
         children: [
           SizedBox(height: 75),
@@ -423,6 +424,8 @@ class _TransactionsScreenState extends State<TransactionsScreen>
               );
             },
           ),
+          // White bottom space
+          Container(height: 100, color: Colors.white),
         ],
       ),
     );
