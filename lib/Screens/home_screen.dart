@@ -3764,7 +3764,7 @@ class _RecentTransactionsList extends StatelessWidget {
         "California Burrito",
         "Tuesday 5:53pm",
         "- ₹1,375",
-        AppIcons.merchantCaliforniaBurrito,
+        AppIcons.categoryShoppingBag,
         "Food",
         "Cash",
       ),
@@ -3772,7 +3772,7 @@ class _RecentTransactionsList extends StatelessWidget {
         "McDonald's",
         "07 Sep 12:36pm",
         "- ₹630",
-        AppIcons.merchantMcdonalds,
+        AppIcons.categoryPizza, // Replaced: merchantMcdonalds deleted
         "Food",
         "UPI",
       ),
@@ -3780,7 +3780,7 @@ class _RecentTransactionsList extends StatelessWidget {
         "Metro Hyderabad",
         "07 Sep 11:23am",
         "- ₹102",
-        AppIcons.merchantMetroHyd,
+        AppIcons.categoryBus, // Replaced: merchantMetroHyd deleted
         "Transport",
         "Card",
       ),
@@ -3805,7 +3805,7 @@ class _RecentTransactionsList extends StatelessWidget {
         "Bheemas",
         "01 Sep 11:37am",
         "- ₹80",
-        AppIcons.merchantSwiggy,
+        AppIcons.categoryPizza, // Replaced: merchantSwiggy deleted
         "Food",
         "Cash",
       ),
@@ -3813,7 +3813,7 @@ class _RecentTransactionsList extends StatelessWidget {
         "PVR",
         "28 Aug 9:53pm",
         "- ₹400",
-        AppIcons.merchantPvr,
+        AppIcons.categoryMovie, // Replaced: merchantPvr deleted
         "Entertainment",
         "Card",
       ),

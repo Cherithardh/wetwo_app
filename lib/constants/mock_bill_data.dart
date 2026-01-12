@@ -6,31 +6,31 @@ import 'package:wetwo_app/constants/app_icons.dart';
 const _netflix = BillInfoModel(
   name: "Netflix",
   amount: 649,
-  iconAsset: AppIcons.merchantNetflix,
+  iconAsset: AppIcons.categoryMovie, // Replaced: merchantNetflix deleted
   dotColor: Colors.red,
 );
 const _spotify = BillInfoModel(
   name: "Spotify",
   amount: 129,
-  iconAsset: AppIcons.merchantGoogle,
+  iconAsset: AppIcons.merchantGoogle, // SVG exists
   dotColor: Colors.green,
 );
 const _bank = BillInfoModel(
   name: "Bank",
   amount: 1722,
-  iconAsset: AppIcons.merchantApple,
+  iconAsset: AppIcons.categoryBuilding, // Replaced: merchantApple deleted
   dotColor: Colors.yellow,
 );
 const _electricity = BillInfoModel(
   name: "Electricity",
   amount: 2500,
-  iconAsset: AppIcons.merchantSwiggy,
+  iconAsset: AppIcons.billThunder, // Replaced: merchantSwiggy deleted
   dotColor: Colors.orange,
 );
 const _internet = BillInfoModel(
   name: "Internet",
   amount: 999,
-  iconAsset: AppIcons.merchantYoutube,
+  iconAsset: AppIcons.categoryBrowser, // Replaced: merchantYoutube deleted
   dotColor: Colors.blue,
 );
 

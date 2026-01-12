@@ -16,7 +16,7 @@ class AppIcons {
   static const String goalCheers = '$_goalsPath/cheers_icon.svg';
   static const String goalHome = '$_goalsPath/home_icon.svg';
   static const String goalPiggyBank = '$_goalsPath/piggy_bank_icon.svg';
-  static const String goalTarget = '$_goalsPath/target_icon.png';
+  //   static const String goalTarget = '$_goalsPath/target_icon.png';
   static const String goalIcon = 'assets/goals.svg';
 
   // ============== BILL ICONS ==============
@@ -31,26 +31,26 @@ class AppIcons {
   static const String billYoutube = '$_billsPath/youtube_logo.svg';
 
   // ============== MERCHANT ICONS (PNG) ==============
-  static const String merchantApple = '$_merchantsPath/apple_logo.png';
-  static const String merchantCaliforniaBurrito =
-      '$_merchantsPath/california_burrito_color.png';
-  static const String merchantCrunchyroll =
-      '$_merchantsPath/crunchyroll_color.png';
-  static const String merchantGoogle = '$_merchantsPath/google_logo.png';
-  static const String merchantHm = '$_merchantsPath/h_and_m_color.png';
-  static const String merchantMcdonalds = '$_merchantsPath/mcdonalds_color.png';
-  static const String merchantMetroHyd = '$_merchantsPath/metro_hyd_color.png';
-  static const String merchantNetflix = '$_merchantsPath/netflix_color.png';
-  static const String merchantPvr = '$_merchantsPath/pvr_color.png';
-  static const String merchantSwiggy = '$_merchantsPath/swiggy_color.png';
-  static const String merchantYoutube = '$_merchantsPath/youtube_color.png';
+  //   static const String merchantApple = '$_merchantsPath/apple_logo.png';
+  //   static const String categoryShoppingBag =
+  //       '$_merchantsPath/california_burrito_color.png';
+  //   static const String merchantCrunchyroll =
+  //       '$_merchantsPath/crunchyroll_color.png';
+  static const String merchantGoogle = '$_merchantsPath/google_logo.svg';
+  //   static const String merchantHm = '$_merchantsPath/h_and_m_color.png';
+  //   static const String merchantMcdonalds = '$_merchantsPath/mcdonalds_color.png';
+  //   static const String merchantMetroHyd = '$_merchantsPath/metro_hyd_color.png';
+  //   static const String merchantNetflix = '$_merchantsPath/netflix_color.png';
+  //   static const String merchantPvr = '$_merchantsPath/pvr_color.png';
+  //   static const String merchantSwiggy = '$_merchantsPath/swiggy_color.png';
+  //   static const String merchantYoutube = '$_merchantsPath/youtube_color.png';
 
   // ============== MERCHANT ICONS (PNG - for better rendering) ==============
-  static const String pngNetflix = 'assets/netflix.png';
-  static const String pngAirtel = 'assets/airtel.png';
-  static const String pngHm = 'assets/hnm.png';
-  static const String pngRent = 'assets/rent.png';
-  static const String pngWater = 'assets/water.png';
+  //   static const String pngNetflix = 'assets/netflix.png';
+  //   static const String pngAirtel = 'assets/airtel.png';
+  //   static const String pngHm = 'assets/hnm.png';
+  //   static const String pngRent = 'assets/rent.png';
+  //   static const String pngWater = 'assets/water.png';
 
   // ============== CATEGORY ICONS ==============
   static const String categoryAirplane = '$_categoryPath/airplane_icon.svg';
@@ -152,9 +152,9 @@ class AppIcons {
   static const String medal = '$_otherPath/medal_icon.svg';
   static const String fire = '$_otherPath/fire_icon.svg';
   static const String engagementRing = '$_otherPath/engagement_ring_icon.svg';
-  static const String budgetStreakFire =
-      '$_otherPath/budget_streak_fire_final.png';
-  static const String fireIcon = 'assets/firee.png';
+  //   static const String budgetStreakFire =
+  //       '$_otherPath/budget_streak_fire_final.png';
+  //   static const String fireIcon = 'assets/firee.png';
   static const String savingStreakPiggy = '$_otherPath/saving_streak_piggy.svg';
   static const String help = '$_otherPath/help_icon.svg';
   static const String blog = '$_otherPath/blog_icon.svg';

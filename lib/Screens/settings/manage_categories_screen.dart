@@ -582,7 +582,9 @@ class _EditCategorySheet extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: AppColors.davysGrey.withValues(alpha: 0.3)),
+              border: Border.all(
+                color: AppColors.davysGrey.withValues(alpha: 0.3),
+              ),
             ),
             child: Row(
               children: [
@@ -694,19 +696,19 @@ class _SmartCategorizeScreenState extends State<SmartCategorizeScreen> {
   final List<Map<String, dynamic>> _merchants = [
     {
       "name": "Netflix",
-      "icon": AppIcons.merchantNetflix,
+      "icon": AppIcons.categoryMovie, // Replaced: merchantNetflix deleted
       "color": AppColors.red,
       "category": "Entertainment",
     },
     {
       "name": "Swiggy",
-      "icon": AppIcons.merchantSwiggy,
+      "icon": AppIcons.categoryPizza, // Replaced: merchantSwiggy deleted
       "color": AppColors.turkishOrange,
       "category": "Food",
     },
     {
       "name": "McDonald’s",
-      "icon": AppIcons.merchantMcdonalds,
+      "icon": AppIcons.categoryPizza, // Replaced: merchantMcdonalds deleted
       "color": const Color(0xFFFFB300),
       "category": "Food",
     },

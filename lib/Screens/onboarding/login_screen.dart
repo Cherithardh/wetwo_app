@@ -12,7 +12,6 @@ import 'package:wetwo_app/Design System/colors.dart';
 import 'package:wetwo_app/Design System/typography.dart';
 
 // Local imports - constants
-import 'package:wetwo_app/constants/app_icons.dart';
 
 // Local imports - components
 import 'package:wetwo_app/Components/feedback/toast_message.dart';
@@ -270,6 +269,11 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _buildGoogleIcon() {
-    return Image.asset(AppIcons.merchantGoogle, width: 20, height: 20);
+    // TODO: Replace with SVG asset when available
+    return const Icon(
+      Icons.login, // Placeholder
+      color: AppColors.primaryText,
+      size: 20,
+    );
   }
 }

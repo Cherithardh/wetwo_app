@@ -274,8 +274,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         child: Row(
                           children: [
-                            Image.asset(
-                              AppIcons.fireIcon,
+                            SvgPicture.asset(
+                              AppIcons.fire, // Replaced: fireIcon PNG deleted
                               width: 32,
                               height: 32,
                             ),
