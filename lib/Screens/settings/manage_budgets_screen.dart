@@ -225,7 +225,7 @@ class _ManageBudgetsScreenState extends State<ManageBudgetsScreen> {
           child: CupertinoSwitch(
             value: value,
             activeTrackColor: const Color(0xFFFF6134),
-            trackColor: Colors.white.withOpacity(0.2),
+            inactiveTrackColor: Colors.white.withValues(alpha: 0.2),
             onChanged: onChanged,
           ),
         ),

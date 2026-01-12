@@ -1,11 +1,26 @@
+// Dart SDK
+import 'dart:async';
+
+// Flutter SDK
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+
+// External packages
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:wetwo_app/main.dart';
+
+// Local imports - design system
+import 'package:wetwo_app/Design System/colors.dart';
+import 'package:wetwo_app/Design System/typography.dart';
+
+// Local imports - constants
 import 'package:wetwo_app/constants/app_icons.dart';
-import 'user_data_screen.dart';
-import 'otp_screen.dart';
+
+// Local imports - components
 import 'package:wetwo_app/Components/feedback/toast_message.dart';
+
+// Local imports - screens
+import 'package:wetwo_app/main.dart';
+import 'package:wetwo_app/Screens/onboarding/otp_screen.dart';
+import 'package:wetwo_app/Screens/onboarding/user_data_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -16,9 +31,11 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _emailController = TextEditingController();
+  Timer? _debounceTimer;
 
   @override
   void dispose() {
+    _debounceTimer?.cancel();
     _emailController.dispose();
     super.dispose();
   }
@@ -29,23 +46,41 @@ class _LoginScreenState extends State<LoginScreen> {
     return emailRegex.hasMatch(email);
   }
 
+  void _checkEmailExists(String email) {
+    if (email.isEmpty) return;
+
+    if (!_isValidEmail(email)) {
+      showToastMessage(
+        context,
+        'Please enter a valid email address',
+        type: 'error',
+      );
+      return;
+    }
+    debugPrint('Email format is valid: $email');
+  }
+
+  void _onEmailChanged(String value) {
+    _debounceTimer?.cancel();
+    _debounceTimer = Timer(const Duration(milliseconds: 1500), () {
+      _checkEmailExists(value.trim());
+    });
+  }
+
   void _onContinue() {
-    // Get email from text field
     final email = _emailController.text.trim();
 
-    //error msg if email field is left empty or invalid format
     if (email.isEmpty || !_isValidEmail(email)) {
       showToastMessage(context, 'Please enter a valid email', type: 'error');
       return;
     }
 
-    // Navigate to otp screen with email
     Navigator.push(
       context,
       MaterialPageRoute(builder: (context) => OtpScreen(email: email)),
     );
     supabase.auth.signInWithOtp(email: email).catchError((error) {
-      print('Failed to send OTP: $error');
+      debugPrint('Failed to send OTP: $error');
     });
   }
 
@@ -67,26 +102,28 @@ class _LoginScreenState extends State<LoginScreen> {
             user?.userMetadata?['picture'] ??
             '';
 
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => UserDataScreen(
-              email: email,
-              name: name,
-              profilePicture: profilePicture,
+        if (mounted) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => UserDataScreen(
+                email: email,
+                name: name,
+                profilePicture: profilePicture,
+              ),
             ),
-          ),
-        );
+          );
+        }
       }
     } catch (error) {
-      print('Sign in failed: $error');
+      debugPrint('Sign in failed: $error');
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -95,11 +132,10 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 60),
 
               // App Logo/Title
-              const Text(
+              Text(
                 'WeTwo',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontFamily: 'Helvetica Neue',
+                style: AppTypography.display1.copyWith(
+                  color: AppColors.primaryText,
                   fontSize: 48,
                   fontWeight: FontWeight.w700,
                 ),
@@ -108,40 +144,34 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 24),
 
               // Subtitle
-              const Text(
+              Text(
                 'Log in or sign up',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontFamily: 'Helvetica Neue',
-                  fontSize: 20,
-                  fontWeight: FontWeight.w500,
+                style: AppTypography.heading3.copyWith(
+                  color: AppColors.primaryText,
                 ),
               ),
 
               const SizedBox(height: 32),
 
-              // Phone Number Input
+              // Email Input
               Container(
                 decoration: BoxDecoration(
-                  border: Border.all(color: const Color(0xFF333333), width: 1),
+                  border: Border.all(color: AppColors.spaceCrayon, width: 1),
                   borderRadius: BorderRadius.circular(30),
                 ),
                 child: TextField(
                   controller: _emailController,
+                  onChanged: _onEmailChanged,
                   keyboardType: TextInputType.emailAddress,
                   textInputAction: TextInputAction.go,
                   onSubmitted: (_) => _onContinue(),
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontFamily: 'Helvetica Neue',
-                    fontSize: 16,
+                  style: AppTypography.label1.copyWith(
+                    color: AppColors.primaryText,
                   ),
                   decoration: InputDecoration(
                     hintText: 'Email',
-                    hintStyle: TextStyle(
-                      color: Colors.white.withOpacity(0.5),
-                      fontFamily: 'Helvetica Neue',
-                      fontSize: 16,
+                    hintStyle: AppTypography.label1.copyWith(
+                      color: AppColors.primaryText.withValues(alpha: 0.5),
                     ),
                     border: InputBorder.none,
                     contentPadding: const EdgeInsets.symmetric(
@@ -161,19 +191,18 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: ElevatedButton(
                   onPressed: _onContinue,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: Colors.black,
+                    backgroundColor: AppColors.cloudWhite,
+                    foregroundColor: AppColors.background,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(30),
                     ),
                     elevation: 0,
                   ),
-                  child: const Text(
+                  child: Text(
                     'Continue',
-                    style: TextStyle(
-                      fontSize: 16,
+                    style: AppTypography.label1.copyWith(
+                      color: AppColors.background,
                       fontWeight: FontWeight.w600,
-                      fontFamily: 'Helvetica Neue',
                     ),
                   ),
                 ),
@@ -184,10 +213,8 @@ class _LoginScreenState extends State<LoginScreen> {
               // "or" divider
               Text(
                 'or',
-                style: TextStyle(
-                  color: Colors.white.withOpacity(0.7),
-                  fontFamily: 'Helvetica Neue',
-                  fontSize: 14,
+                style: AppTypography.label2.copyWith(
+                  color: AppColors.primaryText.withValues(alpha: 0.7),
                 ),
               ),
 
@@ -220,7 +247,7 @@ class _LoginScreenState extends State<LoginScreen> {
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
           backgroundColor: Colors.transparent,
-          side: const BorderSide(color: Color(0xFF333333), width: 1),
+          side: const BorderSide(color: AppColors.spaceCrayon, width: 1),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(30),
           ),
@@ -232,11 +259,8 @@ class _LoginScreenState extends State<LoginScreen> {
             const SizedBox(width: 12),
             Text(
               label,
-              style: const TextStyle(
-                color: Colors.white,
-                fontFamily: 'Helvetica Neue',
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
+              style: AppTypography.label1.copyWith(
+                color: AppColors.primaryText,
               ),
             ),
           ],
@@ -246,6 +270,6 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _buildGoogleIcon() {
-    return SvgPicture.asset(AppIcons.merchantGoogle, width: 20, height: 20);
+    return Image.asset(AppIcons.merchantGoogle, width: 20, height: 20);
   }
 }

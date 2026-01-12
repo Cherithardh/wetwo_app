@@ -26,7 +26,7 @@ class OnboardingScreen5InvitePartner extends StatelessWidget {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: AppColors.cloudWhite.withOpacity(0.1),
+                        color: AppColors.cloudWhite.withValues(alpha: 0.1),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -91,7 +91,7 @@ class OnboardingScreen5InvitePartner extends StatelessWidget {
                           "Managing your finances is so much easier (and much more fun) together. Invite your partner to share the journey, see the big picture and turn your biggest dreams into a reality",
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            color: AppColors.cloudWhite.withOpacity(0.76),
+                            color: AppColors.cloudWhite.withValues(alpha: 0.76),
                             fontFamily: "Geist",
                             fontSize: 14,
                             fontWeight: FontWeight.w500,

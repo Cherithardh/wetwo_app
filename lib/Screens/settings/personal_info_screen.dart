@@ -103,7 +103,7 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
                     ),
 
                     // Divider
-                    Divider(height: 1, color: Colors.white.withOpacity(0.1)),
+                    Divider(height: 1, color: Colors.white.withValues(alpha: 0.1)),
 
                     // Choose Photo
                     _buildOverlayOption(
@@ -200,7 +200,7 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
                                 color: AppColors.lightNavyBlue,
                                 shape: BoxShape.circle,
                                 border: Border.all(
-                                  color: Colors.white.withOpacity(0.2),
+                                  color: Colors.white.withValues(alpha: 0.2),
                                   width: 1,
                                 ),
                               ),
@@ -254,7 +254,7 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
                               fit: BoxFit.cover,
                             ),
                             border: Border.all(
-                              color: Colors.white.withOpacity(0.2),
+                              color: Colors.white.withValues(alpha: 0.2),
                               width: 1,
                             ),
                           ),
@@ -318,7 +318,7 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
                                 onPressed: () => Navigator.pop(context),
                                 style: OutlinedButton.styleFrom(
                                   side: BorderSide(
-                                    color: Colors.white.withOpacity(0.3),
+                                    color: Colors.white.withValues(alpha: 0.3),
                                   ),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(30),
@@ -386,7 +386,7 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
       decoration: BoxDecoration(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.white.withOpacity(0.3), width: 1),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.3), width: 1),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -403,7 +403,7 @@ class _PersonalInfoScreenState extends State<PersonalInfoScreen> {
           Text(
             value,
             style: TextStyle(
-              color: Colors.white.withOpacity(0.6),
+              color: Colors.white.withValues(alpha: 0.6),
               fontFamily: "Geist",
               fontSize: 16,
               fontWeight: FontWeight.w500,

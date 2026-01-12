@@ -87,7 +87,7 @@ class _RateUsDialogState extends State<RateUsDialog> {
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
                   color: isSelected
-                      ? const Color(0xFFFF6134).withOpacity(0.2)
+                      ? const Color(0xFFFF6134).withValues(alpha: 0.2)
                       : Colors.transparent,
                   shape: BoxShape.circle,
                 ),
@@ -107,7 +107,7 @@ class _RateUsDialogState extends State<RateUsDialog> {
           height: 50,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(5),
-            border: Border.all(color: Colors.black.withOpacity(0.2)),
+            border: Border.all(color: Colors.black.withValues(alpha: 0.2)),
           ),
           child: TextField(
             controller: _commentController,

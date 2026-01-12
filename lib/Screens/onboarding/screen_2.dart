@@ -40,7 +40,7 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: AppColors.cloudWhite.withOpacity(0.1),
+                        color: AppColors.cloudWhite.withValues(alpha: 0.1),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -99,7 +99,7 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                   Text(
                     "This helps us prioritize the right tax-saving options for you",
                     style: TextStyle(
-                      color: AppColors.cloudWhite.withOpacity(0.7),
+                      color: AppColors.cloudWhite.withValues(alpha: 0.7),
                       fontFamily: "Geist",
                       fontSize: 16,
                       fontWeight: FontWeight.w400,

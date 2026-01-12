@@ -49,7 +49,7 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: AppColors.cloudWhite.withOpacity(0.1),
+                        color: AppColors.cloudWhite.withValues(alpha: 0.1),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -108,7 +108,7 @@ class _OnboardingScreen4PartnerState extends State<OnboardingScreen4Partner> {
                   Text(
                     "Select all that apply:",
                     style: TextStyle(
-                      color: AppColors.cloudWhite.withOpacity(0.7),
+                      color: AppColors.cloudWhite.withValues(alpha: 0.7),
                       fontFamily: "Helvetica Neue",
                       fontSize: 12,
                       fontWeight: FontWeight.w400,

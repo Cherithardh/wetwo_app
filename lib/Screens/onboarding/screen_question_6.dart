@@ -50,7 +50,7 @@ class _OnboardingScreenQuestion6State extends State<OnboardingScreenQuestion6> {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: AppColors.cloudWhite.withOpacity(0.1),
+                        color: AppColors.cloudWhite.withValues(alpha: 0.1),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -85,7 +85,7 @@ class _OnboardingScreenQuestion6State extends State<OnboardingScreenQuestion6> {
                   Text(
                     "Select all that apply:",
                     style: TextStyle(
-                      color: AppColors.cloudWhite.withOpacity(0.7),
+                      color: AppColors.cloudWhite.withValues(alpha: 0.7),
                       fontFamily: "Geist",
                       fontSize: 14,
                       fontWeight: FontWeight.w400,

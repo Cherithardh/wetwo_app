@@ -582,7 +582,7 @@ class _EditCategorySheet extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: AppColors.davysGrey.withOpacity(0.3)),
+              border: Border.all(color: AppColors.davysGrey.withValues(alpha: 0.3)),
             ),
             child: Row(
               children: [
@@ -1251,7 +1251,7 @@ class _EditMerchantSheetState extends State<_EditMerchantSheet> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.davysGrey.withOpacity(0.3)),
+        border: Border.all(color: AppColors.davysGrey.withValues(alpha: 0.3)),
         borderRadius: BorderRadius.circular(30),
       ),
       child: Row(
@@ -1286,7 +1286,7 @@ class _EditMerchantSheetState extends State<_EditMerchantSheet> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.davysGrey.withOpacity(0.3)),
+        border: Border.all(color: AppColors.davysGrey.withValues(alpha: 0.3)),
         borderRadius: BorderRadius.circular(30),
       ),
       child: Row(

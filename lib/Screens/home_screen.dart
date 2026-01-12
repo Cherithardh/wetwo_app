@@ -225,8 +225,8 @@ class _TopNavBar extends StatelessWidget {
                 borderRadius: BorderRadius.circular(100),
                 border: Border.all(
                   color: isShared
-                      ? Colors.white.withOpacity(0.4)
-                      : Colors.white.withOpacity(0.2),
+                      ? Colors.white.withValues(alpha: 0.4)
+                      : Colors.white.withValues(alpha: 0.2),
                   width: 1,
                 ),
               ),
@@ -337,7 +337,7 @@ class _IncomeExpenseStack extends StatelessWidget {
   void _showIncomeDetails(BuildContext context) {
     showDialog(
       context: context,
-      barrierColor: Colors.black.withOpacity(0.4),
+      barrierColor: Colors.black.withValues(alpha: 0.4),
       builder: (context) => BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
         child: const _IncomeSourceModal(),
@@ -348,7 +348,7 @@ class _IncomeExpenseStack extends StatelessWidget {
   void _showSpendingDetails(BuildContext context) {
     showDialog(
       context: context,
-      barrierColor: Colors.black.withOpacity(0.4),
+      barrierColor: Colors.black.withValues(alpha: 0.4),
       builder: (context) => BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
         child: const _SpendingBreakdownModal(),
@@ -394,7 +394,7 @@ class _IncomeExpenseStack extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.3),
+                      color: Colors.black.withValues(alpha: 0.3),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -491,9 +491,15 @@ class _BudgetCardState extends State<_BudgetCard> {
                 decoration: BoxDecoration(
                   color: AppColors.darkGrey,
                   border: Border(
-                    left: BorderSide(color: Colors.white.withOpacity(0.3)),
-                    right: BorderSide(color: Colors.white.withOpacity(0.3)),
-                    bottom: BorderSide(color: Colors.white.withOpacity(0.3)),
+                    left: BorderSide(
+                      color: Colors.white.withValues(alpha: 0.3),
+                    ),
+                    right: BorderSide(
+                      color: Colors.white.withValues(alpha: 0.3),
+                    ),
+                    bottom: BorderSide(
+                      color: Colors.white.withValues(alpha: 0.3),
+                    ),
                   ),
                   borderRadius: const BorderRadius.only(
                     bottomLeft: Radius.circular(6),
@@ -518,7 +524,7 @@ class _BudgetCardState extends State<_BudgetCard> {
                             decoration: BoxDecoration(
                               border: Border(
                                 top: BorderSide(
-                                  color: Colors.white.withOpacity(0.15),
+                                  color: Colors.white.withValues(alpha: 0.15),
                                 ),
                               ),
                             ),
@@ -526,7 +532,7 @@ class _BudgetCardState extends State<_BudgetCard> {
                             child: Text(
                               month,
                               style: TextStyle(
-                                color: Colors.white.withOpacity(0.8),
+                                color: Colors.white.withValues(alpha: 0.8),
                                 fontFamily: "Helvetica Neue",
                                 fontSize: 12,
                               ),
@@ -587,15 +593,15 @@ class _BudgetCardState extends State<_BudgetCard> {
                   color: Colors.transparent,
                   child: Container(
                     decoration: BoxDecoration(
-                      color: const Color(0xFF1A1A1E).withOpacity(0.75),
+                      color: const Color(0xFF1A1A1E).withValues(alpha: 0.75),
                       borderRadius: BorderRadius.circular(30),
                       border: Border.all(
-                        color: Colors.white.withOpacity(0.15),
+                        color: Colors.white.withValues(alpha: 0.15),
                         width: 1,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.3),
+                          color: Colors.black.withValues(alpha: 0.3),
                           blurRadius: 20,
                           offset: const Offset(0, 4),
                         ),
@@ -627,7 +633,7 @@ class _BudgetCardState extends State<_BudgetCard> {
                               children: [
                                 Icon(
                                   Icons.edit_outlined,
-                                  color: Colors.white.withOpacity(0.7),
+                                  color: Colors.white.withValues(alpha: 0.7),
                                   size: 20,
                                 ),
                                 const SizedBox(width: 12),
@@ -666,7 +672,7 @@ class _BudgetCardState extends State<_BudgetCard> {
                               children: [
                                 Icon(
                                   Icons.add,
-                                  color: Colors.white.withOpacity(0.7),
+                                  color: Colors.white.withValues(alpha: 0.7),
                                   size: 20,
                                 ),
                                 const SizedBox(width: 12),
@@ -1447,7 +1453,7 @@ class _BudgetCardState extends State<_BudgetCard> {
             decoration: BoxDecoration(
               border: Border(
                 bottom: BorderSide(
-                  color: Colors.white.withOpacity(0.3),
+                  color: Colors.white.withValues(alpha: 0.3),
                   width: 1,
                 ),
               ),
@@ -1471,7 +1477,7 @@ class _BudgetCardState extends State<_BudgetCard> {
                   onTap: () => _showBudgetMenu(context),
                   child: Icon(
                     Icons.more_vert,
-                    color: Colors.white.withOpacity(0.7),
+                    color: Colors.white.withValues(alpha: 0.7),
                   ),
                 ),
               ],
@@ -1489,7 +1495,9 @@ class _BudgetCardState extends State<_BudgetCard> {
                   width: 83,
                   height: 32,
                   decoration: BoxDecoration(
-                    border: Border.all(color: Colors.white.withOpacity(0.3)),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.3),
+                    ),
                     borderRadius: _isMonthExpanded
                         ? const BorderRadius.only(
                             topLeft: Radius.circular(6),
@@ -1653,7 +1661,10 @@ class _NavIconButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: const Color(0xFF30303B),
           borderRadius: BorderRadius.circular(100),
-          border: Border.all(color: Colors.white.withOpacity(0.2), width: 1),
+          border: Border.all(
+            color: Colors.white.withValues(alpha: 0.2),
+            width: 1,
+          ),
         ),
         child: Center(child: child),
       ),
@@ -1671,7 +1682,7 @@ class _SafeToSpendComponent extends StatelessWidget {
   void _showSafeToSpendDetails(BuildContext context) {
     showDialog(
       context: context,
-      barrierColor: Colors.black.withOpacity(0.4),
+      barrierColor: Colors.black.withValues(alpha: 0.4),
       builder: (context) => BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
         child: const _SafeToSpendModal(),
@@ -1798,7 +1809,7 @@ class _ArcGaugePainter extends CustomPainter {
       pi,
       false,
       Paint()
-        ..color = Colors.white.withOpacity(0.2)
+        ..color = Colors.white.withValues(alpha: 0.2)
         ..style = PaintingStyle.stroke
         ..strokeCap = StrokeCap.round
         ..strokeWidth = strokeWidth,
@@ -1848,7 +1859,7 @@ class _UpcomingBillsSection extends StatelessWidget {
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
           child: Container(
-            color: Colors.black.withOpacity(0.3),
+            color: Colors.black.withValues(alpha: 0.3),
             child: Center(
               child: GestureDetector(
                 onTap: () {}, // Prevent tap from closing dialog
@@ -1897,7 +1908,7 @@ class _UpcomingBillsSection extends StatelessWidget {
         Text(
           "Upcoming Bills",
           style: TextStyle(
-            color: const Color(0xFFFCF3EC).withOpacity(0.7),
+            color: const Color(0xFFFCF3EC).withValues(alpha: 0.7),
             fontFamily: "Geist",
             fontSize: 14,
             fontWeight: FontWeight.w500,
@@ -1966,7 +1977,7 @@ class _UpcomingBillsSection extends StatelessWidget {
                             Text(
                               "${bill.dueDate.day} ${_monthName(bill.dueDate.month)}",
                               style: TextStyle(
-                                color: Colors.white.withOpacity(0.5),
+                                color: Colors.white.withValues(alpha: 0.5),
                                 fontFamily: "Geist",
                                 fontSize: 10,
                               ),
@@ -2042,11 +2053,11 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                       vertical: 12.37,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.5),
+                      color: Colors.black.withValues(alpha: 0.5),
                       borderRadius: BorderRadius.circular(23.2),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.white.withOpacity(0.08),
+                          color: Colors.white.withValues(alpha: 0.08),
                           blurRadius: 0,
                           spreadRadius: 1,
                         ),
@@ -2116,12 +2127,16 @@ class _HomeBillCardState extends State<_HomeBillCard> {
         height: 26.288660049438477,
         child: Row(
           children: [
-            Icon(icon, color: color ?? Colors.white.withOpacity(0.8), size: 16),
+            Icon(
+              icon,
+              color: color ?? Colors.white.withValues(alpha: 0.8),
+              size: 16,
+            ),
             const SizedBox(width: 12), // Increased gap to nudge text right
             Text(
               label,
               style: TextStyle(
-                color: Colors.white.withOpacity(0.8),
+                color: Colors.white.withValues(alpha: 0.8),
                 fontFamily: "Geist",
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
@@ -2325,7 +2340,9 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                                   ), // User spec
                                   boxShadow: [
                                     BoxShadow(
-                                      color: Colors.black.withOpacity(0.1),
+                                      color: Colors.black.withValues(
+                                        alpha: 0.1,
+                                      ),
                                       blurRadius: 10,
                                       offset: const Offset(0, 4),
                                     ),
@@ -2373,7 +2390,7 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(17),
                             border: Border.all(
-                              color: Colors.black.withOpacity(0.1),
+                              color: Colors.black.withValues(alpha: 0.1),
                             ),
                           ),
                           child: const Center(
@@ -2470,7 +2487,7 @@ class _HomeBillCardState extends State<_HomeBillCard> {
 
     showDialog(
       context: context,
-      barrierColor: Colors.black.withOpacity(0.4),
+      barrierColor: Colors.black.withValues(alpha: 0.4),
       builder: (context) => Center(
         child: Material(
           color: Colors.transparent,
@@ -2552,7 +2569,7 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(17),
                               border: Border.all(
-                                color: Colors.black.withOpacity(0.1),
+                                color: Colors.black.withValues(alpha: 0.1),
                               ),
                             ),
                             child: const Center(
@@ -2613,7 +2630,7 @@ class _HomeBillCardState extends State<_HomeBillCard> {
 
     showDialog(
       context: context,
-      barrierColor: Colors.black.withOpacity(0.4),
+      barrierColor: Colors.black.withValues(alpha: 0.4),
       builder: (context) => Center(
         child: Material(
           color: Colors.transparent,
@@ -2695,7 +2712,7 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(17),
                               border: Border.all(
-                                color: Colors.black.withOpacity(0.1),
+                                color: Colors.black.withValues(alpha: 0.1),
                               ),
                             ),
                             child: const Center(
@@ -2778,10 +2795,10 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                   height: 56,
                   padding: const EdgeInsets.symmetric(horizontal: 24),
                   decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.0),
+                    color: Colors.black.withValues(alpha: 0.0),
                     borderRadius: BorderRadius.circular(30),
                     border: Border.all(
-                      color: Colors.white.withOpacity(0.15),
+                      color: Colors.white.withValues(alpha: 0.15),
                       width: 1,
                     ),
                   ),
@@ -2840,10 +2857,10 @@ class _HomeBillCardState extends State<_HomeBillCard> {
             decoration: BoxDecoration(
               color: const Color(
                 0xFF1E1E20,
-              ).withOpacity(0.0), // Transparent background
+              ).withValues(alpha: 0.0), // Transparent background
               borderRadius: BorderRadius.circular(40),
               border: Border.all(
-                color: Colors.white.withOpacity(0.1), // Subtle border
+                color: Colors.white.withValues(alpha: 0.1), // Subtle border
                 width: 1,
               ),
             ),
@@ -2944,7 +2961,7 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                           Text(
                             '/month',
                             style: TextStyle(
-                              color: Colors.white.withOpacity(0.4),
+                              color: Colors.white.withValues(alpha: 0.4),
                               fontFamily: "Geist",
                               fontSize: 20,
                               fontWeight: FontWeight.w500,
@@ -2968,13 +2985,13 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: Colors.white.withOpacity(0.25),
+                          color: Colors.white.withValues(alpha: 0.25),
                           width: 1.0,
                         ),
                       ),
                       child: Icon(
                         Icons.more_horiz,
-                        color: Colors.white.withOpacity(0.5),
+                        color: Colors.white.withValues(alpha: 0.5),
                         size: 12,
                       ),
                     ),
@@ -2996,7 +3013,7 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                         child: Text(
                           "Paid?",
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.6),
+                            color: Colors.white.withValues(alpha: 0.6),
                             fontFamily: "Geist",
                             fontSize: 10,
                             fontWeight: FontWeight.w500,
@@ -3011,7 +3028,7 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                         height: 83,
                         padding: const EdgeInsets.all(4),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFCF3EC).withOpacity(0.1),
+                          color: const Color(0xFFFCF3EC).withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(30),
                         ),
                         child: Column(
@@ -3058,7 +3075,7 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                                   Icons.check,
                                   color: _isPaid == true
                                       ? Colors.white
-                                      : Colors.white.withOpacity(0.3),
+                                      : Colors.white.withValues(alpha: 0.3),
                                   size: 20,
                                 ),
                               ),
@@ -3150,7 +3167,7 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                   Text(
                     "₹${widget.bill.amount.toInt()}",
                     style: TextStyle(
-                      color: Colors.black.withOpacity(0.5),
+                      color: Colors.black.withValues(alpha: 0.5),
                       fontFamily: "Geist",
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
@@ -3183,7 +3200,7 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                   Text(
                     widget.bill.name,
                     style: TextStyle(
-                      color: Colors.black.withOpacity(0.5),
+                      color: Colors.black.withValues(alpha: 0.5),
                       fontFamily: "Geist",
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
@@ -3207,7 +3224,7 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(30),
                         border: Border.all(
-                          color: Colors.black.withOpacity(0.1),
+                          color: Colors.black.withValues(alpha: 0.1),
                         ),
                       ),
                       child: const Center(
@@ -3376,7 +3393,7 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                         Text(
                           "01 Sep 9:41am",
                           style: TextStyle(
-                            color: Colors.black.withOpacity(0.5),
+                            color: Colors.black.withValues(alpha: 0.5),
                             fontFamily: "Geist",
                             fontSize: 10,
                             fontWeight: FontWeight.w500,
@@ -3438,7 +3455,9 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(30),
-                  border: Border.all(color: Colors.black.withOpacity(0.1)),
+                  border: Border.all(
+                    color: Colors.black.withValues(alpha: 0.1),
+                  ),
                 ),
                 child: const Center(
                   child: Text(
@@ -3469,7 +3488,9 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(30),
-                  border: Border.all(color: Colors.black.withOpacity(0.1)),
+                  border: Border.all(
+                    color: Colors.black.withValues(alpha: 0.1),
+                  ),
                 ),
                 child: const Center(
                   child: Text(
@@ -3521,7 +3542,7 @@ class _BudgetCategoryItemState extends State<_BudgetCategoryItem>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.white.withOpacity(0.3)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.3)),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -3566,7 +3587,7 @@ class _BudgetCategoryItemState extends State<_BudgetCategoryItem>
                       TextSpan(
                         text: " of ${widget.total}",
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.6),
+                          color: Colors.white.withValues(alpha: 0.6),
                           fontSize: 14,
                         ),
                       ),
@@ -3578,7 +3599,7 @@ class _BudgetCategoryItemState extends State<_BudgetCategoryItem>
                   _isExpanded
                       ? Icons.keyboard_arrow_up
                       : Icons.keyboard_arrow_down,
-                  color: Colors.white.withOpacity(0.6),
+                  color: Colors.white.withValues(alpha: 0.6),
                   size: 20,
                 ),
               ],
@@ -3626,7 +3647,7 @@ class _BudgetCategoryItemState extends State<_BudgetCategoryItem>
             child: Column(
               children: [
                 const SizedBox(height: 16),
-                Divider(color: Colors.white.withOpacity(0.1), height: 1),
+                Divider(color: Colors.white.withValues(alpha: 0.1), height: 1),
                 const SizedBox(height: 8),
                 ...widget.subItems,
               ],
@@ -3682,7 +3703,7 @@ class _BudgetSubItem extends StatelessWidget {
                     Text(
                       date,
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.5),
+                        color: Colors.white.withValues(alpha: 0.5),
                         fontSize: 12,
                       ),
                     ),
@@ -3692,7 +3713,7 @@ class _BudgetSubItem extends StatelessWidget {
               Text(
                 amount,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.7),
+                  color: Colors.white.withValues(alpha: 0.7),
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                 ),
@@ -3700,7 +3721,11 @@ class _BudgetSubItem extends StatelessWidget {
             ],
           ),
         ),
-        Divider(color: Colors.white.withOpacity(0.1), height: 1, thickness: 1),
+        Divider(
+          color: Colors.white.withValues(alpha: 0.1),
+          height: 1,
+          thickness: 1,
+        ),
       ],
     );
   }
@@ -3711,7 +3736,7 @@ class _RecentTransactionsList extends StatelessWidget {
   void _showTransactionDetail(BuildContext context, _TransactionData data) {
     showDialog(
       context: context,
-      barrierColor: Colors.black.withOpacity(0.8),
+      barrierColor: Colors.black.withValues(alpha: 0.8),
       builder: (context) => _TransactionDetailModal(data: data),
     );
   }
@@ -3894,7 +3919,7 @@ class _PaymentMethodDropdownState extends State<_PaymentMethodDropdown> {
                   style: TextStyle(
                     color: _selectedMethod != null
                         ? Colors.black
-                        : Colors.black.withOpacity(0.5),
+                        : Colors.black.withValues(alpha: 0.5),
                     fontFamily: "Geist",
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
@@ -3949,7 +3974,7 @@ class _PaymentMethodDropdownState extends State<_PaymentMethodDropdown> {
                       border: method != _methods.last
                           ? Border(
                               bottom: BorderSide(
-                                color: Colors.black.withOpacity(0.1),
+                                color: Colors.black.withValues(alpha: 0.1),
                                 width: 1,
                               ),
                             )
@@ -4009,7 +4034,7 @@ class _TransactionDetailModal extends StatelessWidget {
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Container(
-          color: Colors.black.withOpacity(0.5),
+          color: Colors.black.withValues(alpha: 0.5),
           child: Center(
             child: GestureDetector(
               onTap: () {}, // Prevent close when tapping modal
@@ -4085,8 +4110,8 @@ class _TransactionDetailModal extends StatelessWidget {
                                             Text(
                                               "Edit",
                                               style: TextStyle(
-                                                color: Colors.white.withOpacity(
-                                                  0.7,
+                                                color: Colors.white.withValues(
+                                                  alpha: 0.7,
                                                 ),
                                                 fontFamily: "Geist",
                                                 fontSize: 14,
@@ -4095,8 +4120,8 @@ class _TransactionDetailModal extends StatelessWidget {
                                             const SizedBox(width: 4),
                                             Icon(
                                               Icons.edit_outlined,
-                                              color: Colors.white.withOpacity(
-                                                0.7,
+                                              color: Colors.white.withValues(
+                                                alpha: 0.7,
                                               ),
                                               size: 14,
                                             ),
@@ -4124,7 +4149,9 @@ class _TransactionDetailModal extends StatelessWidget {
                                       child: Text(
                                         "(Madineni Anitha)",
                                         style: TextStyle(
-                                          color: Colors.white.withOpacity(0.5),
+                                          color: Colors.white.withValues(
+                                            alpha: 0.5,
+                                          ),
                                           fontFamily: "Geist",
                                           fontSize: 10,
                                           fontWeight: FontWeight.w500,
@@ -4249,7 +4276,7 @@ class _TransactionDetailModal extends StatelessWidget {
         Text(
           label,
           style: TextStyle(
-            color: Colors.white.withOpacity(0.6),
+            color: Colors.white.withValues(alpha: 0.6),
             fontFamily: "Geist",
             fontSize: 16,
             fontWeight: FontWeight.w500,
@@ -4287,7 +4314,7 @@ void _showEditTransactionModal(BuildContext context) {
 
   showDialog(
     context: context,
-    barrierColor: Colors.black.withOpacity(0.5),
+    barrierColor: Colors.black.withValues(alpha: 0.5),
     builder: (context) => Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 27),
@@ -4322,7 +4349,7 @@ void _showEditTransactionModal(BuildContext context) {
                         width: 40,
                         height: 40,
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.1),
+                          color: Colors.white.withValues(alpha: 0.1),
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(
@@ -4348,7 +4375,7 @@ void _showEditTransactionModal(BuildContext context) {
                         Text(
                           "What you bought:",
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.5),
+                            color: Colors.white.withValues(alpha: 0.5),
                             fontFamily: "Geist",
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
@@ -4381,7 +4408,7 @@ void _showEditTransactionModal(BuildContext context) {
                         Text(
                           "Category:",
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.5),
+                            color: Colors.white.withValues(alpha: 0.5),
                             fontFamily: "Geist",
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
@@ -4617,7 +4644,7 @@ class _BudgetGaugePainter extends CustomPainter {
       pi * 1.4,
       false,
       Paint()
-        ..color = Colors.white.withOpacity(0.1)
+        ..color = Colors.white.withValues(alpha: 0.1)
         ..style = PaintingStyle.stroke
         ..strokeCap = StrokeCap.round
         ..strokeWidth = strokeWidth,
@@ -4674,7 +4701,7 @@ class _IncomeSourceModal extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.1),
+                      color: Colors.white.withValues(alpha: 0.1),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
@@ -4851,7 +4878,7 @@ class _SpendingBreakdownModalState extends State<_SpendingBreakdownModal> {
                   child: Container(
                     padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.1),
+                      color: Colors.white.withValues(alpha: 0.1),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
@@ -4975,7 +5002,7 @@ class _SafeToSpendModalState extends State<_SafeToSpendModal> {
                   child: Container(
                     padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.1),
+                      color: Colors.white.withValues(alpha: 0.1),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
@@ -4992,7 +5019,7 @@ class _SafeToSpendModalState extends State<_SafeToSpendModal> {
               borderRadius: BorderRadius.circular(10),
               child: LinearProgressIndicator(
                 value: 0.62,
-                backgroundColor: Colors.white.withOpacity(0.2),
+                backgroundColor: Colors.white.withValues(alpha: 0.2),
                 valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
                 minHeight: 8,
               ),
@@ -5081,7 +5108,10 @@ class _ModalTabSwitcher extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         border: Border(
-          bottom: BorderSide(color: Colors.white.withOpacity(0.2), width: 1),
+          bottom: BorderSide(
+            color: Colors.white.withValues(alpha: 0.2),
+            width: 1,
+          ),
         ),
       ),
       child: Row(
@@ -5114,7 +5144,9 @@ class _ModalTabSwitcher extends StatelessWidget {
             label,
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: isSelected ? Colors.white : Colors.white.withOpacity(0.5),
+              color: isSelected
+                  ? Colors.white
+                  : Colors.white.withValues(alpha: 0.5),
               fontSize: 14,
               fontWeight: FontWeight.w500,
             ),
@@ -5158,7 +5190,10 @@ class _SpendingCategoryItem extends StatelessWidget {
       const Spacer(),
       Text(
         percent,
-        style: TextStyle(color: Colors.white.withOpacity(0.3), fontSize: 14),
+        style: TextStyle(
+          color: Colors.white.withValues(alpha: 0.3),
+          fontSize: 14,
+        ),
       ),
       const SizedBox(width: 12),
       Text(
@@ -5211,7 +5246,7 @@ class _SpendingTransactionItem extends StatelessWidget {
             Text(
               dateOrMethod,
               style: TextStyle(
-                color: Colors.white.withOpacity(0.5),
+                color: Colors.white.withValues(alpha: 0.5),
                 fontSize: 12,
               ),
             ),
@@ -5221,7 +5256,7 @@ class _SpendingTransactionItem extends StatelessWidget {
       Text(
         amount,
         style: TextStyle(
-          color: Colors.white.withOpacity(0.5),
+          color: Colors.white.withValues(alpha: 0.5),
           fontSize: 16,
           fontWeight: FontWeight.w500,
         ),

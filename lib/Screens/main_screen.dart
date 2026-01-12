@@ -63,7 +63,7 @@ class _MainScreenState extends State<MainScreen> {
                       color: const Color(0xFF30303B),
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: Colors.white.withOpacity(0.2),
+                        color: Colors.white.withValues(alpha: 0.2),
                         width: 1,
                       ),
                     ),
@@ -96,7 +96,7 @@ class _MainScreenState extends State<MainScreen> {
                       color: const Color(0xFF30303B),
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: Colors.white.withOpacity(0.2),
+                        color: Colors.white.withValues(alpha: 0.2),
                         width: 1,
                       ),
                     ),
@@ -177,7 +177,7 @@ class _MainScreenState extends State<MainScreen> {
                     ).createShader(bounds);
                   },
                   blendMode: BlendMode.dstIn,
-                  child: Container(color: Colors.white.withOpacity(0.03)),
+                  child: Container(color: Colors.white.withValues(alpha: 0.03)),
                 ),
               ),
             ),
@@ -463,7 +463,7 @@ class _MainScreenState extends State<MainScreen> {
           Positioned.fill(
             child: BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-              child: Container(color: Colors.black.withOpacity(0.3)),
+              child: Container(color: Colors.black.withValues(alpha: 0.3)),
             ),
           ),
           // Quick action buttons in 2x2 grid

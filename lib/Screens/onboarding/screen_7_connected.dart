@@ -30,7 +30,7 @@ class OnboardingScreen7Connected extends StatelessWidget {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: AppColors.cloudWhite.withOpacity(0.1),
+                        color: AppColors.cloudWhite.withValues(alpha: 0.1),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -98,7 +98,7 @@ class OnboardingScreen7Connected extends StatelessWidget {
                           "Managing money together just got easier. Track spending, save for what matters, and build the future you both dream of",
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            color: AppColors.cloudWhite.withOpacity(0.76),
+                            color: AppColors.cloudWhite.withValues(alpha: 0.76),
                             fontFamily: "Geist",
                             fontSize: 14,
                             fontWeight: FontWeight.w400,

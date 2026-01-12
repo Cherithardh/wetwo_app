@@ -43,7 +43,7 @@ class _OnboardingScreen6InviteMethodsState
                       decoration: BoxDecoration(
                         color: const Color(
                           0xFFFFFFFF,
-                        ).withOpacity(0.1), // #FFFFFF1A
+                        ).withValues(alpha: 0.1), // #FFFFFF1A
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -85,7 +85,7 @@ class _OnboardingScreen6InviteMethodsState
                         decoration: BoxDecoration(
                           color: const Color(
                             0xFF211F26,
-                          ).withOpacity(0.93), // #211F26ED
+                          ).withValues(alpha: 0.93), // #211F26ED
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: TextField(

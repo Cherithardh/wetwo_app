@@ -73,7 +73,7 @@ class OneGoalScreen extends StatelessWidget {
                               color: AppColors.lightNavyBlue,
                               shape: BoxShape.circle,
                               border: Border.all(
-                                color: AppColors.cloudWhite.withOpacity(0.2),
+                                color: AppColors.cloudWhite.withValues(alpha: 0.2),
                               ),
                             ),
                             child: const Icon(
@@ -106,7 +106,7 @@ class OneGoalScreen extends StatelessWidget {
                                 color: AppColors.lightNavyBlue,
                                 shape: BoxShape.circle,
                                 border: Border.all(
-                                  color: AppColors.cloudWhite.withOpacity(0.2),
+                                  color: AppColors.cloudWhite.withValues(alpha: 0.2),
                                 ),
                               ),
                               child: const Icon(
@@ -177,7 +177,7 @@ class OneGoalScreen extends StatelessWidget {
                         Text(
                           "Goal",
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.5),
+                            color: Colors.white.withValues(alpha: 0.5),
                             fontSize: 12,
                             fontFamily: "Geist",
                           ),
@@ -433,7 +433,7 @@ class _AddSavingSheetState extends State<_AddSavingSheet> {
                   child: CupertinoSwitch(
                     value: _isSip,
                     activeTrackColor: const Color(0xFFFF6134),
-                    trackColor: Colors.grey.withOpacity(0.3),
+                    inactiveTrackColor: Colors.grey.withValues(alpha: 0.3),
                     onChanged: (val) => setState(() => _isSip = val),
                   ),
                 ),
@@ -664,7 +664,7 @@ class _EditGoalSheetState extends State<_EditGoalSheet> {
                   child: CupertinoSwitch(
                     value: _isShared,
                     activeTrackColor: const Color(0xFFFF6134),
-                    trackColor: Colors.grey.withOpacity(0.3),
+                    inactiveTrackColor: Colors.grey.withValues(alpha: 0.3),
                     onChanged: (val) => setState(() => _isShared = val),
                   ),
                 ),
@@ -1246,7 +1246,7 @@ class _GoalHeader extends StatelessWidget {
               Text(
                 "1 month left",
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.5),
+                  color: Colors.white.withValues(alpha: 0.5),
                   fontSize: 12,
                   fontFamily: "Geist",
                 ),
@@ -1261,7 +1261,7 @@ class _GoalHeader extends StatelessWidget {
             Text(
               "Joint Goal",
               style: TextStyle(
-                color: Colors.white.withOpacity(0.7),
+                color: Colors.white.withValues(alpha: 0.7),
                 fontSize: 14,
                 fontFamily: "Geist",
               ),
@@ -1335,7 +1335,7 @@ class _ProgressChart extends StatelessWidget {
                       Text(
                         "Already Saved",
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.5),
+                          color: Colors.white.withValues(alpha: 0.5),
                           fontSize: 10,
                         ),
                       ),
@@ -1359,7 +1359,7 @@ class _ProgressChart extends StatelessWidget {
                       Text(
                         "Remaining",
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.5),
+                          color: Colors.white.withValues(alpha: 0.5),
                           fontSize: 10,
                         ),
                       ),
@@ -1405,7 +1405,7 @@ class _ProgressChart extends StatelessWidget {
                             width: 2,
                             height: 2,
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.3),
+                              color: Colors.white.withValues(alpha: 0.3),
                               shape: BoxShape.circle,
                             ),
                           ),
@@ -1547,7 +1547,7 @@ class _CategoryGroup extends StatelessWidget {
                 Text(
                   amount,
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.9),
+                    color: Colors.white.withValues(alpha: 0.9),
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                   ),
@@ -1557,7 +1557,7 @@ class _CategoryGroup extends StatelessWidget {
                   isExpanded
                       ? Icons.keyboard_arrow_up
                       : Icons.keyboard_arrow_down,
-                  color: Colors.white.withOpacity(0.5),
+                  color: Colors.white.withValues(alpha: 0.5),
                   size: 20,
                 ),
               ],
@@ -1597,7 +1597,7 @@ class _FundRow extends StatelessWidget {
               Text(
                 name,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.7),
+                  color: Colors.white.withValues(alpha: 0.7),
                   fontSize: 14,
                 ),
               ),
@@ -1614,7 +1614,7 @@ class _FundRow extends StatelessWidget {
           Text(
             amount,
             style: TextStyle(
-              color: Colors.white.withOpacity(0.7),
+              color: Colors.white.withValues(alpha: 0.7),
               fontSize: 14,
             ),
           ),

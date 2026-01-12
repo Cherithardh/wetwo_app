@@ -470,7 +470,7 @@ class _UserDataScreenState extends State<UserDataScreen> {
             text: 'Save Profile',
             onPressed: () {
               // TODO: Implement save profile logic
-              print('Save Profile pressed');
+              debugPrint('Save Profile pressed');
             },
           ),
         ],

@@ -54,7 +54,7 @@ class SettingsScreen extends StatelessWidget {
                           color: AppColors.lightNavyBlue,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: AppColors.cloudWhite.withOpacity(0.2),
+                            color: AppColors.cloudWhite.withValues(alpha: 0.2),
                             width: 1,
                           ),
                         ),
@@ -295,7 +295,7 @@ class SettingsScreen extends StatelessWidget {
       child: Text(
         title,
         style: TextStyle(
-          color: AppColors.cloudWhite.withOpacity(0.5),
+          color: AppColors.cloudWhite.withValues(alpha: 0.5),
           fontFamily: "Geist",
           fontSize: 16,
           fontWeight: FontWeight.w500,
@@ -358,7 +358,7 @@ class SettingsScreen extends StatelessWidget {
               Container(
                 margin: const EdgeInsets.only(top: 12),
                 height: 1,
-                color: AppColors.cloudWhite.withOpacity(0.1),
+                color: AppColors.cloudWhite.withValues(alpha: 0.1),
               ),
           ],
         ),

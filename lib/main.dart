@@ -1,15 +1,26 @@
+// Flutter SDK
 import 'package:flutter/material.dart';
+
+// External packages
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:wetwo_app/Screens/home_screen.dart';
-import 'package:wetwo_app/Screens/onboarding/login_screen.dart';
-import 'package:wetwo_app/repositories/bills_repository.dart';
-import 'repositories/goals_repository.dart';
+// Local imports - backend/config
 import 'package:wetwo_app/backend/supabase_config.dart';
-import 'Screens/onboarding/screen_1.dart';
-import 'Screens/main_screen.dart';
-import 'Screens/onboarding/user_data_screen.dart';
+
+// Local imports - design system
+import 'package:wetwo_app/Design System/colors.dart';
+
+// Local imports - repositories
+import 'package:wetwo_app/repositories/bills_repository.dart';
+import 'package:wetwo_app/repositories/goals_repository.dart';
+
+// Local imports - screens
+import 'package:wetwo_app/Screens/splash_screen.dart';
+
+/// Global Supabase client instance.
+/// Access this from anywhere in the app for database/auth operations.
+final supabase = Supabase.instance.client;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,8 +32,6 @@ Future<void> main() async {
 
   runApp(const MyApp());
 }
-
-final supabase = Supabase.instance.client;
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -39,14 +48,12 @@ class MyApp extends StatelessWidget {
         ),
       ],
       child: MaterialApp(
-        title: 'Expense Tracker',
+        title: 'WeTwo',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData.dark().copyWith(scaffoldBackgroundColor: Colors.black),
-        home: UserDataScreen(
-          email: 'madhavbhaskar2005@gmail.com',
-          name: 'Madhav Bhaskar',
-          profilePicture: '',
+        theme: ThemeData.dark().copyWith(
+          scaffoldBackgroundColor: AppColors.background,
         ),
+        home: const SplashScreen(),
       ),
     );
   }

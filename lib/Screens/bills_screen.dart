@@ -237,7 +237,7 @@ class _BillsScreenState extends State<BillsScreen>
             Text(
               'Looks like you\'re all caught up. Enjoy the peace of mind!',
               style: TextStyle(
-                color: Colors.white.withOpacity(0.5),
+                color: Colors.white.withValues(alpha: 0.5),
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
                 fontFamily: "Geist",
@@ -281,7 +281,7 @@ class _BillsScreenState extends State<BillsScreen>
             Text(
               'Looks like you\'re all caught up. Enjoy the peace of mind!',
               style: TextStyle(
-                color: Colors.white.withOpacity(0.5),
+                color: Colors.white.withValues(alpha: 0.5),
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
                 fontFamily: "Geist",
@@ -443,7 +443,7 @@ class _MonthExpansionTileState extends State<_MonthExpansionTile> {
                       duration: const Duration(milliseconds: 200),
                       child: Icon(
                         Icons.keyboard_arrow_down,
-                        color: Colors.white.withOpacity(0.5),
+                        color: Colors.white.withValues(alpha: 0.5),
                         size: 28,
                       ),
                     ),
@@ -506,7 +506,7 @@ class _MonthExpansionTileState extends State<_MonthExpansionTile> {
                       child: Text(
                         day,
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.4),
+                          color: Colors.white.withValues(alpha: 0.4),
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
                         ),
@@ -658,7 +658,7 @@ class _MonthExpansionTileState extends State<_MonthExpansionTile> {
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
           child: Container(
-            color: Colors.black.withOpacity(0.3),
+            color: Colors.black.withValues(alpha: 0.3),
             child: Center(
               child: GestureDetector(
                 onTap: () {},
@@ -707,7 +707,7 @@ class _BillsOverlayDialog extends StatelessWidget {
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Container(
-          color: Colors.black.withOpacity(0.3),
+          color: Colors.black.withValues(alpha: 0.3),
           child: Center(
             child: GestureDetector(
               onTap: () {}, // Prevent tap from closing dialog
@@ -752,7 +752,7 @@ class _BillCardState extends State<_BillCard> {
   @override
   void initState() {
     super.initState();
-    print('Bill icon asset: ${widget.bill.iconAsset}');
+    debugPrint('Bill icon asset: ${widget.bill.iconAsset}');
   }
 
   @override
@@ -772,10 +772,10 @@ class _BillCardState extends State<_BillCard> {
             decoration: BoxDecoration(
               color: const Color(
                 0xFF1E1E20,
-              ).withOpacity(0.0), // Transparent background
+              ).withValues(alpha: 0.0), // Transparent background
               borderRadius: BorderRadius.circular(40),
               border: Border.all(
-                color: Colors.white.withOpacity(0.1), // Subtle border
+                color: Colors.white.withValues(alpha: 0.1), // Subtle border
                 width: 1,
               ),
             ),
@@ -868,7 +868,7 @@ class _BillCardState extends State<_BillCard> {
                           Text(
                             '/month',
                             style: TextStyle(
-                              color: Colors.white.withOpacity(0.4),
+                              color: Colors.white.withValues(alpha: 0.4),
                               fontFamily: "Geist",
                               fontSize: 20,
                               fontWeight: FontWeight.w500,
@@ -892,7 +892,7 @@ class _BillCardState extends State<_BillCard> {
                         Text(
                           "Paid?",
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.6),
+                            color: Colors.white.withValues(alpha: 0.6),
                             fontFamily: "Geist",
                             fontSize: 10,
                             fontWeight: FontWeight.w500,
@@ -908,7 +908,7 @@ class _BillCardState extends State<_BillCard> {
                           decoration: BoxDecoration(
                             color: const Color(
                               0xFFFCF3EC,
-                            ).withOpacity(0.1), // Faint background
+                            ).withValues(alpha: 0.1), // Faint background
                             borderRadius: BorderRadius.circular(30),
                           ),
                           child: Column(
@@ -957,8 +957,8 @@ class _BillCardState extends State<_BillCard> {
                                   ),
                                   child: Icon(
                                     Icons.check,
-                                    color: Colors.white.withOpacity(
-                                      0.3,
+                                    color: Colors.white.withValues(
+                                      alpha: 0.3,
                                     ), // Faded tick initially
                                     size: 20,
                                   ),

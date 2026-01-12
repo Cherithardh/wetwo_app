@@ -49,7 +49,7 @@ class _PartnerPermissionsScreenState extends State<PartnerPermissionsScreen> {
                           color: AppColors.lightNavyBlue, // Light Navy Blue
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: Colors.white.withOpacity(0.2),
+                            color: Colors.white.withValues(alpha: 0.2),
                             width: 1,
                           ),
                         ),
@@ -174,8 +174,8 @@ class _PartnerPermissionsScreenState extends State<PartnerPermissionsScreen> {
                                         Text(
                                           "Show & view partner's dashboard",
                                           style: TextStyle(
-                                            color: Colors.white.withOpacity(
-                                              0.5,
+                                            color: Colors.white.withValues(
+                                              alpha: 0.5,
                                             ),
                                             fontFamily: "Helvetica Neue",
                                             fontSize: 12,
@@ -190,7 +190,9 @@ class _PartnerPermissionsScreenState extends State<PartnerPermissionsScreen> {
                                   child: CupertinoSwitch(
                                     value: _isFullTransparency,
                                     activeTrackColor: const Color(0xFFFF6134),
-                                    trackColor: Colors.white.withOpacity(0.2),
+                                    inactiveTrackColor: Colors.white.withValues(
+                                      alpha: 0.2,
+                                    ),
                                     onChanged: (val) {
                                       setState(() {
                                         _isFullTransparency = val;
@@ -420,7 +422,7 @@ class _PartnerPermissionsScreenState extends State<PartnerPermissionsScreen> {
             child: CupertinoSwitch(
               value: value,
               activeTrackColor: const Color(0xFFFF6134),
-              trackColor: Colors.white.withOpacity(0.2),
+              inactiveTrackColor: Colors.white.withValues(alpha: 0.2),
               onChanged: onChanged,
             ),
           ),

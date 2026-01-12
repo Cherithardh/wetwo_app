@@ -64,7 +64,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
                           color: AppColors.lightNavyBlue, // Light Navy Blue
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: Colors.white.withOpacity(0.2),
+                            color: Colors.white.withValues(alpha: 0.2),
                             width: 1,
                           ),
                         ),
@@ -134,7 +134,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
                           ),
                           const SizedBox(height: 16),
                           Divider(
-                            color: Colors.white.withOpacity(0.1),
+                            color: Colors.white.withValues(alpha: 0.1),
                             height: 1,
                           ),
                           const SizedBox(height: 16),
@@ -223,7 +223,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
                     TextSpan(
                       text: device['name'],
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.6),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontFamily: "Geist",
                         fontSize: 14,
                       ),
@@ -246,7 +246,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
           Text(
             device['os']!,
             style: TextStyle(
-              color: Colors.white.withOpacity(0.4),
+              color: Colors.white.withValues(alpha: 0.4),
               fontFamily: "Geist",
               fontSize: 12,
             ),
@@ -296,7 +296,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
                       child: Text(
                         subLabel,
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.5),
+                          color: Colors.white.withValues(alpha: 0.5),
                           fontFamily: "Helvetica Neue",
                           fontSize: 12,
                         ),
@@ -312,7 +312,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
             child: CupertinoSwitch(
               value: value,
               activeTrackColor: const Color(0xFFFF6134),
-              trackColor: Colors.white.withOpacity(0.2),
+              inactiveTrackColor: Colors.white.withValues(alpha: 0.2),
               onChanged: onChanged,
             ),
           ),
@@ -363,7 +363,7 @@ class _SecurityScreenState extends State<SecurityScreen> {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 12),
       height: 1,
-      color: Colors.white.withOpacity(0.1),
+      color: Colors.white.withValues(alpha: 0.1),
     );
   }
 }

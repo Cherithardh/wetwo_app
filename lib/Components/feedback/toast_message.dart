@@ -2,16 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:wetwo_app/Design%20System/colors.dart';
 import 'package:wetwo_app/Design%20System/typography.dart';
 
-/// Shows a custom toast message SnackBar with fade-in animation
-///
-/// Usage:
-/// ```dart
-/// // Error message (red)
-/// showToastMessage(context, 'Error occurred', type: 'error');
-///
-/// // Normal message (purple)
-/// showToastMessage(context, 'Profile photo deleted', type: 'normal');
-/// ```
+/// Shows a custom toast message with fade-in and fade-out animation
 void showToastMessage(
   BuildContext context,
   String message, {
@@ -29,33 +20,104 @@ void showToastMessage(
       break;
   }
 
-  ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(
-      content: TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0.0, end: 1.0),
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeOut,
-        builder: (context, value, child) {
-          return Opacity(opacity: value, child: child);
-        },
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 28),
-          decoration: BoxDecoration(
-            color: backgroundColor,
-            borderRadius: BorderRadius.circular(30),
-          ),
-          child: Text(
-            message,
-            textAlign: TextAlign.center,
-            style: AppTypography.label1.copyWith(color: AppColors.cloudWhite),
+  // Create an overlay entry
+  late OverlayEntry overlayEntry;
+
+  overlayEntry = OverlayEntry(
+    builder: (context) => _ToastWidget(
+      message: message,
+      backgroundColor: backgroundColor,
+      onDismiss: () {
+        overlayEntry.remove();
+      },
+    ),
+  );
+
+  // Insert the overlay
+  Overlay.of(context).insert(overlayEntry);
+}
+
+class _ToastWidget extends StatefulWidget {
+  final String message;
+  final Color backgroundColor;
+  final VoidCallback onDismiss;
+
+  const _ToastWidget({
+    required this.message,
+    required this.backgroundColor,
+    required this.onDismiss,
+  });
+
+  @override
+  State<_ToastWidget> createState() => _ToastWidgetState();
+}
+
+class _ToastWidgetState extends State<_ToastWidget>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _fadeAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 300),
+    );
+
+    _fadeAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
+
+    // Start fade in
+    _controller.forward();
+
+    // After 2 seconds, fade out then dismiss
+    Future.delayed(const Duration(seconds: 2), () {
+      if (mounted) {
+        _controller.reverse().then((_) {
+          widget.onDismiss();
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Positioned(
+      bottom: 50,
+      left: 10,
+      right: 10,
+      child: FadeTransition(
+        opacity: _fadeAnimation,
+        child: Material(
+          color: Colors.transparent,
+          child: Center(
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 28),
+              decoration: BoxDecoration(
+                color: widget.backgroundColor,
+                borderRadius: BorderRadius.circular(30),
+              ),
+              child: Text(
+                widget.message,
+                textAlign: TextAlign.center,
+                style: AppTypography.label1.copyWith(
+                  color: AppColors.cloudWhite,
+                ),
+              ),
+            ),
           ),
         ),
       ),
-      backgroundColor: Colors.transparent,
-      elevation: 0,
-      behavior: SnackBarBehavior.floating,
-      margin: const EdgeInsets.only(left: 10, right: 10),
-      duration: const Duration(seconds: 2),
-    ),
-  );
+    );
+  }
 }

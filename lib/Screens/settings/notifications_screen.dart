@@ -145,7 +145,7 @@ class _TopNavBar extends StatelessWidget {
               decoration: BoxDecoration(
                 color: const Color(0xFF30303B),
                 shape: BoxShape.circle,
-                border: Border.all(color: Colors.white.withOpacity(0.2)),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
               ),
               child: const Icon(
                 Icons.chevron_left,
@@ -184,7 +184,7 @@ class _SectionHeader extends StatelessWidget {
       child: Text(
         title,
         style: TextStyle(
-          color: Colors.white.withOpacity(0.5),
+          color: Colors.white.withValues(alpha: 0.5),
           fontFamily: "Geist",
           fontSize: 16,
           fontWeight: FontWeight.w500,
@@ -269,7 +269,7 @@ class _SettingsTile extends StatelessWidget {
                       Text(
                         description!,
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.5),
+                          color: Colors.white.withValues(alpha: 0.5),
                           fontFamily: "Helvetica Neue",
                           fontSize: 12,
                           height: 1.5,
@@ -289,7 +289,7 @@ class _SettingsTile extends StatelessWidget {
                 child: CupertinoSwitch(
                   value: value,
                   activeTrackColor: const Color(0xFFFF6134),
-                  trackColor: Colors.white.withOpacity(0.2),
+                  inactiveTrackColor: Colors.white.withValues(alpha: 0.2),
                   onChanged: onChanged,
                 ),
               ),
@@ -300,7 +300,7 @@ class _SettingsTile extends StatelessWidget {
         // Divider
         if (showDivider)
           Divider(
-            color: Colors.white.withOpacity(0.1),
+            color: Colors.white.withValues(alpha: 0.1),
             height: 24,
             thickness: 1,
             indent: 40,

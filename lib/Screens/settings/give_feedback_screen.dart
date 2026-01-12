@@ -57,7 +57,7 @@ class _GiveFeedbackScreenState extends State<GiveFeedbackScreen> {
                               color: AppColors.lightNavyBlue,
                               shape: BoxShape.circle,
                               border: Border.all(
-                                color: AppColors.cloudWhite.withOpacity(0.2),
+                                color: AppColors.cloudWhite.withValues(alpha: 0.2),
                                 width: 1,
                               ),
                             ),
@@ -103,7 +103,7 @@ class _GiveFeedbackScreenState extends State<GiveFeedbackScreen> {
                         Text(
                           "Your feedback helps us understand your needs better, so we can customize our services to you",
                           style: TextStyle(
-                            color: AppColors.cloudWhite.withOpacity(0.5),
+                            color: AppColors.cloudWhite.withValues(alpha: 0.5),
                             fontFamily: "Geist",
                             fontSize: 14,
                             height: 1.4,
@@ -139,7 +139,7 @@ class _GiveFeedbackScreenState extends State<GiveFeedbackScreen> {
                               border: Border.all(
                                 color: isSelected
                                     ? AppColors.turkishOrange
-                                    : AppColors.cloudWhite.withOpacity(0.3),
+                                    : AppColors.cloudWhite.withValues(alpha: 0.3),
                               ),
                             ),
                             child: Text(
@@ -174,7 +174,7 @@ class _GiveFeedbackScreenState extends State<GiveFeedbackScreen> {
                         color: Colors.transparent,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
-                          color: AppColors.cloudWhite.withOpacity(0.3),
+                          color: AppColors.cloudWhite.withValues(alpha: 0.3),
                         ),
                       ),
                       child: TextField(
@@ -188,7 +188,7 @@ class _GiveFeedbackScreenState extends State<GiveFeedbackScreen> {
                         decoration: InputDecoration(
                           hintText: "Tell us what you think...",
                           hintStyle: TextStyle(
-                            color: AppColors.cloudWhite.withOpacity(0.3),
+                            color: AppColors.cloudWhite.withValues(alpha: 0.3),
                             fontFamily: "Geist",
                             fontSize: 14,
                           ),
@@ -220,7 +220,7 @@ class _GiveFeedbackScreenState extends State<GiveFeedbackScreen> {
                           child: CupertinoSwitch(
                             value: _includeLogs,
                             activeTrackColor: const Color(0xFFFF6134),
-                            trackColor: AppColors.davysGrey,
+                            inactiveTrackColor: AppColors.davysGrey,
                             onChanged: (val) =>
                                 setState(() => _includeLogs = val),
                           ),
@@ -241,7 +241,7 @@ class _GiveFeedbackScreenState extends State<GiveFeedbackScreen> {
                         color: Colors.transparent,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
-                          color: AppColors.cloudWhite.withOpacity(0.3),
+                          color: AppColors.cloudWhite.withValues(alpha: 0.3),
                         ),
                       ),
                       child: Center(
@@ -255,7 +255,7 @@ class _GiveFeedbackScreenState extends State<GiveFeedbackScreen> {
                           decoration: InputDecoration(
                             hintText: "Email",
                             hintStyle: TextStyle(
-                              color: AppColors.cloudWhite.withOpacity(0.3),
+                              color: AppColors.cloudWhite.withValues(alpha: 0.3),
                               fontFamily: "Geist",
                               fontSize: 14,
                             ),

@@ -43,11 +43,15 @@ class _MainContainerScreenState extends State<MainContainerScreen>
           AnimatedContainer(
             duration: const Duration(milliseconds: 250),
             curve: Curves.easeOut,
-            transform: Matrix4.translationValues(
-              _isDrawerOpen ? _xOffset : 0,
-              _isDrawerOpen ? _yOffset * 0.5 : 0, // Optional vertical shift
-              0,
-            )..scale(_isDrawerOpen ? _scaleFactor : 1.0),
+            transform:
+                Matrix4.translationValues(
+                  _isDrawerOpen ? _xOffset : 0,
+                  _isDrawerOpen ? _yOffset * 0.5 : 0, // Optional vertical shift
+                  0,
+                )..scale(
+                  _isDrawerOpen ? _scaleFactor : 1.0,
+                  _isDrawerOpen ? _scaleFactor : 1.0,
+                ),
             decoration: BoxDecoration(
               color: Colors.black,
               borderRadius: BorderRadius.circular(
@@ -56,7 +60,7 @@ class _MainContainerScreenState extends State<MainContainerScreen>
               boxShadow: [
                 if (_isDrawerOpen)
                   BoxShadow(
-                    color: Colors.white.withOpacity(0.1),
+                    color: Colors.white.withValues(alpha: 0.1),
                     blurRadius: 20,
                     offset: const Offset(-5, 0),
                   ),

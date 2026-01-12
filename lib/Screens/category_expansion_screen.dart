@@ -61,7 +61,7 @@ class _CategoryExpansionOverlay extends StatelessWidget {
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Container(
-          color: Colors.black.withOpacity(0.3),
+          color: Colors.black.withValues(alpha: 0.3),
           child: Center(
             child: GestureDetector(
               onTap: () {}, // Prevent closing when tapping on content
@@ -220,7 +220,7 @@ class _CategoryExpansionOverlay extends StatelessWidget {
         Text(
           '${item.percentage.toInt()}%',
           style: TextStyle(
-            color: Colors.white.withOpacity(0.5),
+            color: Colors.white.withValues(alpha: 0.5),
             fontSize: 14,
             fontWeight: FontWeight.w500,
             fontFamily: "Geist",
