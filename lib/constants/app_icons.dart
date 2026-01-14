@@ -36,7 +36,7 @@ class AppIcons {
   //       '$_merchantsPath/california_burrito_color.png';
   //   static const String merchantCrunchyroll =
   //       '$_merchantsPath/crunchyroll_color.png';
-  static const String merchantGoogle = '$_merchantsPath/google_logo.svg';
+  static const String google = '$_merchantsPath/google_logo.svg';
   //   static const String merchantHm = '$_merchantsPath/h_and_m_color.png';
   //   static const String merchantMcdonalds = '$_merchantsPath/mcdonalds_color.png';
   //   static const String merchantMetroHyd = '$_merchantsPath/metro_hyd_color.png';

@@ -12,7 +12,7 @@ const _netflix = BillInfoModel(
 const _spotify = BillInfoModel(
   name: "Spotify",
   amount: 129,
-  iconAsset: AppIcons.merchantGoogle, // SVG exists
+  iconAsset: AppIcons.google, // SVG exists
   dotColor: Colors.green,
 );
 const _bank = BillInfoModel(

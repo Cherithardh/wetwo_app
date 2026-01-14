@@ -3,6 +3,8 @@ import 'dart:async';
 
 // Flutter SDK
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 // External packages
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -12,6 +14,7 @@ import 'package:wetwo_app/Design System/colors.dart';
 import 'package:wetwo_app/Design System/typography.dart';
 
 // Local imports - constants
+import 'package:wetwo_app/constants/app_icons.dart';
 
 // Local imports - components
 import 'package:wetwo_app/Components/feedback/toast_message.dart';
@@ -84,38 +87,67 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _onGoogleSignIn() async {
-    try {
-      final response = await supabase.auth.signInWithOAuth(
-        OAuthProvider.google,
+    /// Web Client ID that you registered with Google Cloud.
+    const webClientId =
+        '761682927330-qcuf0nlee12it7be78pulqvu3uhtnhsk.apps.googleusercontent.com';
+
+    /// iOS Client ID that you registered with Google Cloud.
+    const iosClientId =
+        '761682927330-o58ii9ee502th51h6k1vqf4kpobl1u76.apps.googleusercontent.com';
+
+    // Google sign in on Android will work without providing the Android
+    // Client ID registered on Google Cloud.
+
+    final GoogleSignIn signIn = GoogleSignIn.instance;
+
+    // At the start of your app, initialize the GoogleSignIn instance
+    unawaited(
+      signIn.initialize(clientId: iosClientId, serverClientId: webClientId),
+    );
+
+    // Perform the sign in
+    final googleAccount = await signIn.authenticate();
+    final googleAuthorization = await googleAccount.authorizationClient
+        .authorizationForScopes([]);
+    final googleAuthentication = googleAccount.authentication;
+    final idToken = googleAuthentication.idToken;
+    final accessToken = googleAuthorization?.accessToken;
+
+    if (idToken == null) {
+      throw 'No ID Token found.';
+    }
+
+    final response = await supabase.auth.signInWithIdToken(
+      provider: OAuthProvider.google,
+      idToken: idToken,
+      accessToken: accessToken,
+    );
+    if (response.user != null && mounted) {
+      final user = response.user!;
+
+      // Extract details
+      final email = user.email ?? '';
+      final name =
+          user.userMetadata?['full_name'] ??
+          user.userMetadata?['name'] ??
+          googleAccount.displayName ??
+          '';
+      final profilePicture =
+          user.userMetadata?['avatar_url'] ??
+          user.userMetadata?['picture'] ??
+          googleAccount.photoUrl ??
+          '';
+      // Navigate to the next screen with these details
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => UserDataScreen(
+            email: email,
+            name: name, // Passed here
+            profilePicture: profilePicture, // Passed here
+          ),
+        ),
       );
-
-      if (response == true) {
-        final user = supabase.auth.currentUser;
-        final email = user?.email ?? 'No email';
-        final name =
-            user?.userMetadata?['full_name'] ??
-            user?.userMetadata?['name'] ??
-            'No name';
-        final profilePicture =
-            user?.userMetadata?['avatar_url'] ??
-            user?.userMetadata?['picture'] ??
-            '';
-
-        if (mounted) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => UserDataScreen(
-                email: email,
-                name: name,
-                profilePicture: profilePicture,
-              ),
-            ),
-          );
-        }
-      }
-    } catch (error) {
-      debugPrint('Sign in failed: $error');
     }
   }
 
@@ -135,28 +167,28 @@ class _LoginScreenState extends State<LoginScreen> {
                 'WeTwo',
                 style: AppTypography.display1.copyWith(
                   color: AppColors.primaryText,
-                  fontSize: 48,
-                  fontWeight: FontWeight.w700,
+                  fontSize: 44,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
 
-              const SizedBox(height: 24),
+              const SizedBox(height: 36),
 
               // Subtitle
               Text(
                 'Log in or sign up',
-                style: AppTypography.heading3.copyWith(
+                style: AppTypography.heading2.copyWith(
                   color: AppColors.primaryText,
                 ),
               ),
 
-              const SizedBox(height: 32),
+              const SizedBox(height: 20),
 
               // Email Input
               Container(
                 decoration: BoxDecoration(
                   border: Border.all(color: AppColors.spaceCrayon, width: 1),
-                  borderRadius: BorderRadius.circular(30),
+                  borderRadius: BorderRadius.circular(100),
                 ),
                 child: TextField(
                   controller: _emailController,
@@ -174,50 +206,50 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     border: InputBorder.none,
                     contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 20,
+                      horizontal: 24,
                       vertical: 16,
                     ),
                   ),
                 ),
               ),
 
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
 
               // Continue Button
               SizedBox(
                 width: double.infinity,
-                height: 52,
+                height: 50,
                 child: ElevatedButton(
                   onPressed: _onContinue,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.cloudWhite,
                     foregroundColor: AppColors.background,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(30),
+                      borderRadius: BorderRadius.circular(100),
                     ),
                     elevation: 0,
                   ),
                   child: Text(
                     'Continue',
                     style: AppTypography.label1.copyWith(
-                      color: AppColors.background,
-                      fontWeight: FontWeight.w600,
+                      color: AppColors.onyx,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                 ),
               ),
 
-              const SizedBox(height: 24),
+              const SizedBox(height: 12),
 
               // "or" divider
               Text(
                 'or',
-                style: AppTypography.label2.copyWith(
+                style: AppTypography.label1.copyWith(
                   color: AppColors.primaryText.withValues(alpha: 0.7),
                 ),
               ),
 
-              const SizedBox(height: 24),
+              const SizedBox(height: 12),
 
               // Continue with Google
               _buildSocialButton(
@@ -241,21 +273,25 @@ class _LoginScreenState extends State<LoginScreen> {
   }) {
     return SizedBox(
       width: double.infinity,
-      height: 52,
+      height: 50, // User requested height: 50px
       child: OutlinedButton(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
           backgroundColor: Colors.transparent,
-          side: const BorderSide(color: AppColors.spaceCrayon, width: 1),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(30),
+          side: BorderSide(
+            color: AppColors.cloudWhite.withValues(alpha: 0.4),
+            width: 1,
           ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(100),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             icon,
-            const SizedBox(width: 12),
+            const SizedBox(width: 10), // User requested gap: 10px
             Text(
               label,
               style: AppTypography.label1.copyWith(
@@ -269,11 +305,6 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _buildGoogleIcon() {
-    // TODO: Replace with SVG asset when available
-    return const Icon(
-      Icons.login, // Placeholder
-      color: AppColors.primaryText,
-      size: 20,
-    );
+    return SvgPicture.asset(AppIcons.google, width: 20, height: 20);
   }
 }
