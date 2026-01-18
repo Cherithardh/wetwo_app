@@ -92,8 +92,7 @@ flutter:
     - assets/icons/merchants/
     - assets/icons/category/
     - assets/icons/other/
-    # This line includes the new folder where you saved the invite partner image
-    - assets/images/ 
+    - assets/illustrations/ 
     - assets/ 
 
   # An image asset can refer to one or more resolution-specific "variants", see

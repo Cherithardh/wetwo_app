@@ -9,6 +9,7 @@ import 'package:wetwo_app/Components/overlays/option_selector.dart';
 import 'package:wetwo_app/Components/buttons/bottom_action_button.dart';
 import 'package:wetwo_app/Components/overlays/edit_profile_picture_overlay.dart';
 import 'package:wetwo_app/Components/feedback/toast_message.dart';
+import 'package:wetwo_app/Screens/onboarding/q1.dart';
 
 class UserDataScreen extends StatefulWidget {
   final String email;
@@ -469,8 +470,57 @@ class _UserDataScreenState extends State<UserDataScreen> {
           BottomActionButton(
             text: 'Save Profile',
             onPressed: () {
-              // TODO: Implement save profile logic
-              debugPrint('Save Profile pressed');
+              final name = _nameController.text.trim();
+              if (name.isEmpty) {
+                showToastMessage(
+                  context,
+                  'Please enter your name',
+                  type: 'error',
+                );
+                return;
+              }
+              if (_selectedDOB == null) {
+                showToastMessage(
+                  context,
+                  'Please select your date of birth',
+                  type: 'error',
+                );
+                return;
+              }
+
+              // Check if user is at least 18 years old
+              final dob = _selectedDOB!;
+              final today = DateTime.now();
+              var age = today.year - dob.year;
+              if (today.month < dob.month ||
+                  (today.month == dob.month && today.day < dob.day)) {
+                age--;
+              }
+
+              if (age < 18) {
+                showToastMessage(
+                  context,
+                  'You must be at least 18 years old',
+                  type: 'error',
+                );
+                return;
+              }
+              if (_selectedGender == null) {
+                showToastMessage(
+                  context,
+                  'Please select your gender',
+                  type: 'error',
+                );
+                return;
+              }
+
+              // TODO: Implement save profile logic to backend
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const OnboardingQuestion1(),
+                ),
+              );
             },
           ),
         ],

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../Design System/colors.dart';
-import '../onboarding/screen_1.dart';
+import '../onboarding/q1.dart';
 
 // --- IMPORTS FOR SUB-SCREENS ---
 import 'personal_info_screen.dart';
@@ -21,7 +21,7 @@ class SettingsScreen extends StatelessWidget {
     await Supabase.instance.client.auth.signOut();
     if (context.mounted) {
       Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (context) => const OnboardingScreen1()),
+        MaterialPageRoute(builder: (context) => const OnboardingQuestion1()),
         (route) => false,
       );
     }

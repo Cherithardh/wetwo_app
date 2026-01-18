@@ -105,49 +105,55 @@ class _LoginScreenState extends State<LoginScreen> {
       signIn.initialize(clientId: iosClientId, serverClientId: webClientId),
     );
 
-    // Perform the sign in
-    final googleAccount = await signIn.authenticate();
-    final googleAuthorization = await googleAccount.authorizationClient
-        .authorizationForScopes([]);
-    final googleAuthentication = googleAccount.authentication;
-    final idToken = googleAuthentication.idToken;
-    final accessToken = googleAuthorization?.accessToken;
+    try {
+      // Perform the sign in
+      final googleAccount = await signIn.authenticate();
+      final googleAuthorization = await googleAccount.authorizationClient
+          .authorizationForScopes([]);
+      final googleAuthentication = googleAccount.authentication;
+      final idToken = googleAuthentication.idToken;
+      final accessToken = googleAuthorization?.accessToken;
 
-    if (idToken == null) {
-      throw 'No ID Token found.';
-    }
+      if (idToken == null) {
+        throw 'No ID Token found.';
+      }
 
-    final response = await supabase.auth.signInWithIdToken(
-      provider: OAuthProvider.google,
-      idToken: idToken,
-      accessToken: accessToken,
-    );
-    if (response.user != null && mounted) {
-      final user = response.user!;
-
-      // Extract details
-      final email = user.email ?? '';
-      final name =
-          user.userMetadata?['full_name'] ??
-          user.userMetadata?['name'] ??
-          googleAccount.displayName ??
-          '';
-      final profilePicture =
-          user.userMetadata?['avatar_url'] ??
-          user.userMetadata?['picture'] ??
-          googleAccount.photoUrl ??
-          '';
-      // Navigate to the next screen with these details
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => UserDataScreen(
-            email: email,
-            name: name, // Passed here
-            profilePicture: profilePicture, // Passed here
-          ),
-        ),
+      final response = await supabase.auth.signInWithIdToken(
+        provider: OAuthProvider.google,
+        idToken: idToken,
+        accessToken: accessToken,
       );
+      if (response.user != null && mounted) {
+        final user = response.user!;
+
+        // Extract details
+        final email = user.email ?? '';
+        final name =
+            user.userMetadata?['full_name'] ??
+            user.userMetadata?['name'] ??
+            googleAccount.displayName ??
+            '';
+        final profilePicture =
+            user.userMetadata?['avatar_url'] ??
+            user.userMetadata?['picture'] ??
+            googleAccount.photoUrl ??
+            '';
+        // Navigate to the next screen with these details
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => UserDataScreen(
+              email: email,
+              name: name, // Passed here
+              profilePicture: profilePicture, // Passed here
+            ),
+          ),
+        );
+      }
+    } catch (error) {
+      // User cancelled the sign-in flow or an error occurred
+      debugPrint('Google Sign-In cancelled or failed: $error');
+      // Silently return - no action needed when user cancels
     }
   }
 
