@@ -1,13 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:wetwo_app/Design%20System/typography.dart';
-import 'feedback_q1.dart'; // Import the new Question 5 screen
-import '../main_screen.dart'; // Keep this for "Skip" logic
+
+// Design System
 import 'package:wetwo_app/Design System/colors.dart';
+import 'package:wetwo_app/Design System/typography.dart';
+
+// Components
+import 'package:wetwo_app/Components/feedback/toast_message.dart';
 import 'components/option_button_onboarding.dart';
 import 'components/back_button_onboarding.dart';
 import 'components/bottom_bar_onboarding.dart';
 import 'components/page_animation_onboarding.dart';
-import 'package:wetwo_app/Components/feedback/toast_message.dart';
+
+// Screens
+import 'feedback_q1.dart';
+import '../main_screen.dart';
 
 class OnboardingQuestion4Individual extends StatefulWidget {
   const OnboardingQuestion4Individual({super.key});

@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
-import '../Design System/colors.dart';
+
+// Design System
+import 'package:wetwo_app/Design System/colors.dart';
+
+// Screens
+import 'package:wetwo_app/Screens/home screen flow/home_screen.dart';
 import 'menu/menu_screen.dart';
-import 'home_screen.dart';
 
 class MainContainerScreen extends StatefulWidget {
   const MainContainerScreen({super.key});

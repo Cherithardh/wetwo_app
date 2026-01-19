@@ -1,13 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:wetwo_app/Design%20System/typography.dart';
-import 'q3.dart';
-import 'feedback_q1.dart'; // Import for Skip Logic
+
+// Design System
 import 'package:wetwo_app/Design System/colors.dart';
+import 'package:wetwo_app/Design System/typography.dart';
+
+// Components
+import 'package:wetwo_app/Components/feedback/toast_message.dart';
 import 'components/back_button_onboarding.dart';
 import 'components/bottom_bar_onboarding.dart';
 import 'components/page_animation_onboarding.dart';
-import 'package:wetwo_app/Components/feedback/toast_message.dart';
+
+// Screens
+import 'q3.dart';
+import 'feedback_q1.dart';
 
 class OnboardingQuestion2 extends StatefulWidget {
   final int userType;

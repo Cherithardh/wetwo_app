@@ -1,14 +1,29 @@
 import 'dart:ui';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:wetwo_app/Screens/bills_screen.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+// Design System
+import 'package:wetwo_app/Design System/colors.dart';
+import 'package:wetwo_app/Design System/typography.dart';
+
+// Components
+import 'package:wetwo_app/Components/bottom_nav_bar/bottom_nav_bar.dart';
+
+// Screens
+import 'package:wetwo_app/Screens/home screen flow/home_screen.dart';
 import 'package:wetwo_app/Screens/goals_screen.dart';
-import 'package:wetwo_app/Screens/monthly_report_screen.dart';
+import 'package:wetwo_app/Screens/bills_screen.dart';
 import 'package:wetwo_app/Screens/transactions_screen.dart';
-import 'package:wetwo_app/Screens/home_screen.dart';
+import 'package:wetwo_app/Screens/monthly_report_screen.dart';
+
+// Other
 import 'package:wetwo_app/Profile/profile_screen.dart';
 import 'package:wetwo_app/constants/app_icons.dart';
 
+/// MainScreen is the "Tab Shell" of the app.
+/// It holds all main tab screens and displays the persistent bottom navigation bar.
+/// Users navigate between Home, Goals, Bills, and Transactions tabs.
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
 
@@ -17,17 +32,35 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
+  // ---------------------------------------------------------------------------
+  // STATE
+  // ---------------------------------------------------------------------------
+
+  /// Current selected tab index (0=Home, 1=Goals, 2=Bills, 3=Transactions)
   int _selectedIndex = 0;
+
+  /// Overlay for quick actions (shown on long-press of Add button)
   OverlayEntry? _quickActionsOverlay;
+
+  /// Tracks finger position during Add button long-press
   Offset _dragPosition = Offset.zero;
-  final GlobalKey _fabKey = GlobalKey();
+
+  /// Key to locate the Add button for overlay positioning
+  final GlobalKey _addButtonKey = GlobalKey();
+
+  // ---------------------------------------------------------------------------
+  // PAGE CONFIGURATION
+  // ---------------------------------------------------------------------------
+
+  /// The 4 main tab screens. IndexedStack shows only one at a time.
   static const List<Widget> _pages = <Widget>[
-    HomeScreen(),
-    GoalsScreen(),
-    BillsScreen(),
-    TransactionsScreen(),
+    HomeScreen(), // Index 0
+    GoalsScreen(), // Index 1
+    BillsScreen(), // Index 2
+    TransactionsScreen(), // Index 3
   ];
 
+  /// Titles for the AppBar (not used on Home screen which has custom header)
   static const List<String> _pageTitles = [
     'Home',
     'Goal Planning',
@@ -35,260 +68,33 @@ class _MainScreenState extends State<MainScreen> {
     'Transactions',
   ];
 
+  // ---------------------------------------------------------------------------
+  // BUILD
+  // ---------------------------------------------------------------------------
+
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      bottom: false,
-      child: Scaffold(
-        backgroundColor: Color(0xFF010101),
-        appBar: _selectedIndex == 0
-            ? null
-            : AppBar(
-                actionsPadding: EdgeInsets.only(right: 16),
-                title: Text(
-                  _pageTitles[_selectedIndex],
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w500,
-                    letterSpacing: 0.2,
-                  ),
-                ),
-                backgroundColor: Color(0xFF010101),
-                leading: Padding(
-                  padding: const EdgeInsets.only(left: 16.0),
-                  child: Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF30303B),
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.2),
-                        width: 1,
-                      ),
-                    ),
-                    child: IconButton(
-                      onPressed: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) => MonthlyReportScreen(),
-                          ),
-                        );
-                      },
-                      icon: SvgPicture.asset(
-                        AppIcons.hamburgerMenu,
-                        width: 24,
-                        height: 24,
-                        colorFilter: ColorFilter.mode(
-                          Colors.white,
-                          BlendMode.srcIn,
-                        ),
-                      ),
-                      padding: EdgeInsets.zero,
-                    ),
-                  ),
-                ),
-                actions: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF30303B),
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.2),
-                        width: 1,
-                      ),
-                    ),
-                    child: IconButton(
-                      icon: SvgPicture.asset(
-                        AppIcons.user,
-                        width: 24,
-                        height: 24,
-                        colorFilter: ColorFilter.mode(
-                          Colors.white,
-                          BlendMode.srcIn,
-                        ),
-                      ),
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const ProfileScreen(),
-                        ),
-                      ),
-                      padding: EdgeInsets.zero,
-                    ),
-                  ),
-                ],
-                toolbarHeight: 70,
-                surfaceTintColor: Color(0xFF010101),
-              ),
-        body: Stack(
-          children: [
-            IndexedStack(index: _selectedIndex, children: _pages),
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: _buildCustomNavigationBar(),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  double _getNavBarWidth() {
-    switch (_selectedIndex) {
-      case 0: // Home
-        return 269;
-      case 1: // Goals
-        return 269;
-      case 2: // Bills
-        return 263;
-      case 3: // Transactions
-        return 302;
-      default:
-        return 269;
-    }
-  }
-
-  Widget _buildCustomNavigationBar() {
-    return SizedBox(
-      height: 88,
-      child: Stack(
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      // Home screen has its own top bar, other tabs get an AppBar
+      appBar: _selectedIndex == 0 ? null : _buildAppBar(),
+      body: Stack(
         children: [
-          // Gradient blur background - minimal blur starting from lower middle
-          Positioned.fill(
-            child: ClipRect(
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 1, sigmaY: 1),
-                child: ShaderMask(
-                  shaderCallback: (Rect bounds) {
-                    return const LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Colors.transparent,
-                        Colors.transparent,
-                        Colors.black,
-                      ],
-                      stops: [0.0, 0.65, 1.0],
-                    ).createShader(bounds);
-                  },
-                  blendMode: BlendMode.dstIn,
-                  child: Container(color: Colors.white.withValues(alpha: 0.03)),
-                ),
-              ),
-            ),
-          ),
-          // Navigation bar content
-          Positioned(
-            left: 12,
-            right: 12,
-            bottom: 28,
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                // Calculate max width for nav bar (total width - add button - gap)
-                final double gap = (_selectedIndex == 0 || _selectedIndex == 3)
-                    ? 1.0
-                    : 0.0;
-                final double maxNavBarWidth = constraints.maxWidth - 60 - gap;
-                final double navBarWidth = _getNavBarWidth().clamp(
-                  0.0,
-                  maxNavBarWidth,
-                );
+          // The 4 screens stacked - only _selectedIndex is visible
+          IndexedStack(index: _selectedIndex, children: _pages),
 
-                return Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    // Nav bar pill container
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeInOut,
-                      width: navBarWidth,
-                      height: 60,
-                      padding: const EdgeInsets.only(
-                        top: 4,
-                        right: 5,
-                        bottom: 4,
-                        left: 5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF010101),
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          _buildNavItem(
-                            asset: AppIcons.home,
-                            index: 0,
-                            label: "Home",
-                            width: 91,
-                          ),
-                          _buildNavItem(
-                            asset: AppIcons.goalIcon,
-                            index: 1,
-                            label: "Goals",
-                            width: 91,
-                          ),
-                          _buildNavItem(
-                            asset: AppIcons.receipt,
-                            index: 2,
-                            label: "Bills",
-                            width: 85,
-                          ),
-                          _buildNavItem(
-                            asset: AppIcons.wallet,
-                            index: 3,
-                            label: "Transactions",
-                            width: 128,
-                          ),
-                        ],
-                      ),
-                    ),
-                    if (_selectedIndex == 0 || _selectedIndex == 3)
-                      const SizedBox(width: 1),
-                    // Add button
-                    GestureDetector(
-                      key: _fabKey,
-                      onTap: () {},
-                      onLongPressStart: (details) {
-                        _dragPosition = details.globalPosition;
-                        _showQuickActionsOverlay(context);
-                      },
-                      onLongPressMoveUpdate: (details) {
-                        _dragPosition = details.globalPosition;
-                        _quickActionsOverlay?.markNeedsBuild();
-                      },
-                      onLongPressEnd: (details) {
-                        _handleQuickActionSelection(details.globalPosition);
-                        _hideQuickActionsOverlay();
-                      },
-                      child: Container(
-                        width: 60,
-                        height: 60,
-                        decoration: const BoxDecoration(
-                          color: Color(0xFF010101),
-                          shape: BoxShape.circle,
-                        ),
-                        child: Center(
-                          child: SvgPicture.asset(
-                            'assets/add-button.svg',
-                            width: 32,
-                            height: 32,
-                            colorFilter: const ColorFilter.mode(
-                              Colors.white,
-                              BlendMode.srcIn,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                );
-              },
+          // Bottom Navigation Bar - always visible at bottom
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: BottomNavBar(
+              selectedIndex: _selectedIndex,
+              onItemTapped: _onTabTapped,
+              onAddTapped: _onAddTapped,
+              onAddLongPressStart: _onAddLongPressStart,
+              onAddLongPressMoveUpdate: _onAddLongPressMoveUpdate,
+              onAddLongPressEnd: _onAddLongPressEnd,
             ),
           ),
         ],
@@ -296,180 +102,132 @@ class _MainScreenState extends State<MainScreen> {
     );
   }
 
-  Widget _buildNavItem({
-    required String asset,
-    required int index,
-    required String label,
-    required double width,
-  }) {
-    final bool isSelected = _selectedIndex == index;
-    final Color inactiveColor = Colors.grey;
+  // ---------------------------------------------------------------------------
+  // APP BAR (for non-Home tabs)
+  // ---------------------------------------------------------------------------
 
+  PreferredSizeWidget _buildAppBar() {
+    return AppBar(
+      backgroundColor: AppColors.background,
+      surfaceTintColor: AppColors.background,
+      toolbarHeight: 70,
+      title: Text(
+        _pageTitles[_selectedIndex],
+        style: AppTypography.heading1.copyWith(color: AppColors.primaryText),
+      ),
+      leading: Padding(
+        padding: const EdgeInsets.only(left: 16.0),
+        child: _buildCircleIconButton(
+          icon: AppIcons.hamburgerMenu,
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const MonthlyReportScreen()),
+          ),
+        ),
+      ),
+      actions: [
+        Padding(
+          padding: const EdgeInsets.only(right: 16.0),
+          child: _buildCircleIconButton(
+            icon: AppIcons.user,
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const ProfileScreen()),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCircleIconButton({
+    required String icon,
+    required VoidCallback onTap,
+  }) {
     return GestureDetector(
-      onTap: () {
-        setState(() {
-          _selectedIndex = index;
-        });
-      },
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeIn,
-        width: isSelected ? width : 48,
-        height: 52,
-        padding: EdgeInsets.symmetric(
-          horizontal: isSelected ? 12 : 0,
-          vertical: 14,
-        ),
+      onTap: onTap,
+      child: Container(
+        width: 44,
+        height: 44,
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFFCF3EC) : Colors.transparent,
-          borderRadius: BorderRadius.circular(30),
+          color: AppColors.lightNavyBlue,
+          shape: BoxShape.circle,
+          border: Border.all(
+            color: AppColors.cloudWhite.withValues(alpha: 0.2),
+            width: 1,
+          ),
         ),
-        child: isSelected
-            ? Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  _buildIcon(asset, 20, Colors.black),
-                  const SizedBox(width: 6),
-                  Flexible(
-                    child: Text(
-                      label,
-                      style: const TextStyle(
-                        color: Colors.black,
-                        fontWeight: FontWeight.w500,
-                        fontSize: 12,
-                        fontFamily: "Geist",
-                        height: 1.0,
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
-              )
-            : Center(child: _buildIcon(asset, 22, inactiveColor)),
+        child: Center(
+          child: SvgPicture.asset(
+            icon,
+            width: 24,
+            height: 24,
+            colorFilter: const ColorFilter.mode(
+              AppColors.cloudWhite,
+              BlendMode.srcIn,
+            ),
+          ),
+        ),
       ),
     );
   }
 
-  Widget _buildIcon(String asset, double size, Color color) {
-    if (asset.endsWith('.svg')) {
-      return SvgPicture.asset(
-        asset,
-        width: size,
-        height: size,
-        colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-      );
-    } else {
-      return Image.asset(asset, width: size, height: size, color: color);
-    }
+  // ---------------------------------------------------------------------------
+  // TAB NAVIGATION
+  // ---------------------------------------------------------------------------
+
+  void _onTabTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
   }
 
-  void _handleQuickActionSelection(Offset globalPosition) {
-    // Get the FAB position to calculate overlay bounds
-    final RenderBox? fabBox =
-        _fabKey.currentContext?.findRenderObject() as RenderBox?;
-    if (fabBox == null) return;
+  // ---------------------------------------------------------------------------
+  // ADD BUTTON ACTIONS
+  // ---------------------------------------------------------------------------
 
-    final fabPosition = fabBox.localToGlobal(Offset.zero);
-    // The overlay is positioned above the FAB with a 2x2 grid
-    // Grid size: 180x180, positioned at bottom-right corner near FAB
-    final overlayLeft = fabPosition.dx - 120; // 180 - 60 (FAB width)
-    final overlayTop = fabPosition.dy - 100; // Above the FAB
-
-    final dx = globalPosition.dx;
-    final dy = globalPosition.dy;
-
-    // Check which quadrant the finger is in
-    final centerX = overlayLeft + 90;
-    final centerY = overlayTop + 45;
-
-    if (dx < centerX && dy < centerY) {
-      // Top-left: Bills
-      setState(() => _selectedIndex = 2);
-    } else if (dx >= centerX && dy < centerY) {
-      // Top-right: Transactions (wallet)
-      setState(() => _selectedIndex = 3);
-    } else if (dx < centerX && dy >= centerY) {
-      // Bottom-left: Goals
-      setState(() => _selectedIndex = 1);
-    }
-    // Bottom-right is Plus - do nothing (just close)
+  void _onAddTapped() {
+    // TODO: Handle Add button tap (show add transaction/bill modal)
+    debugPrint('Add button tapped on tab: ${_pageTitles[_selectedIndex]}');
   }
 
-  // Returns which icon is being hovered: 0=Bills, 1=Wallet, 2=Goals, 3=Plus, -1=none
-  int _getHoveredIndex() {
-    final RenderBox? fabBox =
-        _fabKey.currentContext?.findRenderObject() as RenderBox?;
-    if (fabBox == null) return -1;
-
-    final fabPosition = fabBox.localToGlobal(Offset.zero);
-    // Calculate overlay bounds - 2x2 grid of 60px icons with 16px gap
-    // Total: 136px wide (60+16+60), positioned at bottom-right
-    final overlayRight = fabPosition.dx + 60; // Right edge of FAB
-    final overlayBottom = fabPosition.dy + 60; // Bottom of FAB
-
-    final dx = _dragPosition.dx;
-    final dy = _dragPosition.dy;
-
-    // Icon bounds (each 60px, gap 16px)
-    // Right column: overlayRight - 60 to overlayRight
-    // Left column: overlayRight - 136 to overlayRight - 76
-    // Bottom row: overlayBottom - 60 to overlayBottom
-    // Top row: overlayBottom - 136 to overlayBottom - 76
-
-    final rightColStart = overlayRight - 60;
-    final leftColStart = overlayRight - 136;
-    final leftColEnd = overlayRight - 76;
-    final bottomRowStart = overlayBottom - 60;
-    final topRowStart = overlayBottom - 136;
-    final topRowEnd = overlayBottom - 76;
-
-    // Check Bills (top-left)
-    if (dx >= leftColStart &&
-        dx <= leftColEnd &&
-        dy >= topRowStart &&
-        dy <= topRowEnd) {
-      return 0;
-    }
-    // Check Wallet (top-right)
-    if (dx >= rightColStart &&
-        dx <= overlayRight &&
-        dy >= topRowStart &&
-        dy <= topRowEnd) {
-      return 1;
-    }
-    // Check Goals (bottom-left)
-    if (dx >= leftColStart &&
-        dx <= leftColEnd &&
-        dy >= bottomRowStart &&
-        dy <= overlayBottom) {
-      return 2;
-    }
-    // Check Plus (bottom-right)
-    if (dx >= rightColStart &&
-        dx <= overlayRight &&
-        dy >= bottomRowStart &&
-        dy <= overlayBottom) {
-      return 3;
-    }
-    return -1;
+  void _onAddLongPressStart(LongPressStartDetails details) {
+    _dragPosition = details.globalPosition;
+    _showQuickActionsOverlay();
   }
 
-  void _showQuickActionsOverlay(BuildContext context) {
+  void _onAddLongPressMoveUpdate(LongPressMoveUpdateDetails details) {
+    _dragPosition = details.globalPosition;
+    _quickActionsOverlay?.markNeedsBuild();
+  }
+
+  void _onAddLongPressEnd(LongPressEndDetails details) {
+    _handleQuickActionSelection(details.globalPosition);
+    _hideQuickActionsOverlay();
+  }
+
+  // ---------------------------------------------------------------------------
+  // QUICK ACTIONS OVERLAY
+  // ---------------------------------------------------------------------------
+
+  void _showQuickActionsOverlay() {
     _quickActionsOverlay = OverlayEntry(
       builder: (context) => Stack(
         children: [
           // Blurred background
           Positioned.fill(
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-              child: Container(color: Colors.black.withValues(alpha: 0.3)),
+            child: GestureDetector(
+              onTap: _hideQuickActionsOverlay,
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+                child: Container(color: Colors.black.withValues(alpha: 0.3)),
+              ),
             ),
           ),
-          // Quick action buttons in 2x2 grid
+          // Quick action icons in 2x2 grid
           Positioned(
             bottom: 28,
-            right: 8,
+            right: 16,
             child: Material(
               color: Colors.transparent,
               child: Builder(
@@ -478,17 +236,17 @@ class _MainScreenState extends State<MainScreen> {
                   return Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      // Top row: Bills and Wallet
+                      // Top row: Bills and Transactions
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          _buildQuickActionIconWithHover(
-                            Icons.receipt_long_outlined,
+                          _buildQuickActionIcon(
+                            iconPath: 'assets/icons/ui/Bill Icon.svg',
                             isHovered: hoveredIndex == 0,
                           ),
                           const SizedBox(width: 16),
-                          _buildQuickActionIconWithHover(
-                            Icons.account_balance_wallet_outlined,
+                          _buildQuickActionIcon(
+                            iconPath: 'assets/icons/ui/Wallet Icon.svg',
                             isHovered: hoveredIndex == 1,
                           ),
                         ],
@@ -498,26 +256,13 @@ class _MainScreenState extends State<MainScreen> {
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          _buildQuickActionIconWithHover(
-                            Icons.trending_up,
+                          _buildQuickActionIcon(
+                            iconPath: 'assets/icons/ui/Trending up.svg',
                             isHovered: hoveredIndex == 2,
                           ),
                           const SizedBox(width: 16),
-                          Transform.scale(
-                            scale: hoveredIndex == 3 ? 1.2 : 1.0,
-                            child: Container(
-                              width: 60,
-                              height: 60,
-                              decoration: const BoxDecoration(
-                                color: Color(0xFF010101),
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Icon(
-                                Icons.add,
-                                color: Colors.white,
-                                size: 28,
-                              ),
-                            ),
+                          _buildQuickActionAddIcon(
+                            isHovered: hoveredIndex == 3,
                           ),
                         ],
                       ),
@@ -538,21 +283,99 @@ class _MainScreenState extends State<MainScreen> {
     _quickActionsOverlay = null;
   }
 
-  Widget _buildQuickActionIconWithHover(
-    IconData icon, {
+  Widget _buildQuickActionIcon({
+    required String iconPath,
     required bool isHovered,
   }) {
-    return Transform.scale(
+    return AnimatedScale(
       scale: isHovered ? 1.2 : 1.0,
+      duration: const Duration(milliseconds: 150),
       child: Container(
         width: 60,
         height: 60,
-        decoration: BoxDecoration(
-          color: const Color(0xFF3A3A3E),
+        decoration: const BoxDecoration(
+          color: AppColors.darkGrey,
           shape: BoxShape.circle,
         ),
-        child: Icon(icon, color: Colors.white, size: 28),
+        child: Center(
+          child: SvgPicture.asset(
+            iconPath,
+            width: 28,
+            height: 28,
+            colorFilter: const ColorFilter.mode(
+              AppColors.cloudWhite,
+              BlendMode.srcIn,
+            ),
+          ),
+        ),
       ),
     );
+  }
+
+  Widget _buildQuickActionAddIcon({required bool isHovered}) {
+    return AnimatedScale(
+      scale: isHovered ? 1.2 : 1.0,
+      duration: const Duration(milliseconds: 150),
+      child: Container(
+        width: 60,
+        height: 60,
+        decoration: const BoxDecoration(
+          color: AppColors.onyx,
+          shape: BoxShape.circle,
+        ),
+        child: Center(
+          child: SvgPicture.asset(
+            'assets/icons/actions/Add_light.svg',
+            width: 32,
+            height: 32,
+          ),
+        ),
+      ),
+    );
+  }
+
+  int _getHoveredIndex() {
+    // Calculate which quadrant the finger is in
+    // This is simplified - in production you'd use actual button positions
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+
+    final dx = _dragPosition.dx;
+    final dy = _dragPosition.dy;
+
+    // Approximate bounds for the 2x2 grid (bottom-right corner)
+    final gridRight = screenWidth - 16;
+    final gridBottom = screenHeight - 28;
+    final centerX = gridRight - 68; // (60 + 16 + 60) / 2
+    final centerY = gridBottom - 68;
+
+    if (dx < centerX && dy < centerY) {
+      return 0; // Bills (top-left)
+    } else if (dx >= centerX && dy < centerY) {
+      return 1; // Transactions (top-right)
+    } else if (dx < centerX && dy >= centerY) {
+      return 2; // Goals (bottom-left)
+    } else {
+      return 3; // Add (bottom-right)
+    }
+  }
+
+  void _handleQuickActionSelection(Offset position) {
+    final hoveredIndex = _getHoveredIndex();
+
+    switch (hoveredIndex) {
+      case 0:
+        setState(() => _selectedIndex = 2); // Bills
+        break;
+      case 1:
+        setState(() => _selectedIndex = 3); // Transactions
+        break;
+      case 2:
+        setState(() => _selectedIndex = 1); // Goals
+        break;
+      case 3:
+        // Add button - do nothing, just close
+        break;
+    }
   }
 }

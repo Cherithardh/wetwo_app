@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+// Blocs
 import 'package:wetwo_app/blocs/goals/goals_bloc.dart';
 import 'package:wetwo_app/blocs/goals/goals_event.dart';
 import 'package:wetwo_app/blocs/goals/goals_state.dart';
+
+// Repositories
 import 'package:wetwo_app/repositories/goals_repository.dart';
+
+// Components
 import 'package:wetwo_app/Components/cards/goal_card.dart';
 import 'package:wetwo_app/Components/cards/monthly_contribution_card.dart';
 

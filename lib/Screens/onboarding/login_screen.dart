@@ -105,6 +105,8 @@ class _LoginScreenState extends State<LoginScreen> {
       signIn.initialize(clientId: iosClientId, serverClientId: webClientId),
     );
 
+    //TODO: Implement login vs sign up logic
+    //TODO: Keep user logged in after sign up / login
     try {
       // Perform the sign in
       final googleAccount = await signIn.authenticate();

@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:wetwo_app/Design%20System/typography.dart';
-import '../main_screen.dart'; // Navigate to MainScreen when done
+
+// Design System
 import 'package:wetwo_app/Design System/colors.dart';
+import 'package:wetwo_app/Design System/typography.dart';
+
+// Components
 import 'components/option_button_onboarding.dart';
 import 'components/back_button_onboarding.dart';
 import 'components/bottom_bar_onboarding.dart';
 import 'components/page_animation_onboarding.dart';
+
+// Screens
+import '../main_screen.dart';
 
 class OnboardingFeedbackQuestion2Couple extends StatefulWidget {
   const OnboardingFeedbackQuestion2Couple({super.key});

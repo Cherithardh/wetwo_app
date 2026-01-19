@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:wetwo_app/Design%20System/typography.dart';
-import 'feedback_q1.dart'; // Import Screen Question 5 to navigate there
+
+// Design System
 import 'package:wetwo_app/Design System/colors.dart';
+import 'package:wetwo_app/Design System/typography.dart';
+
+// Components
 import 'components/back_button_onboarding.dart';
 import 'components/page_animation_onboarding.dart';
+
+// Screens
+import 'feedback_q1.dart';
 
 class InvitePartnerLink extends StatefulWidget {
   const InvitePartnerLink({super.key});

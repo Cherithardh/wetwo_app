@@ -1,14 +1,23 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:wetwo_app/Design%20System/colors.dart';
+
+// Design System
+import 'package:wetwo_app/Design System/colors.dart';
 import 'package:wetwo_app/Design System/typography.dart';
+
+// Components
 import 'package:wetwo_app/Components/buttons/icon_button.dart';
-import 'package:wetwo_app/main.dart';
 import 'package:wetwo_app/Components/feedback/toast_message.dart';
 import 'package:wetwo_app/Components/buttons/bottom_action_button.dart';
+
+// Screens
 import 'user_data_screen.dart';
+
+// Other
+import 'package:wetwo_app/main.dart';
 
 class OtpScreen extends StatefulWidget {
   final String email;

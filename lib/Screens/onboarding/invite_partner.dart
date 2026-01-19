@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:wetwo_app/Design%20System/typography.dart';
-import 'link_invite_partner.dart'; // To Invite Methods
-import 'feedback_q1.dart'; // UPDATED: To Referral Question
+
+// Design System
 import 'package:wetwo_app/Design System/colors.dart';
+import 'package:wetwo_app/Design System/typography.dart';
+
+// Components
 import 'components/back_button_onboarding.dart';
 import 'components/bottom_bar_onboarding.dart';
 import 'components/page_animation_onboarding.dart';
+
+// Screens
+import 'link_invite_partner.dart';
+import 'feedback_q1.dart';
 
 class InvitePartnerScreen extends StatelessWidget {
   const InvitePartnerScreen({super.key});

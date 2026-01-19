@@ -1,16 +1,27 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
-import 'dart:ui';
+
+// Blocs
 import 'package:wetwo_app/blocs/bills/bills_bloc.dart';
 import 'package:wetwo_app/blocs/bills/bills_event.dart';
 import 'package:wetwo_app/blocs/bills/bills_state.dart';
+
+// Repositories
 import 'package:wetwo_app/repositories/bills_repository.dart';
+
+// Components
 import 'package:wetwo_app/Components/charts/calendar_grid.dart';
 import 'package:wetwo_app/Components/cards/total_bill_card.dart';
+
+// Models
 import 'package:wetwo_app/models/calendar_day_model.dart';
 import 'package:wetwo_app/models/bill_info_model.dart';
+
+// Constants
 import 'package:wetwo_app/constants/mock_bill_data.dart';
 
 class BillsScreen extends StatefulWidget {

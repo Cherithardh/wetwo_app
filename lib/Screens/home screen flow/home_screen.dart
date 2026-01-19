@@ -1,16 +1,19 @@
 import 'dart:math';
-import 'dart:ui'; // Required for BackdropFilter
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/svg.dart';
+
+// Design System
+import '../../Design System/colors.dart';
+
+// Constants
 import 'package:wetwo_app/constants/app_icons.dart';
 
-// ---------------------------------------------------------------------------
-// IMPORTS (Replace with your actual file paths)
-// ---------------------------------------------------------------------------
-import '../Design System/colors.dart';
-import '../Profile/profile_screen.dart';
-import 'settings/settings_screen.dart';
+// Screens
+import '../../Profile/profile_screen.dart';
+import '../settings/settings_screen.dart';
 
 // ---------------------------------------------------------------------------
 // 1. PERSONAL HOME SCREEN

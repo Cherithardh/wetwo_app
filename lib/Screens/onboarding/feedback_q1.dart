@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:wetwo_app/Design%20System/typography.dart';
-import 'package:wetwo_app/Screens/onboarding/feedback_q2_couple.dart';
-import 'feedback_q2_individual.dart';
+
+// Design System
 import 'package:wetwo_app/Design System/colors.dart';
+import 'package:wetwo_app/Design System/typography.dart';
+
+// Components
 import 'components/option_button_onboarding.dart';
 import 'components/back_button_onboarding.dart';
 import 'components/bottom_bar_onboarding.dart';
 import 'components/page_animation_onboarding.dart';
+
+// Screens
+import 'feedback_q2_couple.dart';
+import 'feedback_q2_individual.dart';
 
 class OnboardingFeedbackQuestion1 extends StatefulWidget {
   final int userType; // 1 = Individual, 2 = Couple

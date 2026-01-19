@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:wetwo_app/Design System/colors.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
+// Design System
+import 'package:wetwo_app/Design System/colors.dart';
+
+// Constants
 import 'package:wetwo_app/constants/app_icons.dart';
+
+// Screens
 import 'package:wetwo_app/Screens/settings/settings_screen.dart';
 import 'package:wetwo_app/goals/one_goal_screen.dart';
 
