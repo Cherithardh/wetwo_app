@@ -630,24 +630,22 @@ class _MonthExpansionTileState extends State<_MonthExpansionTile> {
           ),
         ),
         const SizedBox(height: 1),
-        if (bills.length == 2)
-          Image.asset(
-            "assets/two-bills.png",
-            width: 16,
-            errorBuilder: (_, __, ___) => const SizedBox(),
-          )
-        else if (bills.length == 3)
-          Image.asset(
-            "assets/three-bills.png",
-            width: 16,
-            errorBuilder: (_, __, ___) => const SizedBox(),
-          )
-        else
-          Image.asset(
-            "assets/multi-bills.png",
-            width: 16,
-            errorBuilder: (_, __, ___) => const SizedBox(),
+        // Placeholder: colored dots indicating number of bills
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: List.generate(
+            bills.length > 4 ? 4 : bills.length,
+            (i) => Container(
+              width: 3,
+              height: 3,
+              margin: const EdgeInsets.symmetric(horizontal: 0.5),
+              decoration: const BoxDecoration(
+                color: Color(0xFF7F80E4),
+                shape: BoxShape.circle,
+              ),
+            ),
           ),
+        ),
       ],
     );
   }

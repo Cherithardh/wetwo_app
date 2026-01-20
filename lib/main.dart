@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 // External packages
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:wetwo_app/Screens/main_screen.dart';
 
 // Local imports - backend/config
 import 'package:wetwo_app/backend/supabase_config.dart';
@@ -53,7 +54,7 @@ class MyApp extends StatelessWidget {
         theme: ThemeData.dark().copyWith(
           scaffoldBackgroundColor: AppColors.background,
         ),
-        home: const SplashScreen(),
+        home: const MainScreen(),
       ),
     );
   }

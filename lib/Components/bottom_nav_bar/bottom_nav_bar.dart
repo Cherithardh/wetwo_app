@@ -64,27 +64,31 @@ class BottomNavBar extends StatelessWidget {
       child: Stack(
         children: [
           // ---------------------------------------------------------
-          // LAYER 1: Gradient Blur Background
+          // LAYER 1: Gradient Blur Background (doesn't block touches)
           // ---------------------------------------------------------
           Positioned.fill(
-            child: ClipRect(
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-                child: ShaderMask(
-                  shaderCallback: (Rect bounds) {
-                    return const LinearGradient(
-                      begin: Alignment.bottomCenter,
-                      end: Alignment.topCenter,
-                      colors: [
-                        Colors.black, // 0% - fully visible
-                        Color(0x80000000), // 50% opacity at 61%
-                        Colors.transparent, // 0% opacity at 100% (top)
-                      ],
-                      stops: [0.0, 0.39, 0.62],
-                    ).createShader(bounds);
-                  },
-                  blendMode: BlendMode.dstIn,
-                  child: Container(color: Colors.white.withValues(alpha: 0.03)),
+            child: IgnorePointer(
+              child: ClipRect(
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+                  child: ShaderMask(
+                    shaderCallback: (Rect bounds) {
+                      return const LinearGradient(
+                        begin: Alignment.bottomCenter,
+                        end: Alignment.topCenter,
+                        colors: [
+                          Colors.black, // 0% - fully visible
+                          Color(0x80000000), // 50% opacity at 61%
+                          Colors.transparent, // 0% opacity at 100% (top)
+                        ],
+                        stops: [0.0, 0.39, 0.62],
+                      ).createShader(bounds);
+                    },
+                    blendMode: BlendMode.dstIn,
+                    child: Container(
+                      color: Colors.white.withValues(alpha: 0.03),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -144,6 +148,7 @@ class BottomNavBar extends StatelessWidget {
 
 /// A single navigation item widget.
 /// Shows icon + label when selected, only icon when unselected.
+/// Uses animated transitions matching Figma: Smart Animate, Ease In, 300ms.
 class _NavItem extends StatelessWidget {
   final String label;
   final String iconPath;
@@ -172,25 +177,44 @@ class _NavItem extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Icon
-            SvgPicture.asset(
-              iconPath,
-              width: 24,
-              height: 24,
-              colorFilter: ColorFilter.mode(
-                isSelected ? AppColors.onyx : AppColors.fadeWhite,
-                BlendMode.srcIn,
+            // Icon with animated color
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 300),
+              child: SvgPicture.asset(
+                iconPath,
+                key: ValueKey('$iconPath-$isSelected'),
+                width: 24,
+                height: 24,
+                colorFilter: ColorFilter.mode(
+                  isSelected ? AppColors.onyx : AppColors.fadeWhite,
+                  BlendMode.srcIn,
+                ),
               ),
             ),
 
-            // Label (only shown when selected)
-            if (isSelected) ...[
-              const SizedBox(width: 6),
-              Text(
-                label,
-                style: AppTypography.navText.copyWith(color: AppColors.onyx),
+            // Label with animated width and opacity
+            AnimatedSize(
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeIn,
+              child: AnimatedOpacity(
+                duration: const Duration(milliseconds: 300),
+                curve: Curves.easeIn,
+                opacity: isSelected ? 1.0 : 0.0,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SizedBox(width: isSelected ? 6 : 0),
+                    if (isSelected)
+                      Text(
+                        label,
+                        style: AppTypography.navText.copyWith(
+                          color: AppColors.onyx,
+                        ),
+                      ),
+                  ],
+                ),
               ),
-            ],
+            ),
           ],
         ),
       ),

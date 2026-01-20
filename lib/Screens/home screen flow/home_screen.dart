@@ -55,6 +55,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       backgroundColor: Colors.black,
       body: GestureDetector(
+        behavior: HitTestBehavior.translucent,
         onHorizontalDragEnd: (details) {
           // Swipe left (negative velocity) to switch to shared mode
           // Swipe right (positive velocity) to switch to personal mode
@@ -69,6 +70,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: SafeArea(
           bottom: false,
           child: SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -126,6 +128,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
                 // Transactions
                 const _RecentTransactionsList(),
+
+                // Bottom padding for nav bar
+                const SizedBox(height: 100),
               ],
             ),
           ),
@@ -373,10 +378,46 @@ class _IncomeExpenseStack extends StatelessWidget {
             right: 0,
             child: GestureDetector(
               onTap: () => _showIncomeDetails(context),
-              child: Image.asset(
-                'assets/Income.png',
+              // TODO: Replace with actual Income.png asset
+              child: Container(
+                width: double.infinity,
                 height: 87,
-                fit: BoxFit.cover,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF84B035),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      isShared ? "Combined Income" : "Income",
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontFamily: "Geist",
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    const Align(
+                      alignment: Alignment.bottomRight,
+                      child: Text(
+                        "₹52,000",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontFamily: "Helvetica Neue",
+                          fontSize: 18,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

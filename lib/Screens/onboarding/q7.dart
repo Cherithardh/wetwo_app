@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:wetwo_app/Design%20System/typography.dart';
-import 'feedback_q1.dart'; // Import Question 5
+
+// Design System
 import 'package:wetwo_app/Design System/colors.dart';
+import 'package:wetwo_app/Design System/typography.dart';
+
+// Components
 import 'components/back_button_onboarding.dart';
 import 'components/bottom_bar_onboarding.dart';
 import 'components/page_animation_onboarding.dart';
+
+// Screens
+import 'feedback_q1.dart';
 
 class OnboardingScreen7Connected extends StatelessWidget {
   final String partnerName; // Dynamic name support

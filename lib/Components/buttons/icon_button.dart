@@ -1,16 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+// Design System
 import 'package:wetwo_app/Design System/colors.dart';
 
+/// A reusable circular icon button with press animation.
+/// Supports both Material icons (IconData) and SVG assets.
 class AppIconButton extends StatefulWidget {
-  final IconData icon;
+  /// Material icon (use this OR svgIconPath, not both)
+  final IconData? icon;
+
+  /// Path to SVG asset (use this OR icon, not both)
+  final String? svgIconPath;
+
   final VoidCallback onTap;
   final bool isSmall;
+
   const AppIconButton({
     super.key,
-    required this.icon,
+    this.icon,
+    this.svgIconPath,
     required this.onTap,
     this.isSmall = false,
-  });
+  }) : assert(
+         icon != null || svgIconPath != null,
+         'Either icon or svgIconPath must be provided',
+       );
 
   @override
   State<AppIconButton> createState() => _AppIconButtonState();
@@ -18,40 +33,24 @@ class AppIconButton extends StatefulWidget {
 
 class _AppIconButtonState extends State<AppIconButton> {
   bool isPressed = false;
+
   @override
   Widget build(BuildContext context) {
     double baseSize = widget.isSmall ? 40.0 : 44.0;
     double finalSize = isPressed ? (baseSize - 2) : baseSize;
-    return GestureDetector(
-      //when button is pressed
-      onTapDown: (_) {
-        setState(() {
-          isPressed = true;
-        });
-      },
 
-      //when button is released and tap function activated
+    return GestureDetector(
+      onTapDown: (_) => setState(() => isPressed = true),
       onTapUp: (_) {
-        setState(() {
-          isPressed = false;
-        });
+        setState(() => isPressed = false);
         widget.onTap();
       },
-
-      //when button is cancelled
-      onTapCancel: () {
-        setState(() {
-          isPressed = false;
-        });
-      },
-
+      onTapCancel: () => setState(() => isPressed = false),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
         width: finalSize,
         height: finalSize,
-
-        // 1. Make it Circular (Move color inside BoxDecoration)
         decoration: BoxDecoration(
           color: AppColors.lightNavyBlue,
           shape: BoxShape.circle,
@@ -60,17 +59,24 @@ class _AppIconButtonState extends State<AppIconButton> {
             width: 1.0,
           ),
         ),
-
-        // 2. Center the content
         alignment: Alignment.center,
-
-        // 3. Actually show the Icon!
-        child: Icon(
-          widget.icon,
-          color: AppColors.cloudWhite, // Use your white color
-          size: 24, // Standard icon size
-        ),
+        child: _buildIcon(),
       ),
     );
+  }
+
+  Widget _buildIcon() {
+    if (widget.svgIconPath != null) {
+      return SvgPicture.asset(
+        widget.svgIconPath!,
+        width: 24,
+        height: 24,
+        colorFilter: const ColorFilter.mode(
+          AppColors.cloudWhite,
+          BlendMode.srcIn,
+        ),
+      );
+    }
+    return Icon(widget.icon, color: AppColors.cloudWhite, size: 24);
   }
 }

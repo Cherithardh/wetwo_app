@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+
+// Design System
 import 'package:wetwo_app/Design System/colors.dart';
 
 /// A reusable back button for onboarding screens.
@@ -23,14 +24,10 @@ class OnboardingBackButton extends StatelessWidget {
           color: AppColors.cloudWhite.withValues(alpha: 0.1),
           shape: BoxShape.circle,
         ),
-        child: SvgPicture.asset(
-          'assets/icons/Chevron Left Icon.svg',
-          colorFilter: const ColorFilter.mode(
-            AppColors.cloudWhite,
-            BlendMode.srcIn,
-          ),
-          width: 24,
-          height: 24,
+        child: const Icon(
+          Icons.chevron_left,
+          color: AppColors.cloudWhite,
+          size: 24,
         ),
       ),
     );

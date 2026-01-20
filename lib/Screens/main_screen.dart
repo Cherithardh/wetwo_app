@@ -52,12 +52,12 @@ class _MainScreenState extends State<MainScreen> {
   // PAGE CONFIGURATION
   // ---------------------------------------------------------------------------
 
-  /// The 4 main tab screens. IndexedStack shows only one at a time.
-  static const List<Widget> _pages = <Widget>[
-    HomeScreen(), // Index 0
-    GoalsScreen(), // Index 1
-    BillsScreen(), // Index 2
-    TransactionsScreen(), // Index 3
+  /// The 4 main tab screens with unique keys for AnimatedSwitcher.
+  static final List<Widget> _pages = <Widget>[
+    const HomeScreen(key: ValueKey('home')),
+    const GoalsScreen(key: ValueKey('goals')),
+    const BillsScreen(key: ValueKey('bills')),
+    const TransactionsScreen(key: ValueKey('transactions')),
   ];
 
   /// Titles for the AppBar (not used on Home screen which has custom header)
@@ -80,8 +80,19 @@ class _MainScreenState extends State<MainScreen> {
       appBar: _selectedIndex == 0 ? null : _buildAppBar(),
       body: Stack(
         children: [
-          // The 4 screens stacked - only _selectedIndex is visible
-          IndexedStack(index: _selectedIndex, children: _pages),
+          // All pages stacked - opacity transitions for smooth switching
+          // Keeps screens alive (no loading) while animating visibility
+          ...List.generate(_pages.length, (index) {
+            return IgnorePointer(
+              ignoring: _selectedIndex != index,
+              child: AnimatedOpacity(
+                duration: const Duration(milliseconds: 300),
+                curve: Curves.easeIn,
+                opacity: _selectedIndex == index ? 1.0 : 0.0,
+                child: _pages[index],
+              ),
+            );
+          }),
 
           // Bottom Navigation Bar - always visible at bottom
           Positioned(

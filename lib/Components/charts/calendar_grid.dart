@@ -101,16 +101,10 @@ class CalendarDayCell extends StatelessWidget {
           color: day.isToday
               ? Color(0xFF7F80E4)
               : day.hasMultipleBills
-              ? Colors.transparent
+              ? const Color(
+                  0xFF151419,
+                ) // Use solid color instead of missing image
               : const Color(0xFF151419),
-          image: day.hasMultipleBills
-              ? DecorationImage(
-                  image: AssetImage('assets/multi-bill.png'),
-                  fit: BoxFit.cover,
-                  repeat: ImageRepeat.repeat,
-                  opacity: 0.4,
-                )
-              : null,
           borderRadius: BorderRadius.circular(40),
         ),
         child: day.hasMultipleBills
@@ -160,12 +154,22 @@ class CalendarDayCell extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 2),
-        if (day.bills.length == 2)
-          Image.asset("assets/two-bills.png", width: 20)
-        else if (day.bills.length == 3)
-          Image.asset("assets/three-bills.png", width: 20)
-        else
-          Image.asset("assets/multi-bills.png", width: 20),
+        // Placeholder: colored dots indicating number of bills
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: List.generate(
+            day.bills.length > 4 ? 4 : day.bills.length,
+            (i) => Container(
+              width: 4,
+              height: 4,
+              margin: const EdgeInsets.symmetric(horizontal: 1),
+              decoration: const BoxDecoration(
+                color: Color(0xFF7F80E4),
+                shape: BoxShape.circle,
+              ),
+            ),
+          ),
+        ),
       ],
     );
   }
