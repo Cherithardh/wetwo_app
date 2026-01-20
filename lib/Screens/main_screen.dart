@@ -223,67 +223,79 @@ class _MainScreenState extends State<MainScreen> {
 
   void _showQuickActionsOverlay() {
     _quickActionsOverlay = OverlayEntry(
-      builder: (context) => Stack(
-        children: [
-          // Blurred background
-          Positioned.fill(
-            child: GestureDetector(
-              onTap: _hideQuickActionsOverlay,
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-                child: Container(color: Colors.black.withValues(alpha: 0.3)),
+      builder: (context) => TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0.0, end: 1.0),
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOutBack,
+        builder: (context, animValue, child) {
+          return Stack(
+            children: [
+              // Dimmed background overlay (darker - 80% opacity)
+              Positioned.fill(
+                child: GestureDetector(
+                  onTap: _hideQuickActionsOverlay,
+                  child: AnimatedOpacity(
+                    opacity: animValue * 0.8,
+                    duration: Duration.zero,
+                    child: Container(color: AppColors.onyx),
+                  ),
+                ),
               ),
-            ),
-          ),
-          // Quick action icons in 2x2 grid
-          Positioned(
-            bottom: 28,
-            right: 16,
-            child: Material(
-              color: Colors.transparent,
-              child: Builder(
-                builder: (context) {
-                  final hoveredIndex = _getHoveredIndex();
-                  return Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      // Top row: Bills and Transactions
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          _buildQuickActionIcon(
-                            iconPath: 'assets/icons/ui/Bill Icon.svg',
-                            isHovered: hoveredIndex == 0,
-                          ),
-                          const SizedBox(width: 16),
-                          _buildQuickActionIcon(
-                            iconPath: 'assets/icons/ui/Wallet Icon.svg',
-                            isHovered: hoveredIndex == 1,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 16),
-                      // Bottom row: Goals and Plus
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          _buildQuickActionIcon(
-                            iconPath: 'assets/icons/ui/Trending up.svg',
-                            isHovered: hoveredIndex == 2,
-                          ),
-                          const SizedBox(width: 16),
-                          _buildQuickActionAddIcon(
-                            isHovered: hoveredIndex == 3,
-                          ),
-                        ],
-                      ),
-                    ],
-                  );
-                },
+              // Icon positions around Add button (60x60 at right:16, bottom:28)
+              // Add button center: (screenWidth - 46, screenHeight - 58)
+
+              // Wallet icon - directly ABOVE Add button (16px gap)
+              Positioned(
+                bottom: 28 + 60 + 16, // Add bottom + Add height + gap
+                right:
+                    16 + 5, // Aligned with Add button (offset for 50px vs 60px)
+                child: Transform.scale(
+                  scale: animValue,
+                  alignment: Alignment.bottomCenter,
+                  child: Builder(
+                    builder: (context) => _buildQuickActionIcon(
+                      iconPath: 'assets/icons/ui/Wallet Icon.svg',
+                      isHovered: _getHoveredIndex() == 0,
+                    ),
+                  ),
+                ),
               ),
-            ),
-          ),
-        ],
+
+              // Trending icon - directly LEFT of Add button (16px gap)
+              Positioned(
+                bottom:
+                    28 + 5, // Aligned with Add button (offset for 50px vs 60px)
+                right: 16 + 60 + 16, // Add right + Add width + gap
+                child: Transform.scale(
+                  scale: animValue,
+                  alignment: Alignment.centerRight,
+                  child: Builder(
+                    builder: (context) => _buildQuickActionIcon(
+                      iconPath: 'assets/icons/ui/Trending up.svg',
+                      isHovered: _getHoveredIndex() == 1,
+                    ),
+                  ),
+                ),
+              ),
+
+              // Bills icon - DIAGONAL (top-left) of Add button
+              Positioned(
+                bottom: 28 + 60 + 16, // Same Y as Wallet
+                right: 16 + 60 + 16, // Same X as Trending
+                child: Transform.scale(
+                  scale: animValue,
+                  alignment: Alignment.bottomRight,
+                  child: Builder(
+                    builder: (context) => _buildQuickActionIcon(
+                      iconPath: 'assets/icons/ui/Bill Icon.svg',
+                      isHovered: _getHoveredIndex() == 2,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
     Overlay.of(context).insert(_quickActionsOverlay!);
@@ -299,20 +311,20 @@ class _MainScreenState extends State<MainScreen> {
     required bool isHovered,
   }) {
     return AnimatedScale(
-      scale: isHovered ? 1.2 : 1.0,
+      scale: isHovered ? 1.15 : 1.0,
       duration: const Duration(milliseconds: 150),
       child: Container(
-        width: 60,
-        height: 60,
+        width: 50, // Figma: 50px
+        height: 50, // Figma: 50px
         decoration: const BoxDecoration(
-          color: AppColors.darkGrey,
+          color: AppColors.darkGrey, // Dark Grey from Design System
           shape: BoxShape.circle,
         ),
         child: Center(
           child: SvgPicture.asset(
             iconPath,
-            width: 28,
-            height: 28,
+            width: 23.5, // Figma: 23.529px
+            height: 23.5,
             colorFilter: const ColorFilter.mode(
               AppColors.cloudWhite,
               BlendMode.srcIn,
@@ -323,52 +335,47 @@ class _MainScreenState extends State<MainScreen> {
     );
   }
 
-  Widget _buildQuickActionAddIcon({required bool isHovered}) {
-    return AnimatedScale(
-      scale: isHovered ? 1.2 : 1.0,
-      duration: const Duration(milliseconds: 150),
-      child: Container(
-        width: 60,
-        height: 60,
-        decoration: const BoxDecoration(
-          color: AppColors.onyx,
-          shape: BoxShape.circle,
-        ),
-        child: Center(
-          child: SvgPicture.asset(
-            'assets/icons/actions/Add_light.svg',
-            width: 32,
-            height: 32,
-          ),
-        ),
-      ),
-    );
-  }
-
   int _getHoveredIndex() {
-    // Calculate which quadrant the finger is in
-    // This is simplified - in production you'd use actual button positions
+    // Calculate which icon the finger is over
+    // Icon positions relative to Add button (60x60 at right:16, bottom:28)
+    // Layout: Wallet (above), Trending (left), Bills (diagonal top-left)
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
 
     final dx = _dragPosition.dx;
     final dy = _dragPosition.dy;
 
-    // Approximate bounds for the 2x2 grid (bottom-right corner)
-    final gridRight = screenWidth - 16;
-    final gridBottom = screenHeight - 28;
-    final centerX = gridRight - 68; // (60 + 16 + 60) / 2
-    final centerY = gridBottom - 68;
+    // Add button position
+    final addButtonCenterX = screenWidth - 16 - 30;
+    final addButtonCenterY = screenHeight - 28 - 30;
 
-    if (dx < centerX && dy < centerY) {
-      return 0; // Bills (top-left)
-    } else if (dx >= centerX && dy < centerY) {
-      return 1; // Transactions (top-right)
-    } else if (dx < centerX && dy >= centerY) {
-      return 2; // Goals (bottom-left)
-    } else {
-      return 3; // Add (bottom-right)
-    }
+    // Icon centers (50px icons, 16px gap from Add button)
+    // Wallet: directly above Add
+    final walletCenterX = addButtonCenterX;
+    final walletCenterY = addButtonCenterY - 60 - 16 - 25; // above Add
+
+    // Trending: directly left of Add
+    final trendingCenterX = addButtonCenterX - 60 - 16 - 25;
+    final trendingCenterY = addButtonCenterY;
+
+    // Bills: diagonal (top-left of Add)
+    final billsCenterX = trendingCenterX;
+    final billsCenterY = walletCenterY;
+
+    const threshold = 50;
+
+    // Check distance from each icon
+    final distToWallet =
+        (dx - walletCenterX).abs() + (dy - walletCenterY).abs();
+    final distToTrending =
+        (dx - trendingCenterX).abs() + (dy - trendingCenterY).abs();
+    final distToBills = (dx - billsCenterX).abs() + (dy - billsCenterY).abs();
+
+    if (distToWallet < threshold) return 0; // Wallet
+    if (distToTrending < threshold) return 1; // Trending
+    if (distToBills < threshold) return 2; // Bills
+
+    return -1; // No hover
   }
 
   void _handleQuickActionSelection(Offset position) {
@@ -376,16 +383,16 @@ class _MainScreenState extends State<MainScreen> {
 
     switch (hoveredIndex) {
       case 0:
-        setState(() => _selectedIndex = 2); // Bills
+        setState(() => _selectedIndex = 3); // Transactions (Wallet)
         break;
       case 1:
-        setState(() => _selectedIndex = 3); // Transactions
+        setState(() => _selectedIndex = 1); // Goals (Trending)
         break;
       case 2:
-        setState(() => _selectedIndex = 1); // Goals
+        setState(() => _selectedIndex = 2); // Bills
         break;
-      case 3:
-        // Add button - do nothing, just close
+      default:
+        // No selection
         break;
     }
   }

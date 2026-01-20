@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -29,11 +30,29 @@ class AddIconNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      onLongPressStart: onLongPressStart,
-      onLongPressMoveUpdate: onLongPressMoveUpdate,
-      onLongPressEnd: onLongPressEnd,
+    return RawGestureDetector(
+      gestures: <Type, GestureRecognizerFactory>{
+        LongPressGestureRecognizer:
+            GestureRecognizerFactoryWithHandlers<LongPressGestureRecognizer>(
+              () => LongPressGestureRecognizer(
+                duration: const Duration(
+                  milliseconds: 200,
+                ), // Faster trigger (default is 500ms)
+              ),
+              (instance) {
+                instance.onLongPressStart = onLongPressStart;
+                instance.onLongPressMoveUpdate = onLongPressMoveUpdate;
+                instance.onLongPressEnd = onLongPressEnd;
+              },
+            ),
+        TapGestureRecognizer:
+            GestureRecognizerFactoryWithHandlers<TapGestureRecognizer>(
+              () => TapGestureRecognizer(),
+              (instance) {
+                instance.onTap = onTap;
+              },
+            ),
+      },
       child: Container(
         width: 60,
         height: 60,
