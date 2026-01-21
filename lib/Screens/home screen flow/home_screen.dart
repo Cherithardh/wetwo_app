@@ -7,6 +7,10 @@ import 'package:flutter_svg/svg.dart';
 
 // Design System
 import '../../Design System/colors.dart';
+import '../../Design System/typography.dart';
+
+// Components
+import 'package:wetwo_app/Components/buttons/icon_button.dart';
 
 // Constants
 import 'package:wetwo_app/constants/app_icons.dart';
@@ -53,86 +57,70 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
-      body: GestureDetector(
-        behavior: HitTestBehavior.translucent,
-        onHorizontalDragEnd: (details) {
-          // Swipe left (negative velocity) to switch to shared mode
-          // Swipe right (positive velocity) to switch to personal mode
-          if (details.primaryVelocity != null) {
-            if (details.primaryVelocity! < -300 && !_isShared) {
-              _toggleMode(); // Swipe left → shared
-            } else if (details.primaryVelocity! > 300 && _isShared) {
-              _toggleMode(); // Swipe right → personal
-            }
-          }
-        },
-        child: SafeArea(
-          bottom: false,
-          child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 8),
-                _TopNavBar(isShared: _isShared, onToggle: _toggleMode),
+      backgroundColor: AppColors.onyx,
+      body: SafeArea(
+        bottom: false,
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _TopNavBar(isShared: _isShared, onToggle: _toggleMode),
 
-                const SizedBox(height: 20),
+              const SizedBox(height: 20), // 20px gap from top bar
+              // Dashboard Main
+              DashboardMainSection(
+                totalBalance: controller.totalBalance,
+                isShared: _isShared,
+              ),
 
-                // Dashboard Main
-                DashboardMainSection(
-                  totalBalance: controller.totalBalance,
-                  isShared: _isShared,
-                ),
+              const SizedBox(height: 4),
 
-                const SizedBox(height: 4),
-
-                // Safe to Spend & Bills
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                  child: SizedBox(
-                    height: 118,
-                    child: Row(
-                      children: [
-                        SizedBox(
-                          width: 145,
-                          child: _SafeToSpendComponent(
-                            amount: 12456,
-                            limit: 20000,
-                            percentage: 0.62,
-                          ),
+              // Safe to Spend & Bills
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                child: SizedBox(
+                  height: 118,
+                  child: Row(
+                    children: [
+                      const SizedBox(
+                        width: 145,
+                        child: _SafeToSpendComponent(
+                          amount: 12456,
+                          limit: 20000,
+                          percentage: 0.62,
                         ),
-                        Container(
-                          width: 1,
-                          height: 118,
-                          margin: const EdgeInsets.symmetric(horizontal: 12),
-                          color: Colors.white,
-                        ),
-                        Expanded(
-                          child: _UpcomingBillsSection(bills: controller.bills),
-                        ),
-                      ],
-                    ),
+                      ),
+                      Container(
+                        width: 1,
+                        height: 118,
+                        margin: const EdgeInsets.symmetric(horizontal: 12),
+                        color: Colors.white,
+                      ),
+                      Expanded(
+                        child: _UpcomingBillsSection(bills: controller.bills),
+                      ),
+                    ],
                   ),
                 ),
+              ),
 
-                const SizedBox(height: 16),
+              const SizedBox(height: 16),
 
-                // Budget Card
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                  child: _BudgetCard(isShared: _isShared),
-                ),
+              // Budget Card
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                child: _BudgetCard(isShared: _isShared),
+              ),
 
-                const SizedBox(height: 12),
+              const SizedBox(height: 12),
 
-                // Transactions
-                const _RecentTransactionsList(),
+              // Transactions
+              const _RecentTransactionsList(),
 
-                // Bottom padding for nav bar
-                const SizedBox(height: 100),
-              ],
-            ),
+              // Bottom padding for nav bar
+              const SizedBox(height: 100),
+            ],
           ),
         ),
       ),
@@ -151,60 +139,65 @@ class _TopNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Top Bar: height 56px, padding 6px 16px
     return Container(
       height: 56,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          // Left: Settings
-          _NavIconButton(
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const SettingsScreen()),
-            ),
-            child: const Icon(
-              Icons.settings_outlined,
-              color: Colors.white,
-              size: 24,
-            ),
-          ),
-
-          const SizedBox(width: 12),
-
-          // Left: Animated Title (adjacent to settings)
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 300),
-            switchInCurve: Curves.easeOutCubic,
-            switchOutCurve: Curves.easeInCubic,
-            transitionBuilder: (child, animation) {
-              return FadeTransition(
-                opacity: animation,
-                child: SlideTransition(
-                  position: Tween<Offset>(
-                    begin: const Offset(0, 0.15),
-                    end: Offset.zero,
-                  ).animate(animation),
-                  child: child,
+          // Wrapper: flex row with gap 16px
+          Expanded(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                // Hamburger Menu Icon Button
+                AppIconButton(
+                  svgIconPath: 'assets/icons/navigation/Hamburger menu.svg',
+                  onTap: () {
+                    debugPrint('🍔 Hamburger menu tapped!');
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const SettingsScreen(),
+                      ),
+                    );
+                  },
                 ),
-              );
-            },
-            child: Text(
-              isShared ? "Hello, Arjun & Priya!" : "Hello, Arjun!",
-              key: ValueKey<bool>(isShared),
-              style: const TextStyle(
-                color: Colors.white,
-                fontFamily: "Geist",
-                fontSize: 26,
-                fontWeight: FontWeight.w500,
-                height: 1.0,
-              ),
+
+                const SizedBox(width: 16),
+
+                // Greeting Text: "Hello, [username]!"
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 300),
+                  switchInCurve: Curves.easeOutCubic,
+                  switchOutCurve: Curves.easeInCubic,
+                  transitionBuilder: (child, animation) {
+                    return FadeTransition(
+                      opacity: animation,
+                      child: SlideTransition(
+                        position: Tween<Offset>(
+                          begin: const Offset(0, 0.15),
+                          end: Offset.zero,
+                        ).animate(animation),
+                        child: child,
+                      ),
+                    );
+                  },
+                  child: Text(
+                    isShared ? "Hello, Arjun & Priya!" : "Hello, Arjun!",
+                    key: ValueKey<bool>(isShared),
+                    style: AppTypography.heading1.copyWith(
+                      color: AppColors.cloudWhite,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
 
-          // Spacer pushes profile button to the right
-          const Spacer(),
-
-          // Right: Profile button (tap to go to profile, swipe to toggle mode)
+          // User Icon Button (swipe to toggle mode)
           GestureDetector(
             onHorizontalDragEnd: (details) {
               // Swipe left or right to toggle between personal and shared mode
@@ -213,51 +206,18 @@ class _TopNavBar extends StatelessWidget {
                 onToggle();
               }
             },
-            onTap: () {
-              // Tap navigates to the profile screen
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const ProfileScreen()),
-              );
-            },
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 250),
-              curve: Curves.easeOutCubic,
-              width: 44,
-              height: 44,
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: isShared
-                    ? const Color(0xFF4A4A55)
-                    : const Color(0xFF30303B),
-                borderRadius: BorderRadius.circular(100),
-                border: Border.all(
-                  color: isShared
-                      ? Colors.white.withValues(alpha: 0.4)
-                      : Colors.white.withValues(alpha: 0.2),
-                  width: 1,
-                ),
-              ),
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 200),
-                child: isShared
-                    ? const Icon(
-                        Icons.group_outlined,
-                        key: ValueKey('shared'),
-                        color: Colors.white,
-                        size: 24,
-                      )
-                    : SvgPicture.asset(
-                        AppIcons.user,
-                        key: const ValueKey('personal'),
-                        width: 24,
-                        height: 24,
-                        colorFilter: const ColorFilter.mode(
-                          Colors.white,
-                          BlendMode.srcIn,
-                        ),
-                      ),
-              ),
+            child: AppIconButton(
+              svgIconPath: 'assets/icons/ui/User.svg',
+              onTap: () {
+                debugPrint('👤 User icon tapped!');
+                // TODO: ProfileScreen causes freeze - disabled for now
+                // Navigator.push(
+                //   context,
+                //   MaterialPageRoute(
+                //     builder: (context) => const ProfileScreen(),
+                //   ),
+                // );
+              },
             ),
           ),
         ],
@@ -286,66 +246,138 @@ class DashboardMainSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    // Main container: padding 0 16px, column, gap 16px
+    return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // "Monthly Pocket" text - Display 1 32 B
           Text(
             isShared ? "Our Pocket" : "Monthly Pocket",
-            style: const TextStyle(
-              color: Colors.white,
-              fontFamily: "Geist",
-              fontSize: 32,
-              fontWeight: FontWeight.w700,
-              height: 1.0,
-            ),
+            style: AppTypography.display1.copyWith(color: AppColors.cloudWhite),
           ),
 
-          const SizedBox(height: 16),
+          const SizedBox(height: 16), // gap between title and wrapper
+          // Wrapper: flex column, gap 8px, stretch
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Total Balance Wrapper: flex column, align-start, stretch
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // "Total Balance" text - Geist 14px 700
+                  Text(
+                    "Total Balance",
+                    style: TextStyle(
+                      color: AppColors.cloudWhite.withValues(alpha: 0.5),
+                      fontFamily: "Geist",
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
 
-          const Text(
-            "Total Balance",
-            style: TextStyle(
-              color: Color(0xFF8E8E93),
-              fontFamily: "Helvetica Neue",
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-            ),
+                  // Amount text - ₹32,000
+                  Text(
+                    "₹${_formatMoney(totalBalance)}",
+                    style: AppTypography.displayNumericals1.copyWith(
+                      color: AppColors.cloudWhite,
+                    ),
+                  ),
+                ],
+              ),
+
+              const SizedBox(
+                height: 8,
+              ), // gap between Total Balance and Income/Expense
+              // Income & Expense box
+              _IncomeExpenseStack(
+                isShared: isShared,
+                incomeAmount: 52000,
+                spendingAmount: 19500,
+              ),
+            ],
           ),
-
-          const SizedBox(height: 6),
-
-          Text(
-            "₹${_formatMoney(totalBalance)}",
-            style: const TextStyle(
-              color: Colors.white,
-              fontFamily: "Geist",
-              fontSize: 40,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.5,
-              height: 1.0,
-            ),
-          ),
-
-          const SizedBox(height: 16),
-
-          _IncomeExpenseStack(isShared: isShared),
         ],
       ),
     );
   }
 }
 
-class _IncomeExpenseStack extends StatelessWidget {
+class _IncomeExpenseStack extends StatefulWidget {
   final bool isShared;
-  const _IncomeExpenseStack({this.isShared = false});
+  final double incomeAmount; // e.g., 52000
+  final double spendingAmount; // e.g., 19500
 
-  // (Dialog methods kept same as before)
+  const _IncomeExpenseStack({
+    this.isShared = false,
+    required this.incomeAmount,
+    required this.spendingAmount,
+  });
+
+  @override
+  State<_IncomeExpenseStack> createState() => _IncomeExpenseStackState();
+}
+
+class _IncomeExpenseStackState extends State<_IncomeExpenseStack>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _incomeAnimation;
+  late Animation<double> _spendingAnimation;
+
+  // Calculate spending ratio: spending / income (capped at 1.0)
+  double get _spendingRatio {
+    if (widget.incomeAmount <= 0) return 0;
+    return (widget.spendingAmount / widget.incomeAmount).clamp(0.0, 1.0);
+  }
+
+  // Format money with commas: 52000 → "52,000"
+  String _formatMoney(double amount) {
+    final number = amount.round();
+    final stringNumber = number.toString();
+    final RegExp reg = RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))');
+    return stringNumber.replaceAllMapped(reg, (match) => '${match[1]},');
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Controller runs for 1 second with smooth easing
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 1000),
+      vsync: this, // SingleTickerProviderStateMixin provides vsync
+    );
+
+    // Income box animation: 0% → 100% width with smooth deceleration
+    _incomeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: Curves.easeOutQuart, // Starts fast, slows down at end
+      ),
+    );
+
+    // Same animation for spending
+    _spendingAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutQuart));
+
+    // Start animation when widget appears
+    _controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
   void _showIncomeDetails(BuildContext context) {
     showDialog(
       context: context,
-      barrierColor: Colors.black.withValues(alpha: 0.4),
+      barrierColor: AppColors.onyx.withValues(alpha: 0.4),
       builder: (context) => BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
         child: const _IncomeSourceModal(),
@@ -366,120 +398,151 @@ class _IncomeExpenseStack extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 170,
-      width: double.infinity,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: GestureDetector(
-              onTap: () => _showIncomeDetails(context),
-              // TODO: Replace with actual Income.png asset
-              child: Container(
-                width: double.infinity,
-                height: 87,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 12,
-                ),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF84B035),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      isShared ? "Combined Income" : "Income",
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontFamily: "Geist",
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
-                      ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Full width of parent (Income box uses this)
+        final fullWidth = constraints.maxWidth;
+        // Spending box width based on ratio: (spending / income) * fullWidth
+        final spendingWidth = fullWidth * _spendingRatio;
+
+        return AnimatedBuilder(
+          animation: _controller,
+          builder: (context, child) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // INCOME BOX - Full width
+                GestureDetector(
+                  onTap: () => _showIncomeDetails(context),
+                  child: Container(
+                    width: fullWidth,
+                    height: 87,
+                    clipBehavior: Clip.antiAlias,
+                    decoration: BoxDecoration(
+                      color: AppColors.onyx,
+                      borderRadius: BorderRadius.circular(10),
                     ),
-                    const SizedBox(height: 4),
-                    const Align(
-                      alignment: Alignment.bottomRight,
-                      child: Text(
-                        "₹52,000",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontFamily: "Helvetica Neue",
-                          fontSize: 18,
-                          fontWeight: FontWeight.w500,
+                    child: Stack(
+                      children: [
+                        // Animated fill background
+                        Positioned.fill(
+                          child: FractionallySizedBox(
+                            alignment: Alignment.centerLeft,
+                            widthFactor: _incomeAnimation.value,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF57575B),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: SvgPicture.asset(
+                                'assets/illustrations/Income box wave texture.svg',
+                                fit: BoxFit.cover,
+                                alignment: Alignment.centerLeft,
+                              ),
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          Positioned(
-            top: 70,
-            left: 0,
-            child: GestureDetector(
-              onTap: () => _showSpendingDetails(context),
-              child: Container(
-                width: 280,
-                height: 87,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 12,
-                ),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFF6134),
-                  borderRadius: BorderRadius.circular(10),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.3),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      isShared
-                          ? "Household Spending"
-                          : "Spending", // Dynamic Label
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontFamily: "Geist",
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    const Align(
-                      alignment: Alignment.bottomRight,
-                      child: Text(
-                        "₹19,500",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontFamily: "Helvetica Neue",
-                          fontSize: 18,
-                          fontWeight: FontWeight.w500,
-                          height: 1.22, // line-height 22px / font-size 18px
+                        // Content
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 12,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                widget.isShared ? "Combined Income" : "Income",
+                                style: AppTypography.label1.copyWith(
+                                  color: AppColors.cloudWhite,
+                                ),
+                              ),
+                              Align(
+                                alignment: Alignment.bottomRight,
+                                child: Text(
+                                  "₹${_formatMoney(widget.incomeAmount)}",
+                                  style: AppTypography.label1.copyWith(
+                                    color: AppColors.cloudWhite,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                // SPENDING BOX - Width based on spending/income ratio
+                Transform.translate(
+                  offset: const Offset(0, -18),
+                  child: GestureDetector(
+                    onTap: () => _showSpendingDetails(context),
+                    child: Container(
+                      width: spendingWidth, // Dynamic width!
+                      height: 87,
+                      clipBehavior: Clip.antiAlias,
+                      decoration: BoxDecoration(
+                        color: AppColors.onyx,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Stack(
+                        children: [
+                          // Animated fill background
+                          Positioned.fill(
+                            child: FractionallySizedBox(
+                              alignment: Alignment.centerLeft,
+                              widthFactor: _spendingAnimation.value,
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: AppColors.turkishOrange,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                              ),
+                            ),
+                          ),
+                          // Content
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 12,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  widget.isShared
+                                      ? "Household Spending"
+                                      : "Spending",
+                                  style: AppTypography.label1.copyWith(
+                                    color: AppColors.cloudWhite,
+                                  ),
+                                ),
+                                Align(
+                                  alignment: Alignment.bottomRight,
+                                  child: Text(
+                                    "₹${_formatMoney(widget.spendingAmount)}",
+                                    style: AppTypography.label1.copyWith(
+                                      color: AppColors.cloudWhite,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ],
+                  ),
                 ),
-              ),
-            ),
-          ),
-        ],
-      ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 }

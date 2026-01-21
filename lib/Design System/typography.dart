@@ -12,7 +12,7 @@ class AppTypography {
     fontFamily: _fontFamily,
     fontWeight: FontWeight.bold,
     fontSize: 40,
-    letterSpacing: 0.026 * 40, // 2.6% of fontSize
+    letterSpacing: 1.04,
   );
 
   static const TextStyle display1 = TextStyle(
