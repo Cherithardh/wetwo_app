@@ -1841,37 +1841,36 @@ class _SafeToSpendComponent extends StatelessWidget {
                 child: SizedBox(
                   width: 126,
                   height: 63, // Half of 126 for semi-circle
-                  child: Stack(
-                    alignment: Alignment.bottomCenter,
-                    // Removed Clip.none per request (ensure pointer stays in box or is clipped if out)
-                    children: [
-                      // Full Gauge
-                      CustomPaint(
-                        size: const Size(126, 63),
-                        painter: _ArcGaugePainter(percentage: _usagePercentage),
-                        child: const SizedBox(width: 126, height: 63),
-                      ),
-                      // Pointer (SVG Vector)
-                      LayoutBuilder(
-                        builder: (context, constraints) {
-                          // Calculate radius path for the pointer (Center of the 9px stroke)
-                          // 63 (Outer Radius) - 4.5 (Half Stroke) = 58.5
-                          // Reason: The stroke is drawn centered on the arc.
-                          const r = 63.0 - 4.5;
+                  child: Builder(
+                    builder: (context) {
+                      // Calculate pointer position constants
+                      // Radius = 4.0 (Small radius to sit at the bottom center pivot)
+                      // Anchored at bottom-center of gauge
+                      const double r = 4.0;
+                      const double cx = 63.0;
+                      const double cy = 63.0;
 
-                          // Calculate Angle on the arc
-                          // Logic: Start at PI (180deg / Left) and add the usage sweep
-                          // If usage 0% -> PI (Left). If usage 100% -> 2PI (Right).
-                          final angle = pi + (pi * _usagePercentage);
+                      // Calculate Angle based on usage
+                      final double angle = pi + (pi * _usagePercentage);
 
-                          // Center is at bottom-middle of the 126x63 box
-                          const cx = 63.0;
-                          const cy = 63.0;
+                      final double dx = cx + r * cos(angle);
+                      final double dy = cy + r * sin(angle);
 
-                          final dx = cx + r * cos(angle);
-                          final dy = cy + r * sin(angle);
-
-                          return Positioned(
+                      return Stack(
+                        alignment: Alignment.bottomCenter,
+                        // Allow pointer to overlap slightly if needed
+                        clipBehavior: Clip.none,
+                        children: [
+                          // Full Gauge
+                          CustomPaint(
+                            size: const Size(126, 63),
+                            painter: _ArcGaugePainter(
+                              percentage: _usagePercentage,
+                            ),
+                            child: const SizedBox(width: 126, height: 63),
+                          ),
+                          // Pointer (SVG Vector)
+                          Positioned(
                             left: dx - 5.5, // Center the 11px width
                             top: dy - 6, // Center the 12px height
                             child: Transform.rotate(
@@ -1883,10 +1882,10 @@ class _SafeToSpendComponent extends StatelessWidget {
                                 painter: _PointerArrowPainter(),
                               ),
                             ),
-                          );
-                        },
-                      ),
-                    ],
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ),
               ),
