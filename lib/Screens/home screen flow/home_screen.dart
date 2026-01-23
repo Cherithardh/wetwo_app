@@ -20,6 +20,28 @@ import '../../Profile/profile_screen.dart';
 import '../settings/settings_screen.dart';
 
 // ---------------------------------------------------------------------------
+// UTILITY FUNCTIONS (shared across all classes in this file)
+// ---------------------------------------------------------------------------
+
+/// Formats a number with comma separators (e.g., 12456 → "12,456")
+String _formatMoney(double amount) {
+  final number = amount.round();
+  final str = number.toString();
+  final RegExp regex = RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))');
+  return str.replaceAllMapped(regex, (m) => '${m[1]},');
+}
+
+/// Formats amount in short form (e.g., 20000 → "20k", 1500000 → "15L")
+String _formatAmountShort(double amount) {
+  if (amount >= 100000) {
+    return '${(amount / 100000).round()}L';
+  } else if (amount >= 1000) {
+    return '${(amount / 1000).round()}k';
+  }
+  return amount.round().toString();
+}
+
+// ---------------------------------------------------------------------------
 // 1. PERSONAL HOME SCREEN
 // ---------------------------------------------------------------------------
 class HomeScreen extends StatefulWidget {
@@ -74,34 +96,39 @@ class _HomeScreenState extends State<HomeScreen> {
                 isShared: _isShared,
               ),
 
-              const SizedBox(height: 4),
-
-              // Safe to Spend & Bills
+              // Note: No gap needed here - Transform.translate in _IncomeExpenseStack
+              // creates 16px phantom space which provides the visual gap
+              // ───────────────────────────────────────────────────────────────
+              // SECTION 2: Safe to Spend & Upcoming Bills
+              // ───────────────────────────────────────────────────────────────
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: SizedBox(
-                  height: 118,
-                  child: Row(
-                    children: [
-                      const SizedBox(
-                        width: 145,
-                        child: _SafeToSpendComponent(
-                          amount: 12456,
-                          limit: 20000,
-                          percentage: 0.62,
-                        ),
-                      ),
-                      Container(
-                        width: 1,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Safe to Spend
+                    const _SafeToSpendComponent(
+                      spentAmount: 12456,
+                      totalSpendableAmount: 20000,
+                    ),
+
+                    const SizedBox(width: 8), // 8px gap between components
+                    // Divider line
+                    Container(
+                      width: 1,
+                      height: 118,
+                      color: AppColors.fadeWhite.withValues(alpha: 0.5),
+                    ),
+
+                    const SizedBox(width: 8), // 8px gap
+                    // Upcoming Bills (fills remaining space)
+                    Expanded(
+                      child: SizedBox(
                         height: 118,
-                        margin: const EdgeInsets.symmetric(horizontal: 12),
-                        color: Colors.white,
-                      ),
-                      Expanded(
                         child: _UpcomingBillsSection(bills: controller.bills),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
 
@@ -236,14 +263,6 @@ class DashboardMainSection extends StatelessWidget {
     this.isShared = false,
   });
 
-  String _formatMoney(double v) {
-    final n = v.round();
-    final s = n.toString();
-    final RegExp reg = RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))');
-    final mathFunc = (Match match) => '${match[1]},';
-    return s.replaceAllMapped(reg, mathFunc);
-  }
-
   @override
   Widget build(BuildContext context) {
     // Main container: padding 0 16px, column, gap 16px
@@ -278,7 +297,7 @@ class DashboardMainSection extends StatelessWidget {
                     ),
                   ),
 
-                  // Amount text - ₹32,000
+                  // Amount text
                   Text(
                     "₹${_formatMoney(totalBalance)}",
                     style: AppTypography.displayNumericals1.copyWith(
@@ -295,7 +314,7 @@ class DashboardMainSection extends StatelessWidget {
               _IncomeExpenseStack(
                 isShared: isShared,
                 incomeAmount: 52000,
-                spendingAmount: 19500,
+                spendingAmount: 40000,
               ),
             ],
           ),
@@ -330,14 +349,6 @@ class _IncomeExpenseStackState extends State<_IncomeExpenseStack>
   double get _spendingRatio {
     if (widget.incomeAmount <= 0) return 0;
     return (widget.spendingAmount / widget.incomeAmount).clamp(0.0, 1.0);
-  }
-
-  // Format money with commas: 52000 → "52,000"
-  String _formatMoney(double amount) {
-    final number = amount.round();
-    final stringNumber = number.toString();
-    final RegExp reg = RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))');
-    return stringNumber.replaceAllMapped(reg, (match) => '${match[1]},');
   }
 
   @override
@@ -408,134 +419,145 @@ class _IncomeExpenseStackState extends State<_IncomeExpenseStack>
         return AnimatedBuilder(
           animation: _controller,
           builder: (context, child) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // INCOME BOX - Full width
-                GestureDetector(
-                  onTap: () => _showIncomeDetails(context),
-                  child: Container(
-                    width: fullWidth,
-                    height: 87,
-                    clipBehavior: Clip.antiAlias,
-                    decoration: BoxDecoration(
-                      color: AppColors.onyx,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Stack(
-                      children: [
-                        // Animated fill background
-                        Positioned.fill(
-                          child: FractionallySizedBox(
-                            alignment: Alignment.centerLeft,
-                            widthFactor: _incomeAnimation.value,
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: const Color(0xFF57575B),
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: SvgPicture.asset(
-                                'assets/illustrations/Income box wave texture.svg',
-                                fit: BoxFit.cover,
-                                alignment: Alignment.centerLeft,
-                              ),
-                            ),
-                          ),
-                        ),
-                        // Content
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 12,
-                          ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                widget.isShared ? "Combined Income" : "Income",
-                                style: AppTypography.label1.copyWith(
-                                  color: AppColors.cloudWhite,
-                                ),
-                              ),
-                              Align(
-                                alignment: Alignment.bottomRight,
-                                child: Text(
-                                  "₹${_formatMoney(widget.incomeAmount)}",
-                                  style: AppTypography.label1.copyWith(
-                                    color: AppColors.cloudWhite,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+            // Overlap constant - the only design-specified value
+            const overlap = 16.0;
 
-                // SPENDING BOX - Width based on spending/income ratio
-                Transform.translate(
-                  offset: const Offset(0, -18),
-                  child: GestureDetector(
-                    onTap: () => _showSpendingDetails(context),
-                    child: Container(
-                      width: spendingWidth, // Dynamic width!
-                      height: 87,
-                      clipBehavior: Clip.antiAlias,
-                      decoration: BoxDecoration(
-                        color: AppColors.onyx,
-                        borderRadius: BorderRadius.circular(10),
+            // Build Income box (sizes itself based on content)
+            final incomeBox = GestureDetector(
+              onTap: () => _showIncomeDetails(context),
+              child: Container(
+                width: fullWidth,
+                clipBehavior: Clip.antiAlias,
+                decoration: BoxDecoration(
+                  color: AppColors.onyx,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Stack(
+                  children: [
+                    // Animated fill background
+                    Positioned.fill(
+                      child: FractionallySizedBox(
+                        alignment: Alignment.centerLeft,
+                        widthFactor: _incomeAnimation.value,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF57575B),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: SvgPicture.asset(
+                            'assets/illustrations/Income box wave texture.svg',
+                            fit: BoxFit.cover,
+                            alignment: Alignment.centerLeft,
+                          ),
+                        ),
                       ),
-                      child: Stack(
+                    ),
+                    // Content - drives box height
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          // Animated fill background
-                          Positioned.fill(
-                            child: FractionallySizedBox(
-                              alignment: Alignment.centerLeft,
-                              widthFactor: _spendingAnimation.value,
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  color: AppColors.turkishOrange,
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                              ),
+                          Text(
+                            widget.isShared ? "Combined Income" : "Income",
+                            style: AppTypography.label1.copyWith(
+                              color: AppColors.cloudWhite,
                             ),
                           ),
-                          // Content
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 12,
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  widget.isShared
-                                      ? "Household Spending"
-                                      : "Spending",
-                                  style: AppTypography.label1.copyWith(
-                                    color: AppColors.cloudWhite,
-                                  ),
-                                ),
-                                Align(
-                                  alignment: Alignment.bottomRight,
-                                  child: Text(
-                                    "₹${_formatMoney(widget.spendingAmount)}",
-                                    style: AppTypography.label1.copyWith(
-                                      color: AppColors.cloudWhite,
-                                    ),
-                                  ),
-                                ),
-                              ],
+                          const SizedBox(height: 16),
+                          Align(
+                            alignment: Alignment.bottomRight,
+                            child: Text(
+                              "₹${_formatMoney(widget.incomeAmount)}",
+                              style: AppTypography.label1.copyWith(
+                                color: AppColors.cloudWhite,
+                              ),
                             ),
                           ),
                         ],
                       ),
                     ),
+                  ],
+                ),
+              ),
+            );
+
+            // Build Spending box (sizes itself based on content)
+            final spendingBox = GestureDetector(
+              onTap: () => _showSpendingDetails(context),
+              child: Container(
+                width: spendingWidth,
+                clipBehavior: Clip.antiAlias,
+                decoration: BoxDecoration(
+                  color: AppColors.onyx,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Stack(
+                  children: [
+                    // Animated fill background
+                    Positioned.fill(
+                      child: FractionallySizedBox(
+                        alignment: Alignment.centerLeft,
+                        widthFactor: _spendingAnimation.value,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: AppColors.turkishOrange,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                      ),
+                    ),
+                    // Content - drives box height
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            widget.isShared ? "Household Spending" : "Spending",
+                            style: AppTypography.label1.copyWith(
+                              color: AppColors.cloudWhite,
+                            ),
+                          ),
+                          const SizedBox(height: 20),
+                          Align(
+                            alignment: Alignment.bottomRight,
+                            child: Text(
+                              "₹${_formatMoney(widget.spendingAmount)}",
+                              style: AppTypography.label1.copyWith(
+                                color: AppColors.cloudWhite,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+
+            // Column with overlap via Transform + negative margin simulation
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                incomeBox,
+                // Spending box overlaps income by moving up
+                Transform.translate(
+                  offset: const Offset(0, -overlap),
+                  child: Padding(
+                    // Negative space to reduce layout height
+                    padding: const EdgeInsets.only(bottom: 0),
+                    child: spendingBox,
                   ),
                 ),
               ],
@@ -1753,39 +1775,33 @@ class _BudgetCardState extends State<_BudgetCard> {
 // HELPER COMPONENTS (Unchanged Logic, just ensuring they are present)
 // ---------------------------------------------------------------------------
 
-class _NavIconButton extends StatelessWidget {
-  final VoidCallback onTap;
-  final Widget child;
-  const _NavIconButton({required this.onTap, required this.child});
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 44,
-        height: 44,
-        padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          color: const Color(0xFF30303B),
-          borderRadius: BorderRadius.circular(100),
-          border: Border.all(
-            color: Colors.white.withValues(alpha: 0.2),
-            width: 1,
-          ),
-        ),
-        child: Center(child: child),
-      ),
-    );
-  }
-}
-
+// ---------------------------------------------------------------------------
+// SAFE TO SPEND COMPONENT
+// Shows remaining budget with semi-circle gauge
+// ---------------------------------------------------------------------------
 class _SafeToSpendComponent extends StatelessWidget {
-  final double amount, limit, percentage;
+  /// Amount already spent
+  final double spentAmount;
+
+  /// Total spendable amount (STS limit)
+  final double totalSpendableAmount;
+
   const _SafeToSpendComponent({
-    required this.amount,
-    required this.limit,
-    required this.percentage,
+    required this.spentAmount,
+    required this.totalSpendableAmount,
   });
+
+  // TODO: Implement STS calculation formula
+  // STS = Income - Fixed Expenses - Savings Goals - Bills
+  // The percentage should reflect how much of the budget has been used
+
+  /// Percentage of budget used (0.0 to 1.0)
+  double get _usagePercentage {
+    if (totalSpendableAmount <= 0) return 0;
+    // Removed clamp to allow exceeding 100% per request
+    return (spentAmount / totalSpendableAmount);
+  }
+
   void _showSafeToSpendDetails(BuildContext context) {
     showDialog(
       context: context,
@@ -1801,102 +1817,126 @@ class _SafeToSpendComponent extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () => _showSafeToSpendDetails(context),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 8),
-              child: Text(
-                "Safe to Spend",
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: Color(0xFF8E8E93),
-                  fontFamily: "Geist",
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  height: 1.0, // line-height 100%
-                  letterSpacing: 0,
+      child: SizedBox(
+        width: 145,
+        height: 118,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // ─────────────────────────────────────────────────────────────────
+            // 1. Title: "Safe to Spend"
+            // ─────────────────────────────────────────────────────────────────
+            Text(
+              "Safe to Spend",
+              style: AppTypography.label2.copyWith(
+                color: AppColors.fadeWhite.withValues(alpha: 0.7),
+              ),
+            ),
+
+            // ─────────────────────────────────────────────────────────────────
+            // 2. Semi-circle Gauge (126x126, centered in available space)
+            // ─────────────────────────────────────────────────────────────────
+            Expanded(
+              child: Center(
+                child: SizedBox(
+                  width: 126,
+                  height: 63, // Half of 126 for semi-circle
+                  child: Stack(
+                    alignment: Alignment.bottomCenter,
+                    // Removed Clip.none per request (ensure pointer stays in box or is clipped if out)
+                    children: [
+                      // Full Gauge
+                      CustomPaint(
+                        size: const Size(126, 63),
+                        painter: _ArcGaugePainter(percentage: _usagePercentage),
+                        child: const SizedBox(width: 126, height: 63),
+                      ),
+                      // Pointer (SVG Vector)
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          // Calculate radius path for the pointer (Center of the 9px stroke)
+                          // 63 (Outer Radius) - 4.5 (Half Stroke) = 58.5
+                          // Reason: The stroke is drawn centered on the arc.
+                          const r = 63.0 - 4.5;
+
+                          // Calculate Angle on the arc
+                          // Logic: Start at PI (180deg / Left) and add the usage sweep
+                          // If usage 0% -> PI (Left). If usage 100% -> 2PI (Right).
+                          final angle = pi + (pi * _usagePercentage);
+
+                          // Center is at bottom-middle of the 126x63 box
+                          const cx = 63.0;
+                          const cy = 63.0;
+
+                          final dx = cx + r * cos(angle);
+                          final dy = cy + r * sin(angle);
+
+                          return Positioned(
+                            left: dx - 5.5, // Center the 11px width
+                            top: dy - 6, // Center the 12px height
+                            child: Transform.rotate(
+                              angle:
+                                  angle +
+                                  1.0, // Rotated CCW to point towards filled gauge
+                              child: CustomPaint(
+                                size: const Size(11, 12),
+                                painter: _PointerArrowPainter(),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(height: 8),
-          SizedBox(
-            height: 70,
-            width: 110,
-            child: Stack(
-              alignment: Alignment.bottomCenter,
-              clipBehavior: Clip.none,
-              children: [
-                Positioned(
-                  bottom: -26,
-                  left: -25,
-                  child: Transform.rotate(
-                    angle: -0.087, // ~-5 degrees tilt
-                    child: SvgPicture.asset(
-                      'assets/Shade.svg',
-                      width: 110,
-                      height: 70,
-                      fit: BoxFit.contain,
-                    ),
-                  ),
-                ),
-                CustomPaint(
-                  size: const Size(110, 70),
-                  painter: _ArcGaugePainter(percentage: percentage),
-                ),
-                Positioned(
-                  bottom: 0,
-                  child: Transform.rotate(
-                    // Rotate arrow: -90° at 0%, 0% at 50%, +90% at 100%
-                    // For 62%, angle = (0.62 - 0.5) * 180° = 21.6°
-                    angle: (percentage - 0.5) * 3.14159,
-                    child: const Icon(
-                      Icons.arrow_drop_up,
-                      color: Colors.white,
-                      size: 24,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const Spacer(),
-          SizedBox(
-            width: 130,
-            height: 18,
-            child: Row(
+
+            // ─────────────────────────────────────────────────────────────────
+            // 3. Amount Row: "₹12,456/20k   62%"
+            // ─────────────────────────────────────────────────────────────────
+            Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  "₹12,456/20k",
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontFamily: "Geist",
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                    height: 1.0, // line-height 100%
-                    letterSpacing: 0,
+                // Spent / Total
+                RichText(
+                  text: TextSpan(
+                    children: [
+                      // Spent amount (full opacity)
+                      TextSpan(
+                        text: '₹${_formatMoney(spentAmount)}',
+                        style: AppTypography.label2.copyWith(
+                          color: AppColors.fadeWhite,
+                        ),
+                      ),
+                      // Separator
+                      TextSpan(
+                        text: '/',
+                        style: AppTypography.label2.copyWith(
+                          color: AppColors.fadeWhite.withValues(alpha: 0.5),
+                        ),
+                      ),
+                      // Total (50% opacity)
+                      TextSpan(
+                        text: _formatAmountShort(totalSpendableAmount),
+                        style: AppTypography.label2.copyWith(
+                          color: AppColors.cloudWhite.withValues(alpha: 0.5),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
+                // Percentage (12px / label3)
                 Text(
-                  "62%",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: Color(0xFF8E8E93),
-                    fontFamily: "Geist",
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                    height: 1.0, // line-height 100%
-                    letterSpacing: 0,
+                  '${(_usagePercentage * 100).round()}%',
+                  style: AppTypography.label3.copyWith(
+                    color: AppColors.fadeWhite.withValues(alpha: 0.5),
                   ),
                 ),
               ],
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -1905,37 +1945,128 @@ class _SafeToSpendComponent extends StatelessWidget {
 class _ArcGaugePainter extends CustomPainter {
   final double percentage;
   _ArcGaugePainter({required this.percentage});
+
   @override
   void paint(Canvas canvas, Size size) {
+    // -------------------------------------------------------------------------
+    // 1. Draw Gradient Shade (SVG Path)
+    // -------------------------------------------------------------------------
+    // REMOVED as per user request (too chaotic/not subtle).
+    // The code block for shade path construction, clipping, and drawing is deleted.
+
     final center = Offset(size.width / 2, size.height);
-    final radius = 50.0; // Fixed radius for 100px diameter semi-circle
-    const strokeWidth = 8.0;
+    final radius = size.width / 2; // 63.0
+
+    // -------------------------------------------------------------------------
+    // 2. Draw Track (Full Gauge) - White 30%
+    // -------------------------------------------------------------------------
+    // width: 126px, height: 126px (circle), so radius = 63.
+    // Our canvas is 126x63.
+    const double strokeWidth = 9.0;
+    const double offset = strokeWidth / 2;
+
+    final trackPaint = Paint()
+      ..color = Colors.white.withValues(alpha: 0.3)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeWidth
+      ..strokeCap = StrokeCap.round;
+
+    // Draw background track (full semi-circle)
     canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius),
-      pi,
-      pi,
-      false,
-      Paint()
-        ..color = Colors.white.withValues(alpha: 0.2)
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..strokeWidth = strokeWidth,
+      Rect.fromCircle(center: center, radius: radius - offset),
+      pi, //start angle
+      pi, // sweep angle
+      false, //dont connect to center
+      trackPaint,
     );
+
+    // -------------------------------------------------------------------------
+    // 3. Draw Filled Gauge - White 100%
+    // -------------------------------------------------------------------------
+    final fillPaint = Paint()
+      ..color = Colors.white
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeWidth
+      ..strokeCap = StrokeCap.round;
+
     canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius),
-      pi,
-      pi * percentage,
-      false,
-      Paint()
-        ..color = Colors.white
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..strokeWidth = strokeWidth,
+      Rect.fromCircle(center: center, radius: radius - offset),
+      pi, //start angle
+      pi * percentage, // sweep angle
+      false, //dont connect to center
+      fillPaint,
     );
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+  bool shouldRepaint(covariant _ArcGaugePainter oldDelegate) {
+    return oldDelegate.percentage != percentage;
+  }
+}
+
+/// Custom painter to draw the pointer arrow for the STS gauge
+class _PointerArrowPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = AppColors.cloudWhite
+      ..style = PaintingStyle.fill;
+
+    // Original SVG paper airplane pointer design
+    // The SVG path points towards upper-right by default
+    final path = Path();
+    final w = size.width;
+    final h = size.height;
+
+    // Scale factors to fit the 11x12 viewBox into size
+    final sx = w / 11;
+    final sy = h / 12;
+
+    // Original SVG path translated to Flutter Path
+    path.moveTo(10.3971 * sx, 0.71368 * sy);
+    path.lineTo(8.71342 * sx, 10.6744 * sy);
+    path.cubicTo(
+      8.62158 * sx,
+      11.2177 * sy,
+      7.91414 * sx,
+      11.3713 * sy,
+      7.60544 * sx,
+      10.9149 * sy,
+    );
+    path.lineTo(5.04214 * sx, 7.12519 * sy);
+    path.cubicTo(
+      4.96811 * sx,
+      7.01573 * sy,
+      4.86053 * sx,
+      6.9332 * sy,
+      4.73562 * sx,
+      6.89006 * sy,
+    );
+    path.lineTo(0.41131 * sx, 5.39637 * sy);
+    path.cubicTo(
+      -0.109492 * sx,
+      5.21648 * sy,
+      -0.144512 * sx,
+      4.49355 * sy,
+      0.35643 * sx,
+      4.26408 * sy,
+    );
+    path.lineTo(9.54085 * sx, 0.0566787 * sy);
+    path.cubicTo(
+      9.98661 * sx,
+      -0.147509 * sy,
+      10.4789 * sx,
+      0.23025 * sy,
+      10.3971 * sx,
+      0.71368 * sy,
+    );
+    path.close();
+
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class _UpcomingBillsSection extends StatelessWidget {
@@ -4578,45 +4709,6 @@ void _showEditTransactionModal(BuildContext context) {
       ),
     ),
   );
-}
-
-// Custom clipper for scalloped bottom edge
-class _ScallopedClipper extends CustomClipper<Path> {
-  @override
-  Path getClip(Size size) {
-    final path = Path();
-    const scallops = 15; // Number of scallops
-    final scallopWidth = size.width / scallops;
-    final scallopRadius = scallopWidth / 2;
-
-    // Start from top-left
-    path.moveTo(0, 0);
-
-    // Top edge
-    path.lineTo(size.width, 0);
-
-    // Right edge
-    path.lineTo(size.width, size.height - scallopRadius);
-
-    // Bottom edge with scallops (right to left)
-    for (int i = scallops - 1; i >= 0; i--) {
-      final x = i * scallopWidth;
-      path.arcToPoint(
-        Offset(x, size.height - scallopRadius),
-        radius: Radius.circular(scallopRadius),
-        clockwise: false,
-      );
-    }
-
-    // Left edge
-    path.lineTo(0, 0);
-    path.close();
-
-    return path;
-  }
-
-  @override
-  bool shouldReclip(CustomClipper<Path> oldClipper) => false;
 }
 
 class _TransactionItemRow extends StatelessWidget {

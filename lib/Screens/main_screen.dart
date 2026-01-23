@@ -45,9 +45,6 @@ class _MainScreenState extends State<MainScreen> {
   /// Tracks finger position during Add button long-press
   Offset _dragPosition = Offset.zero;
 
-  /// Key to locate the Add button for overlay positioning
-  final GlobalKey _addButtonKey = GlobalKey();
-
   // ---------------------------------------------------------------------------
   // PAGE CONFIGURATION
   // ---------------------------------------------------------------------------
