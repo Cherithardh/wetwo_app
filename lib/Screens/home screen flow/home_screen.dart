@@ -108,7 +108,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     // Safe to Spend
                     const _SafeToSpendComponent(
-                      spentAmount: 12456,
+                      spentAmount: 27000,
                       totalSpendableAmount: 20000,
                     ),
 
@@ -1815,6 +1815,11 @@ class _SafeToSpendComponent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Check if overspent for text color
+    final bool isOverSpent = _usagePercentage > 1.0;
+    // Clamp to 1.0 (100%) for visual gauge/pointer limits
+    final double clampedPercentage = isOverSpent ? 1.0 : _usagePercentage;
+
     return GestureDetector(
       onTap: () => _showSafeToSpendDetails(context),
       child: SizedBox(
@@ -1850,8 +1855,8 @@ class _SafeToSpendComponent extends StatelessWidget {
                       const double cx = 63.0;
                       const double cy = 63.0;
 
-                      // Calculate Angle based on usage
-                      final double angle = pi + (pi * _usagePercentage);
+                      // Calculate Angle based on CLAMPED usage (max 100%)
+                      final double angle = pi + (pi * clampedPercentage);
 
                       final double dx = cx + r * cos(angle);
                       final double dy = cy + r * sin(angle);
@@ -1865,7 +1870,8 @@ class _SafeToSpendComponent extends StatelessWidget {
                           CustomPaint(
                             size: const Size(126, 63),
                             painter: _ArcGaugePainter(
-                              percentage: _usagePercentage,
+                              percentage: clampedPercentage, // Clamped to 100%
+                              isOverSpent: isOverSpent,
                             ),
                             child: const SizedBox(width: 126, height: 63),
                           ),
@@ -1905,7 +1911,10 @@ class _SafeToSpendComponent extends StatelessWidget {
                       TextSpan(
                         text: '₹${_formatMoney(spentAmount)}',
                         style: AppTypography.label2.copyWith(
-                          color: AppColors.fadeWhite,
+                          // Red if overspent, otherwise default white
+                          color: isOverSpent
+                              ? AppColors.red
+                              : AppColors.fadeWhite,
                         ),
                       ),
                       // Separator
@@ -1929,6 +1938,7 @@ class _SafeToSpendComponent extends StatelessWidget {
                 Text(
                   '${(_usagePercentage * 100).round()}%',
                   style: AppTypography.label3.copyWith(
+                    // Red if overspent, otherwise faded white
                     color: AppColors.fadeWhite.withValues(alpha: 0.5),
                   ),
                 ),
@@ -1943,7 +1953,8 @@ class _SafeToSpendComponent extends StatelessWidget {
 
 class _ArcGaugePainter extends CustomPainter {
   final double percentage;
-  _ArcGaugePainter({required this.percentage});
+  final bool isOverSpent;
+  _ArcGaugePainter({required this.percentage, required this.isOverSpent});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1963,9 +1974,8 @@ class _ArcGaugePainter extends CustomPainter {
     // Our canvas is 126x63.
     const double strokeWidth = 9.0;
     const double offset = strokeWidth / 2;
-
     final trackPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.3)
+      ..color = AppColors.cloudWhite.withValues(alpha: 0.3)
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.round;
@@ -1983,7 +1993,7 @@ class _ArcGaugePainter extends CustomPainter {
     // 3. Draw Filled Gauge - White 100%
     // -------------------------------------------------------------------------
     final fillPaint = Paint()
-      ..color = Colors.white
+      ..color = isOverSpent ? AppColors.red : AppColors.cloudWhite
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.round;
