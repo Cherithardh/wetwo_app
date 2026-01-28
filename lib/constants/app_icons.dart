@@ -9,7 +9,6 @@ class AppIcons {
   static const String _goalsPath = '$_basePath/goals';
   static const String _billsPath = '$_basePath/bills';
   static const String _merchantsPath = '$_basePath/merchants';
-  static const String _categoryPath = '$_basePath/category';
   static const String _otherPath = '$_basePath/other';
 
   // ============== GOAL ICONS ==============
@@ -53,31 +52,48 @@ class AppIcons {
   //   static const String pngWater = 'assets/water.png';
 
   // ============== CATEGORY ICONS ==============
-  static const String categoryAirplane = '$_categoryPath/airplane_icon.svg';
-  static const String categoryBeer = '$_categoryPath/beer_mug_icon.svg';
-  static const String categoryBrowser = '$_categoryPath/browser_code_icon.svg';
-  static const String categoryBuilding = '$_categoryPath/building_icon.svg';
-  static const String categoryBus = '$_categoryPath/bus_icon.svg';
-  static const String categoryCoffee = '$_categoryPath/coffee_mug_icon.svg';
-  static const String categoryController = '$_categoryPath/controller_icon.svg';
-  static const String categoryDelete = '$_categoryPath/delete_icon.svg';
-  static const String categoryFirstAid = '$_categoryPath/first_aid_icon.svg';
-  static const String categoryFuel = '$_categoryPath/fuel_icon.svg';
+  // NOTE: Many original assets were missing. Mapped to available alternatives as placeholders.
+
+  static const String categoryAirplane =
+      '$_otherPath/send_icon.svg'; // Fallback (or dashboard)
+  static const String categoryBeer = '$_goalsPath/cheers_icon.svg'; // Fallback
+  static const String categoryBrowser =
+      '$_otherPath/desktop_icon.svg'; // Fallback
+  static const String categoryBuilding = '$_otherPath/home.svg'; // Fallback
+
+  // Transport -> using Metro logo as placeholder
+  static const String categoryBus = '$_billsPath/metro_hyd_logo.svg';
+
+  static const String categoryCoffee =
+      '$_goalsPath/cheers_icon.svg'; // Fallback
+  static const String categoryController =
+      '$_otherPath/dashboard_layout_icon.svg'; // Fallback
+  static const String categoryDelete = '$_otherPath/delete_icon.svg';
+  static const String categoryFirstAid =
+      '$_otherPath/shield_icon.svg'; // Fallback
+  static const String categoryFuel = '$_otherPath/fire_icon.svg'; // Fallback
   static const String categoryGasStation =
-      '$_categoryPath/gas_station_icon_red.svg';
-  static const String categoryHouse = '$_categoryPath/house_icon.svg';
-  static const String categoryMovie = '$_categoryPath/movie_clip_icon.svg';
-  static const String categoryPizza = '$_categoryPath/pizza_slice_icon.svg';
-  static const String categoryShoppingBag =
-      '$_categoryPath/shopping_bag_icon.svg';
-  static const String categoryShoppingCart =
-      '$_categoryPath/shopping_cart_icon.svg';
+      '$_otherPath/fire_icon.svg'; // Fallback
+  static const String categoryHouse = '$_otherPath/home.svg';
+
+  // Entertainment -> using PVR logo as placeholder
+  static const String categoryMovie = '$_billsPath/pvr_logo.svg';
+
+  static const String categoryPizza =
+      '$_basePath/categories/pizza_slice_icon.svg';
+
+  // Shopping -> using Cashier Tag
+  static const String categoryShoppingBag = '$_otherPath/cashier_tag_icon.svg';
+  static const String categoryShoppingCart = '$_otherPath/cashier_tag_icon.svg';
+
   static const String categorySoftDrinks =
-      '$_categoryPath/soft_drinks_icon.svg';
-  static const String categoryWheat = '$_categoryPath/wheat_grain_icon.svg';
-  static const String categoryWrench = '$_categoryPath/wrench_icon.svg';
+      '$_goalsPath/cheers_icon.svg'; // Fallback
+  static const String categoryWheat = '$_otherPath/star_icon.svg'; // Fallback
+  static const String categoryWrench =
+      '$_otherPath/settings_icon.svg'; // Placeholder
+
   static const String categoryEntertainment =
-      '$_categoryPath/entertainment_ticket_icon.svg';
+      '$_billsPath/pvr_logo.svg'; // Placeholder
 
   // ============== UI/OTHER ICONS ==============
   // Navigation & Actions
@@ -184,6 +200,5 @@ class AppIcons {
   static const String legacyHome = categoryHouse;
   static const String legacyPizza = categoryPizza;
   static const String legacyBag = categoryShoppingBag;
-  static const String legacyFuel = categoryFuel;
   static const String legacyFilter = filter;
 }

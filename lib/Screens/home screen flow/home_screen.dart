@@ -13,6 +13,7 @@ import '../../Design System/typography.dart';
 import 'components/upcoming_bill.dart';
 import 'components/budget_overview.dart';
 import 'package:wetwo_app/Components/buttons/icon_button.dart';
+import '../../Components/cards/transaction_black.dart';
 
 // Constants
 import 'package:wetwo_app/constants/app_icons.dart';
@@ -141,13 +142,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: _BudgetCard(isShared: _isShared),
               ),
 
-              const SizedBox(height: 12),
+              const SizedBox(height: 24),
 
               // Transactions
               const _RecentTransactionsList(),
-
-              // Bottom padding for nav bar
-              const SizedBox(height: 100),
             ],
           ),
         ),
@@ -802,7 +800,7 @@ class _BudgetCardState extends State<_BudgetCard> {
                         // 2. ADD BUDGET OPTION
                         _BudgetMenuItem(
                           iconPath: 'assets/icons/actions/Add_light.svg',
-                          iconSize: 16,
+                          iconSize: 20,
                           label: 'Add Budget',
                           onTap: () {
                             Navigator.pop(context);
@@ -3859,7 +3857,7 @@ class _RecentTransactionsList extends StatelessWidget {
     ];
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 50),
+      padding: const EdgeInsets.fromLTRB(0, 24, 0, 80),
       decoration: const BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.only(
@@ -3870,43 +3868,48 @@ class _RecentTransactionsList extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            "Recent Transactions",
-            style: TextStyle(
-              color: Color(0xFF010101),
-              fontFamily: "Geist",
-              fontSize: 20,
-              fontWeight: FontWeight.w500,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Text(
+              "Recent Transactions",
+              style: AppTypography.heading3.copyWith(
+                color: AppColors.onyx,
+                fontFeatures: const [
+                  FontFeature.disable('liga'),
+                  FontFeature.disable('clig'),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 20),
           ListView.separated(
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
-            itemCount: t.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 20),
+            itemCount: t.length > 10 ? 10 : t.length,
+            separatorBuilder: (_, __) => const SizedBox(height: 16),
             itemBuilder: (context, index) {
-              return Dismissible(
-                key: Key('transaction_${t[index].title}_$index'),
-                direction: DismissDirection.startToEnd,
-                confirmDismiss: (direction) async {
-                  // Don't actually dismiss, just trigger edit
-                  _showEditTransactionModal(context);
-                  return false; // Prevent dismissal
-                },
-                background: Container(
-                  alignment: Alignment.centerLeft,
-                  padding: const EdgeInsets.only(left: 20),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF84B035),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: const Icon(Icons.edit, color: Colors.white, size: 24),
-                ),
-                child: GestureDetector(
-                  onTap: () => _showTransactionDetail(context, t[index]),
-                  behavior: HitTestBehavior.opaque,
-                  child: _TransactionItemRow(data: t[index]),
+              return GestureDetector(
+                onTap: () => _showTransactionDetail(context, t[index]),
+                behavior: HitTestBehavior.opaque,
+                child: TransactionBlack(
+                  dismissKey: Key('transaction_${t[index].title}_$index'),
+                  category: t[index].title,
+                  amount: t[index].amount,
+                  dateTime: t[index].date,
+                  iconPath: t[index].iconPath,
+                  onEdit: () {
+                    // Trigger Edit Modal
+                    _showEditTransactionModal(context);
+                  },
+                  onDelete: () {
+                    // Trigger Delete Confirmation
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text("Delete action triggered"),
+                        duration: Duration(seconds: 1),
+                      ),
+                    );
+                  },
                 ),
               );
             },
@@ -4357,230 +4360,158 @@ void _showEditTransactionModal(BuildContext context) {
     builder: (context) => Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 27),
-        child: Container(
-          width: 337,
-          decoration: BoxDecoration(
-            color: const Color(0xFF1E1E20),
-            borderRadius: BorderRadius.circular(25),
-          ),
-          padding: const EdgeInsets.fromLTRB(0, 8, 0, 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Header
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      "Edit Transaction",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontFamily: "Geist",
-                        fontSize: 22,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () => Navigator.pop(context),
-                      child: Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.1),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          Icons.close,
-                          color: Colors.white,
-                          size: 20,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16),
-              // Edit fields
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: Column(
-                  children: [
-                    // What you bought field
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          "What you bought:",
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.5),
-                            fontFamily: "Geist",
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                        Expanded(
-                          child: TextField(
-                            controller: itemController,
-                            textAlign: TextAlign.right,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontFamily: "Geist",
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                            ),
-                            decoration: const InputDecoration(
-                              border: InputBorder.none,
-                              isDense: true,
-                              contentPadding: EdgeInsets.zero,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 14),
-                    // Category field
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          "Category:",
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.5),
-                            fontFamily: "Geist",
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                        Expanded(
-                          child: TextField(
-                            controller: categoryController,
-                            textAlign: TextAlign.right,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontFamily: "Geist",
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                            ),
-                            decoration: const InputDecoration(
-                              border: InputBorder.none,
-                              isDense: true,
-                              contentPadding: EdgeInsets.zero,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 20),
-              // Save button
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: GestureDetector(
-                  onTap: () {
-                    // TODO: Save the edited transaction
-                    Navigator.pop(context);
-                  },
-                  child: Container(
-                    height: 45,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF84B035),
-                      borderRadius: BorderRadius.circular(25),
-                    ),
-                    child: const Center(
-                      child: Text(
-                        "Save Changes",
+        child: Material(
+          color: const Color(0xFF1E1E20),
+          borderRadius: BorderRadius.circular(25),
+          child: Container(
+            width: 337,
+            padding: const EdgeInsets.fromLTRB(0, 8, 0, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Header
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        "Edit Transaction",
                         style: TextStyle(
                           color: Colors.white,
                           fontFamily: "Geist",
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () => Navigator.pop(context),
+                        child: Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.1),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.close,
+                            color: Colors.white,
+                            size: 20,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                // Edit fields
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Column(
+                    children: [
+                      // What you bought field
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "What you bought:",
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.5),
+                              fontFamily: "Geist",
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          Expanded(
+                            child: TextField(
+                              controller: itemController,
+                              textAlign: TextAlign.right,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontFamily: "Geist",
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500,
+                              ),
+                              decoration: const InputDecoration(
+                                border: InputBorder.none,
+                                isDense: true,
+                                contentPadding: EdgeInsets.zero,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 14),
+                      // Category field
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "Category:",
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.5),
+                              fontFamily: "Geist",
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          Expanded(
+                            child: TextField(
+                              controller: categoryController,
+                              textAlign: TextAlign.right,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontFamily: "Geist",
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500,
+                              ),
+                              decoration: const InputDecoration(
+                                border: InputBorder.none,
+                                isDense: true,
+                                contentPadding: EdgeInsets.zero,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 20),
+                // Save button
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: GestureDetector(
+                    onTap: () {
+                      // TODO: Save the edited transaction
+                      Navigator.pop(context);
+                    },
+                    child: Container(
+                      height: 45,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF84B035),
+                        borderRadius: BorderRadius.circular(25),
+                      ),
+                      child: const Center(
+                        child: Text(
+                          "Save Changes",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontFamily: "Geist",
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
     ),
-  );
-}
-
-class _TransactionItemRow extends StatelessWidget {
-  final _TransactionData data;
-  const _TransactionItemRow({required this.data});
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Container(
-        width: 44,
-        height: 44,
-        decoration: BoxDecoration(
-          color: Colors.black,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: Center(
-            child: data.iconPath.toLowerCase().endsWith('.svg')
-                ? SvgPicture.asset(
-                    data.iconPath,
-                    width: 28,
-                    height: 28,
-                    colorFilter: const ColorFilter.mode(
-                      Colors.white,
-                      BlendMode.srcIn,
-                    ),
-                  )
-                : Image.asset(
-                    data.iconPath,
-                    width: 32,
-                    height: 32,
-                    fit: BoxFit.contain,
-                  ),
-          ),
-        ),
-      ),
-      const SizedBox(width: 16),
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              data.title,
-              style: const TextStyle(
-                color: Color(0xFF010101),
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              data.date,
-              style: const TextStyle(color: Color(0xFF8E8E93), fontSize: 12),
-            ),
-          ],
-        ),
-      ),
-      Text(
-        data.amount,
-        textAlign: TextAlign.right,
-        style: const TextStyle(
-          color: AppColors.lightPurple,
-          fontFamily: "Helvetica Neue",
-          fontSize: 16,
-          fontWeight: FontWeight.w500,
-          height: 1.375, // line-height 22px / font-size 16px
-          letterSpacing: 0.8, // 5% of 16px
-        ),
-      ),
-    ],
   );
 }
 
