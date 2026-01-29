@@ -15,6 +15,7 @@ class AppIconButton extends StatefulWidget {
 
   final VoidCallback onTap;
   final bool isSmall;
+  final double? size;
 
   const AppIconButton({
     super.key,
@@ -22,6 +23,7 @@ class AppIconButton extends StatefulWidget {
     this.svgIconPath,
     required this.onTap,
     this.isSmall = false,
+    this.size,
   }) : assert(
          icon != null || svgIconPath != null,
          'Either icon or svgIconPath must be provided',
@@ -36,7 +38,7 @@ class _AppIconButtonState extends State<AppIconButton> {
 
   @override
   Widget build(BuildContext context) {
-    double baseSize = widget.isSmall ? 40.0 : 44.0;
+    double baseSize = widget.size ?? (widget.isSmall ? 40.0 : 44.0);
     double finalSize = isPressed ? (baseSize - 2) : baseSize;
 
     return GestureDetector(

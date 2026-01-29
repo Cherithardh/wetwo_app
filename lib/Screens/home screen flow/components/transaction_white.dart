@@ -7,7 +7,10 @@ import '../../../Design System/typography.dart';
 
 /// TransactionWhite
 /// A compact transaction item with white category icon background.
-/// Used in budget dropdown and other transaction lists.
+///
+/// Supports two layouts:
+/// 1. **Budget Mode**: Title + Amount (Column), with Date below. Key constraint: [date] provided.
+/// 2. **Income Mode**: Title (Left) + Percentage & Amount (Right). Key constraint: [percentage] provided.
 ///
 /// Container styling:
 /// - Fills available width of parent container
@@ -20,22 +23,31 @@ class TransactionWhite extends StatelessWidget {
   /// Merchant/transaction name
   final String merchantName;
 
-  /// Transaction amount (e.g., "- ₹4,500")
+  /// Transaction amount (e.g., "- ₹4,500" or "₹20k")
   final String amount;
 
-  /// Transaction date/time text (e.g., "06 Jul 9:41am")
-  final String dateTime;
+  /// Transaction date/time text (e.g., "06 Jul 9:41am").
+  /// If provided, renders in "Budget Mode" (Column layout).
+  final String? date;
+
+  /// Percentage text (e.g., "83%").
+  /// If provided, renders in "Income Mode" (Row layout).
+  final String? percentage;
 
   const TransactionWhite({
     super.key,
     required this.iconPath,
     required this.merchantName,
     required this.amount,
-    required this.dateTime,
+    this.date,
+    this.percentage,
   });
 
   @override
   Widget build(BuildContext context) {
+    // Determine mode based on props
+    final isIncomeMode = percentage != null;
+
     return SizedBox(
       height: 40,
       child: Row(
@@ -46,13 +58,19 @@ class TransactionWhite extends StatelessWidget {
 
           const SizedBox(width: 10),
 
-          // 2. TRANSACTION TEXT
+          // 2. CONTENT SECTION
           Expanded(
-            child: _TransactionTextSection(
-              merchantName: merchantName,
-              amount: amount,
-              dateTime: dateTime,
-            ),
+            child: isIncomeMode
+                ? _IncomeLayout(
+                    merchantName: merchantName,
+                    amount: amount,
+                    percentage: percentage!,
+                  )
+                : _BudgetLayout(
+                    merchantName: merchantName,
+                    amount: amount,
+                    date: date ?? '',
+                  ),
           ),
         ],
       ),
@@ -62,11 +80,6 @@ class TransactionWhite extends StatelessWidget {
 
 /// Category Icon Component
 /// White background circle with category icon inside
-/// Styling:
-/// - 32x32px container
-/// - border-radius: 7px
-/// - background: white
-/// - icon: 18x18px centered, onyx color
 class _CategoryIcon extends StatelessWidget {
   final String iconPath;
 
@@ -94,20 +107,84 @@ class _CategoryIcon extends StatelessWidget {
   }
 }
 
-/// Transaction Text Section
-/// Contains wrapper (merchant + amount) and transaction date text
-/// Styling:
-/// - flex-direction: column
-/// - gap: 4x
-class _TransactionTextSection extends StatelessWidget {
+/// Income Layout (Row Based)
+/// Title (Left) --- Percentage + Amount (Right)
+class _IncomeLayout extends StatelessWidget {
   final String merchantName;
   final String amount;
-  final String dateTime;
+  final String percentage;
 
-  const _TransactionTextSection({
+  const _IncomeLayout({
     required this.merchantName,
     required this.amount,
-    required this.dateTime,
+    required this.percentage,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        // Source Name
+        Expanded(
+          child: Text(
+            merchantName,
+            style: AppTypography.label3.copyWith(
+              color: AppColors.fadeWhite,
+              fontFeatures: const [
+                FontFeature.disable('liga'),
+                FontFeature.disable('clig'),
+              ],
+            ),
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+
+        // Percentage & Amount
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            Text(
+              percentage,
+              style: AppTypography.label3.copyWith(
+                color: AppColors.fadeWhite.withValues(alpha: 0.25),
+                fontFeatures: const [
+                  FontFeature.disable('liga'),
+                  FontFeature.disable('clig'),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              amount,
+              style: AppTypography.label3.copyWith(
+                color: AppColors.fadeWhite,
+                fontFeatures: const [
+                  FontFeature.disable('liga'),
+                  FontFeature.disable('clig'),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Budget Layout (Column Based)
+/// Title + Amount (Row)
+/// Date (Bottom)
+class _BudgetLayout extends StatelessWidget {
+  final String merchantName;
+  final String amount;
+  final String date;
+
+  const _BudgetLayout({
+    required this.merchantName,
+    required this.amount,
+    required this.date,
   });
 
   @override
@@ -117,73 +194,52 @@ class _TransactionTextSection extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
       children: [
-        // 2a. WRAPPER (Merchant Name + Amount)
-        _TransactionWrapper(merchantName: merchantName, amount: amount),
+        // Wrapper (Title + Amount)
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Text(
+                merchantName,
+                style: AppTypography.label3.copyWith(
+                  color: AppColors.fadeWhite,
+                  height: 1.2,
+                  letterSpacing: 0.23,
+                  fontFeatures: const [
+                    FontFeature.disable('liga'),
+                    FontFeature.disable('clig'),
+                  ],
+                ),
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
+              ),
+            ),
+            const SizedBox(width: 5),
+            Text(
+              amount,
+              textAlign: TextAlign.right,
+              style: AppTypography.label3.copyWith(
+                color: AppColors.fadeWhite.withValues(alpha: 0.5),
+                height: 1.2,
+                letterSpacing: 0.576,
+                fontFeatures: const [
+                  FontFeature.disable('liga'),
+                  FontFeature.disable('clig'),
+                ],
+              ),
+            ),
+          ],
+        ),
 
         const SizedBox(height: 4),
 
-        // 2b. Transaction date/time text
+        // Date text
         Text(
-          dateTime,
+          date,
           style: AppTypography.navText.copyWith(
             color: AppColors.fadeWhite.withValues(alpha: 0.5),
-            height: 1.2, // Tighter line-height to fit
+            height: 1.2,
             letterSpacing: 0.36,
-            fontFeatures: const [
-              FontFeature.disable('liga'),
-              FontFeature.disable('clig'),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// Transaction Wrapper
-/// Contains merchant name (left) and amount (right)
-/// Styling:
-/// - gap: 5px
-/// - align-self: stretch
-class _TransactionWrapper extends StatelessWidget {
-  final String merchantName;
-  final String amount;
-
-  const _TransactionWrapper({required this.merchantName, required this.amount});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        // Merchant Name
-        Expanded(
-          child: Text(
-            merchantName,
-            style: AppTypography.label3.copyWith(
-              color: AppColors.fadeWhite,
-              height: 1.2, // Tighter line-height to fit
-              letterSpacing: 0.23,
-              fontFeatures: const [
-                FontFeature.disable('liga'),
-                FontFeature.disable('clig'),
-              ],
-            ),
-            overflow: TextOverflow.ellipsis,
-            maxLines: 1,
-          ),
-        ),
-
-        const SizedBox(width: 5),
-
-        // Amount (right-aligned, 50% opacity)
-        Text(
-          amount,
-          textAlign: TextAlign.right,
-          style: AppTypography.label3.copyWith(
-            color: AppColors.fadeWhite.withValues(alpha: 0.5),
-            height: 1.2, // Tighter line-height to fit
-            letterSpacing: 0.576,
             fontFeatures: const [
               FontFeature.disable('liga'),
               FontFeature.disable('clig'),

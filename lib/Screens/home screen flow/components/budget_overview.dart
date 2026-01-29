@@ -256,7 +256,7 @@ class _AmountWrapper extends StatelessWidget {
           ),
         ),
 
-        const SizedBox(width: 11),
+        const SizedBox(width: 12),
 
         // 2b. Chevron icon (18x18, 50% opacity) - toggles direction
         Icon(
@@ -709,7 +709,7 @@ class _TransactionItem extends StatelessWidget {
         iconPath: 'assets/icons/actions/Add_light.svg', // TODO: Dynamic icon
         merchantName: 'Merchant Name', // TODO: Dynamic data
         amount: '- ₹4,500', // TODO: Dynamic data
-        dateTime: '06 Jul 9:41am', // TODO: Dynamic data
+        date: '06 Jul 9:41am', // TODO: Dynamic data
       ),
     );
   }

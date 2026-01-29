@@ -14,6 +14,7 @@ import 'components/upcoming_bill.dart';
 import 'components/budget_overview.dart';
 import 'package:wetwo_app/Components/buttons/icon_button.dart';
 import '../../Components/cards/transaction_black.dart';
+import 'components/transaction_white.dart';
 
 // Constants
 import 'package:wetwo_app/constants/app_icons.dart';
@@ -387,10 +388,10 @@ class _IncomeExpenseStackState extends State<_IncomeExpenseStack>
   void _showIncomeDetails(BuildContext context) {
     showDialog(
       context: context,
-      barrierColor: AppColors.onyx.withValues(alpha: 0.4),
+      barrierColor: AppColors.onyx.withValues(alpha: 0.5),
       builder: (context) => BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-        child: const _IncomeSourceModal(),
+        filter: ImageFilter.blur(sigmaX: 2.5, sigmaY: 2.5),
+        child: _IncomeSourceOverlay(incomeAmount: widget.incomeAmount),
       ),
     );
   }
@@ -398,10 +399,10 @@ class _IncomeExpenseStackState extends State<_IncomeExpenseStack>
   void _showSpendingDetails(BuildContext context) {
     showDialog(
       context: context,
-      barrierColor: Colors.black.withValues(alpha: 0.4),
+      barrierColor: Colors.black.withValues(alpha: 0.5),
       builder: (context) => BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-        child: const _SpendingBreakdownModal(),
+        filter: ImageFilter.blur(sigmaX: 2.5, sigmaY: 2.5),
+        child: const _SpendingBreakdownOverlay(),
       ),
     );
   }
@@ -3763,7 +3764,7 @@ class _HomeBillCardState extends State<_HomeBillCard> {
   }
 }
 
-// ... [Include _BudgetCategoryItem, _BudgetSubItem, _BudgetGaugePainter, _RecentTransactionsList, _TransactionDetailModal, _IncomeSourceModal, _SpendingBreakdownModal, _SafeToSpendModal, _ModalTabSwitcher, etc. from previous response exactly as they were] ...
+// ... [Include _BudgetCategoryItem, _BudgetSubItem, _BudgetGaugePainter, _RecentTransactionsList, _TransactionDetailModal, _IncomeSourceOverlay, _SpendingBreakdownOverlay, _ModalTabSwitcher, etc. from previous response exactly as they were] ...
 // (I am omitting the exact duplicates of the modal classes here to keep the answer concise, but in your final file, keep all the Modal classes defined in the previous step: _BudgetCategoryItem, _BudgetSubItem, etc.)
 
 // --- REQUIRED SUB-WIDGETS FOR BUDGET & TRANSACTIONS ---
@@ -4611,185 +4612,154 @@ class _BudgetGaugePainter extends CustomPainter {
       oldDelegate.isOverspent != isOverspent;
 }
 
-class _IncomeSourceModal extends StatelessWidget {
-  const _IncomeSourceModal();
-  @override
-  Widget build(BuildContext context) => Dialog(
-    backgroundColor: Colors.transparent,
-    insetPadding: const EdgeInsets.symmetric(horizontal: 20),
-    child: Container(
-      width: 337,
-      clipBehavior: Clip.hardEdge,
-      decoration: BoxDecoration(
-        color: const Color(0xFF1E1E20),
-        borderRadius: BorderRadius.circular(25),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  "Income Source",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontFamily: "Geist",
-                    fontSize: 22,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                GestureDetector(
-                  onTap: () => Navigator.pop(context),
-                  child: Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.1),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.close,
-                      color: Colors.white,
-                      size: 20,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-          // Total Card
-          Container(
-            width: double.infinity,
-            height: 60,
-            decoration: BoxDecoration(
-              color: const Color(0xFF1E1E20),
-              borderRadius: BorderRadius.circular(15),
-              // Could add pattern image here if available, e.g.
-              // image: DecorationImage(image: AssetImage('assets/bar-texture.png'), fit: BoxFit.cover, opacity: 0.2),
-            ),
-            alignment: Alignment.center,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: const [
-                Text(
-                  "₹24,000",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontFamily: "Helvetica Neue",
-                    fontSize: 26, // Updated font size
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                SizedBox(height: 4),
-                Text(
-                  "Earned this Month",
-                  style: TextStyle(
-                    color: Color(0xFF8E8E93),
-                    fontFamily: "Geist",
-                    fontSize: 10, // Updated font size
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 8),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-            child: Column(
-              children: const [
-                _IncomeListItem(
-                  icon: Icons.business,
-                  label: "Salary",
-                  percent: "83%",
-                  amount: "₹20k",
-                  isSelected:
-                      true, // To show the blue border/highlight style if needed
-                ),
-                const SizedBox(height: 16),
-                _IncomeListItem(
-                  icon: Icons.code_rounded,
-                  label: "Coding Freelance",
-                  percent: "17%",
-                  amount: "₹4k",
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
-}
+class _IncomeSourceOverlay extends StatelessWidget {
+  final double incomeAmount;
+  const _IncomeSourceOverlay({required this.incomeAmount});
 
-class _IncomeListItem extends StatelessWidget {
-  final IconData icon;
-  final String label, percent, amount;
-  final bool isSelected;
-  const _IncomeListItem({
-    required this.icon,
-    required this.label,
-    required this.percent,
-    required this.amount,
-    this.isSelected = false,
-  });
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Container(
-        width: 44,
-        height: 44,
+  Widget build(BuildContext context) {
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 28),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(0, 8, 0, 16),
         decoration: BoxDecoration(
-          color: const Color(0xFFD1D1D6),
-          borderRadius: BorderRadius.circular(12),
+          color: AppColors.darkGrey,
+          borderRadius: BorderRadius.circular(25),
         ),
-        child: Icon(icon, color: const Color(0xFF3C3C43), size: 24),
-      ),
-      const SizedBox(width: 14),
-      Text(
-        label,
-        style: const TextStyle(
-          color: Colors.white,
-          fontFamily: "Geist",
-          fontSize: 16,
-          fontWeight: FontWeight.w500,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // 1. Wrapper (Top bar)
+            Container(
+              height: 56,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  // 1a) Income Source text
+                  Text(
+                    "Income Source",
+                    style: AppTypography.heading2.copyWith(
+                      color: AppColors.cloudWhite,
+                      fontFeatures: const [
+                        FontFeature.disable('liga'),
+                        FontFeature.disable('clig'),
+                      ],
+                    ),
+                  ),
+                  // 1b) Close Icon
+                  AppIconButton(
+                    size: 30,
+                    svgIconPath: 'assets/icons/navigation/Cross icon.svg',
+                    onTap: () => Navigator.pop(context),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            // 2. Earnings this month (Structure)
+            Container(
+              height: 58,
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                color: const Color(0xFF57575B),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Positioned.fill(
+                    child: SvgPicture.asset(
+                      'assets/illustrations/Income box wave texture.svg',
+                      fit: BoxFit.cover,
+                      alignment: Alignment.centerLeft,
+                    ),
+                  ),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      // 2a) Amount
+                      Text(
+                        "₹${_formatMoney(incomeAmount)}",
+                        textAlign: TextAlign.center,
+                        style: AppTypography.heading1.copyWith(
+                          color: AppColors.cloudWhite,
+                          fontWeight: FontWeight.bold,
+                          height: 22 / 26,
+                          letterSpacing: 0.52,
+                          fontFeatures: const [
+                            FontFeature.disable('liga'),
+                            FontFeature.disable('clig'),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 4,
+                      ), // Gap not specified but implied by layout; can remove if strictly "No spacing" refers to layout gap, but text usually needs separation. Checking request... "gap: 4px" was in initial request for 'Earnings this month'.
+                      // 2b) Label
+                      Text(
+                        "Earned this Month",
+                        textAlign: TextAlign.center,
+                        style: AppTypography.label4.copyWith(
+                          color: AppColors.cloudWhite.withValues(alpha: 0.6),
+                          fontFeatures: const [
+                            FontFeature.disable('liga'),
+                            FontFeature.disable('clig'),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            // 3. Wrapper (Income Sources transaction list)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  TransactionWhite(
+                    iconPath: 'assets/icons/other/cash_stack_icon.svg',
+                    merchantName: "Salary",
+                    amount: "₹${_formatAmountShort(20000)}",
+                    percentage: "${(20000 / incomeAmount * 100).round()}%",
+                  ),
+                  const SizedBox(height: 12),
+                  TransactionWhite(
+                    iconPath: 'assets/icons/other/desktop_icon.svg',
+                    merchantName: "Coding Freelance",
+                    amount: "₹${_formatAmountShort(4000)}",
+                    percentage: "${(4000 / incomeAmount * 100).round()}%",
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
-      const Spacer(),
-      Text(
-        percent,
-        style: const TextStyle(
-          color: Color(0xFF636366),
-          fontFamily: "Geist",
-          fontSize: 14,
-          fontWeight: FontWeight.w500,
-        ),
-      ),
-      const SizedBox(width: 8),
-      Text(
-        amount,
-        style: const TextStyle(
-          color: Colors.white,
-          fontFamily: "Geist",
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    ],
-  );
+    );
+  }
 }
 
-class _SpendingBreakdownModal extends StatefulWidget {
-  const _SpendingBreakdownModal();
+class _SpendingBreakdownOverlay extends StatefulWidget {
+  const _SpendingBreakdownOverlay();
   @override
-  State<_SpendingBreakdownModal> createState() =>
-      _SpendingBreakdownModalState();
+  State<_SpendingBreakdownOverlay> createState() =>
+      _SpendingBreakdownOverlayState();
 }
 
-class _SpendingBreakdownModalState extends State<_SpendingBreakdownModal> {
+class _SpendingBreakdownOverlayState extends State<_SpendingBreakdownOverlay> {
   int _selectedTab = 0;
   @override
   Widget build(BuildContext context) {
