@@ -34,6 +34,10 @@ class TransactionWhite extends StatelessWidget {
   /// If provided, renders in "Income Mode" (Row layout).
   final String? percentage;
 
+  /// If true, applies specific styling for Budget Card (4px gap, navText).
+  /// If false, applies strict styling for Overlays (2px gap, 8px font).
+  final bool isBudgetView;
+
   const TransactionWhite({
     super.key,
     required this.iconPath,
@@ -41,6 +45,7 @@ class TransactionWhite extends StatelessWidget {
     required this.amount,
     this.date,
     this.percentage,
+    this.isBudgetView = false,
   });
 
   @override
@@ -51,7 +56,8 @@ class TransactionWhite extends StatelessWidget {
     return SizedBox(
       height: 40,
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
+        crossAxisAlignment:
+            CrossAxisAlignment.start, // Changed to start alignment
         children: [
           // 1. CATEGORY ICON
           _CategoryIcon(iconPath: iconPath),
@@ -70,6 +76,7 @@ class TransactionWhite extends StatelessWidget {
                     merchantName: merchantName,
                     amount: amount,
                     date: date ?? '',
+                    isBudgetView: isBudgetView,
                   ),
           ),
         ],
@@ -180,11 +187,13 @@ class _BudgetLayout extends StatelessWidget {
   final String merchantName;
   final String amount;
   final String date;
+  final bool isBudgetView;
 
   const _BudgetLayout({
     required this.merchantName,
     required this.amount,
     required this.date,
+    required this.isBudgetView,
   });
 
   @override
@@ -232,19 +241,30 @@ class _BudgetLayout extends StatelessWidget {
         ),
 
         const SizedBox(height: 4),
-
         // Date text
         Text(
           date,
-          style: AppTypography.navText.copyWith(
-            color: AppColors.fadeWhite.withValues(alpha: 0.5),
-            height: 1.2,
-            letterSpacing: 0.36,
-            fontFeatures: const [
-              FontFeature.disable('liga'),
-              FontFeature.disable('clig'),
-            ],
-          ),
+          // Conditional style: navText for Budget, label4(8px) for Overlay
+          style: isBudgetView
+              ? AppTypography.navText.copyWith(
+                  color: AppColors.fadeWhite.withValues(alpha: 0.5),
+                  height: 1.6,
+                  letterSpacing: 0.4,
+                  fontFeatures: const [
+                    FontFeature.disable('liga'),
+                    FontFeature.disable('clig'),
+                  ],
+                )
+              : AppTypography.label4.copyWith(
+                  fontSize: 8,
+                  color: AppColors.fadeWhite.withValues(alpha: 0.5),
+                  height: 1.6,
+                  letterSpacing: 0.4,
+                  fontFeatures: const [
+                    FontFeature.disable('liga'),
+                    FontFeature.disable('clig'),
+                  ],
+                ),
         ),
       ],
     );

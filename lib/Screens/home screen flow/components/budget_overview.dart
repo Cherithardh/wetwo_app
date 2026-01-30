@@ -710,6 +710,7 @@ class _TransactionItem extends StatelessWidget {
         merchantName: 'Merchant Name', // TODO: Dynamic data
         amount: '- ₹4,500', // TODO: Dynamic data
         date: '06 Jul 9:41am', // TODO: Dynamic data
+        isBudgetView: true,
       ),
     );
   }

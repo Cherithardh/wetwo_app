@@ -12,9 +12,11 @@ import '../../Design System/typography.dart';
 // Components
 import 'components/upcoming_bill.dart';
 import 'components/budget_overview.dart';
-import 'package:wetwo_app/Components/buttons/icon_button.dart';
-import '../../Components/cards/transaction_black.dart';
+import 'components/tab_switcher_2.dart';
+import 'components/category_item.dart';
 import 'components/transaction_white.dart';
+import 'package:wetwo_app/Components/buttons/icon_button.dart';
+import 'package:wetwo_app/Components/cards/transaction_black.dart';
 
 // Constants
 import 'package:wetwo_app/constants/app_icons.dart';
@@ -177,6 +179,7 @@ class _TopNavBar extends StatelessWidget {
           // Wrapper: flex row with gap 16px
           Expanded(
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 // Hamburger Menu Icon Button
@@ -200,6 +203,15 @@ class _TopNavBar extends StatelessWidget {
                   duration: const Duration(milliseconds: 300),
                   switchInCurve: Curves.easeOutCubic,
                   switchOutCurve: Curves.easeInCubic,
+                  layoutBuilder: (currentChild, previousChildren) {
+                    return Stack(
+                      alignment: Alignment.centerLeft,
+                      children: <Widget>[
+                        ...previousChildren,
+                        if (currentChild != null) currentChild,
+                      ],
+                    );
+                  },
                   transitionBuilder: (child, animation) {
                     return FadeTransition(
                       opacity: animation,
@@ -399,7 +411,7 @@ class _IncomeExpenseStackState extends State<_IncomeExpenseStack>
   void _showSpendingDetails(BuildContext context) {
     showDialog(
       context: context,
-      barrierColor: Colors.black.withValues(alpha: 0.5),
+      barrierColor: AppColors.onyx.withValues(alpha: 0.5),
       builder: (context) => BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 2.5, sigmaY: 2.5),
         child: const _SpendingBreakdownOverlay(),
@@ -1849,7 +1861,10 @@ class _SafeToSpendComponent extends StatelessWidget {
       barrierColor: Colors.black.withValues(alpha: 0.4),
       builder: (context) => BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-        child: const _SafeToSpendModal(),
+        child: _SafeToSpendOverlay(
+          spentAmount: spentAmount,
+          totalSpendableAmount: totalSpendableAmount,
+        ),
       ),
     );
   }
@@ -4761,115 +4776,134 @@ class _SpendingBreakdownOverlay extends StatefulWidget {
 
 class _SpendingBreakdownOverlayState extends State<_SpendingBreakdownOverlay> {
   int _selectedTab = 0;
+
   @override
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: Colors.transparent,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 20),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 28),
       child: Container(
-        width: 337,
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+        padding: const EdgeInsets.fromLTRB(0, 8, 0, 16),
         decoration: BoxDecoration(
-          color: const Color(0xFF1E1E20),
+          color: AppColors.darkGrey,
           borderRadius: BorderRadius.circular(25),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  "Spending Breakdown",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontFamily: "Geist",
-                    fontSize: 20,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                GestureDetector(
-                  onTap: () => Navigator.pop(context),
-                  child: Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.1),
-                      shape: BoxShape.circle,
+            // 1. Top Bar Wrapper
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    "Spending Breakdown",
+                    style: AppTypography.heading2.copyWith(
+                      color: AppColors.cloudWhite,
                     ),
-                    child: const Icon(
-                      Icons.close,
-                      color: Colors.white,
-                      size: 20,
-                    ),
+                    textAlign: TextAlign.center,
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 24),
-            const Text(
-              "₹19,500",
-              style: TextStyle(
-                color: Colors.white,
-                fontFamily: "Geist",
-                fontSize: 32,
-                fontWeight: FontWeight.w700,
+                  AppIconButton(
+                    onTap: () => Navigator.pop(context),
+                    svgIconPath: 'assets/icons/navigation/Cross icon.svg',
+                    size: 30,
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 2),
-            const Text(
-              "Spent this Month",
-              style: TextStyle(
-                color: Color(0xFF8E8E93),
-                fontFamily: "Geist",
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
+
+            const SizedBox(height: 8),
+
+            // 2. Spending Summary Wrapper
+            SizedBox(
+              width: double.infinity,
+              child: Column(
+                children: [
+                  Text(
+                    "₹19,500",
+                    style: AppTypography.heading1.copyWith(
+                      color: AppColors.cloudWhite,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  Text(
+                    "Spent this month",
+                    style: AppTypography.label4.copyWith(
+                      color: AppColors.cloudWhite.withValues(alpha: 0.60),
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 24),
-            _ModalTabSwitcher(
-              selectedIndex: _selectedTab,
-              onTabChanged: (index) => setState(() => _selectedTab = index),
-            ),
-            const SizedBox(height: 24),
-            _selectedTab == 0
-                ? const Column(
-                    children: [
-                      _SpendingCategoryItem(
-                        icon: Icons.local_pizza_outlined,
-                        iconColor: Colors.white,
-                        bgColor: Color(0xFF6B7AED),
-                        label: "Food",
-                        percent: "51%",
-                        amount: "₹10k",
-                      ),
-                      SizedBox(height: 14),
-                      _SpendingCategoryItem(
-                        icon: Icons.movie_outlined,
-                        iconColor: Colors.white,
-                        bgColor: Color(0xFFFF6134),
-                        label: "Movie",
-                        percent: "13%",
-                        amount: "₹2,500",
-                      ),
-                    ],
-                  )
-                : const Column(
-                    children: [
-                      _SpendingTransactionItem(
-                        icon: Icons.local_pizza_outlined,
-                        name: "Concu",
-                        dateOrMethod: "06 Jul 9:41am",
-                        amount: "- ₹4,500",
-                      ),
-                      SizedBox(height: 14),
-                      _SpendingTransactionItem(
-                        icon: Icons.local_gas_station,
-                        name: "Ratnadeep",
-                        dateOrMethod: "01 Jul • Cash",
-                        amount: "- ₹7,000",
-                      ),
-                    ],
+
+            const SizedBox(height: 8),
+
+            // 3. Content Wrapper (Timeline & Category List)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // 3a. Tab Switcher
+                  TabSwitcher2(
+                    text1: "Categories",
+                    text2: "Transactions",
+                    selectedIndex: _selectedTab,
+                    onTabChanged: (index) =>
+                        setState(() => _selectedTab = index),
                   ),
+
+                  const SizedBox(height: 16),
+
+                  // 3b. Category List
+                  if (_selectedTab == 0)
+                    const Column(
+                      children: [
+                        CategoryItem(
+                          iconPath:
+                              'assets/icons/categories/pizza_slice_icon.svg',
+                          iconBgColor: AppColors.purple,
+                          categoryName: "Food",
+                          percentage: "51%",
+                          amount: "₹10k",
+                        ),
+                        SizedBox(height: 14),
+                        CategoryItem(
+                          iconPath:
+                              'assets/icons/bills/pvr_logo.svg', // Placeholder for Movie
+                          iconBgColor: AppColors.turkishOrange,
+                          categoryName: "Entertainment",
+                          percentage: "49%",
+                          amount: "₹9.5k",
+                        ),
+                      ],
+                    ),
+                  if (_selectedTab == 1)
+                    const Column(
+                      children: [
+                        TransactionWhite(
+                          iconPath: 'assets/icons/merchants/adobe.svg',
+                          merchantName: "Tommy Hilfiger",
+                          amount: "- ₹6,456",
+                          date: "02 Jul • Card",
+                        ),
+                        SizedBox(height: 12),
+                        TransactionWhite(
+                          iconPath:
+                              'assets/icons/categories/pizza_slice_icon.svg',
+                          merchantName: "Concu",
+                          amount: "- ₹4,000",
+                          date: "06 Jul 9:41am",
+                        ),
+                      ],
+                    ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
@@ -4877,307 +4911,168 @@ class _SpendingBreakdownOverlayState extends State<_SpendingBreakdownOverlay> {
   }
 }
 
-class _SafeToSpendModal extends StatefulWidget {
-  const _SafeToSpendModal();
+class _SafeToSpendOverlay extends StatefulWidget {
+  final double spentAmount;
+  final double totalSpendableAmount;
+
+  const _SafeToSpendOverlay({
+    required this.spentAmount,
+    required this.totalSpendableAmount,
+  });
+
   @override
-  State<_SafeToSpendModal> createState() => _SafeToSpendModalState();
+  State<_SafeToSpendOverlay> createState() => _SafeToSpendOverlayState();
 }
 
-class _SafeToSpendModalState extends State<_SafeToSpendModal> {
+class _SafeToSpendOverlayState extends State<_SafeToSpendOverlay> {
   int _selectedTab = 0;
   @override
   Widget build(BuildContext context) {
     return Dialog(
       backgroundColor: Colors.transparent,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 20),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 28),
       child: Container(
-        width: 337,
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+        padding: const EdgeInsets.fromLTRB(0, 8, 0, 16),
         decoration: BoxDecoration(
-          color: const Color(0xFF1E1E20),
+          color: AppColors.darkGrey,
           borderRadius: BorderRadius.circular(25),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  "Safe to Spend",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontFamily: "Geist",
-                    fontSize: 20,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                GestureDetector(
-                  onTap: () => Navigator.pop(context),
-                  child: Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.1),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.close,
-                      color: Colors.white,
-                      size: 20,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 24),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: LinearProgressIndicator(
-                value: 0.62,
-                backgroundColor: Colors.white.withValues(alpha: 0.2),
-                valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
-                minHeight: 8,
-              ),
-            ),
-            const SizedBox(height: 12),
-            const Text(
-              "₹12,456",
-              style: TextStyle(
-                color: Colors.white,
-                fontFamily: "Geist",
-                fontSize: 32,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const SizedBox(height: 2),
-            const Text(
-              "Spent this Month",
-              style: TextStyle(
-                color: Color(0xFF8E8E93),
-                fontFamily: "Geist",
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            const SizedBox(height: 24),
-            _ModalTabSwitcher(
-              selectedIndex: _selectedTab,
-              onTabChanged: (index) => setState(() => _selectedTab = index),
-            ),
-            const SizedBox(height: 24),
-            _selectedTab == 0
-                ? const Column(
-                    children: [
-                      _SpendingCategoryItem(
-                        icon: Icons.local_pizza_outlined,
-                        iconColor: Colors.white,
-                        bgColor: Color(0xFF6B7AED),
-                        label: "Food",
-                        percent: "80%",
-                        amount: "₹10k",
-                      ),
-                      SizedBox(height: 14),
-                      _SpendingCategoryItem(
-                        icon: Icons.movie_outlined,
-                        iconColor: Colors.white,
-                        bgColor: Color(0xFFFF6134),
-                        label: "Movie",
-                        percent: "20%",
-                        amount: "₹2,456",
-                      ),
-                    ],
-                  )
-                : const Column(
-                    children: [
-                      _SpendingTransactionItem(
-                        icon: Icons.shopping_bag_outlined,
-                        name: "Tommy Hilfiger",
-                        dateOrMethod: "02 Jul • Card",
-                        amount: "- ₹6,456",
-                      ),
-                      SizedBox(height: 14),
-                      _SpendingTransactionItem(
-                        icon: Icons.local_pizza_outlined,
-                        name: "Concu",
-                        dateOrMethod: "06 Jul 9:41am",
-                        amount: "- ₹4,000",
-                      ),
-                    ],
-                  ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ModalTabSwitcher extends StatelessWidget {
-  final int selectedIndex;
-  final Function(int) onTabChanged;
-  const _ModalTabSwitcher({
-    required this.selectedIndex,
-    required this.onTabChanged,
-  });
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(
-            color: Colors.white.withValues(alpha: 0.2),
-            width: 1,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          _buildTabItem(0, "Categories"),
-          _buildTabItem(1, "Transactions"),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTabItem(int index, String label) {
-    bool isSelected = selectedIndex == index;
-    return Expanded(
-      child: GestureDetector(
-        onTap: () => onTabChanged(index),
-        child: Container(
-          padding: const EdgeInsets.only(bottom: 10),
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(
-                color: isSelected
-                    ? const Color(0xFFFF6134)
-                    : Colors.transparent,
-                width: 2,
-              ),
-            ),
-          ),
-          child: Text(
-            label,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: isSelected
-                  ? Colors.white
-                  : Colors.white.withValues(alpha: 0.5),
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _SpendingCategoryItem extends StatelessWidget {
-  final IconData icon;
-  final Color iconColor, bgColor;
-  final String label, percent, amount;
-  const _SpendingCategoryItem({
-    required this.icon,
-    required this.iconColor,
-    required this.bgColor,
-    required this.label,
-    required this.percent,
-    required this.amount,
-  });
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Container(
-        width: 32,
-        height: 32,
-        decoration: BoxDecoration(color: bgColor, shape: BoxShape.circle),
-        child: Icon(icon, color: iconColor, size: 18),
-      ),
-      const SizedBox(width: 12),
-      Text(
-        label,
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 16,
-          fontWeight: FontWeight.w500,
-        ),
-      ),
-      const Spacer(),
-      Text(
-        percent,
-        style: TextStyle(
-          color: Colors.white.withValues(alpha: 0.3),
-          fontSize: 14,
-        ),
-      ),
-      const SizedBox(width: 12),
-      Text(
-        amount,
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    ],
-  );
-}
-
-class _SpendingTransactionItem extends StatelessWidget {
-  final IconData icon;
-  final String name, dateOrMethod, amount;
-  const _SpendingTransactionItem({
-    required this.icon,
-    required this.name,
-    required this.dateOrMethod,
-    required this.amount,
-  });
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Container(
-        width: 44,
-        height: 44,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Icon(icon, color: Colors.black, size: 20),
-      ),
-      const SizedBox(width: 16),
-      Expanded(
-        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              name,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
+            // -----------------------------------------------------------------
+            // 1. Top bar (Title + Close Button)
+            // -----------------------------------------------------------------
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    "Safe to Spend",
+                    style: AppTypography.heading2.copyWith(
+                      color: AppColors.cloudWhite,
+                    ),
+                  ),
+                  AppIconButton(
+                    onTap: () => Navigator.pop(context),
+                    svgIconPath: 'assets/icons/navigation/Cross icon.svg',
+                    size: 30,
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 4),
-            Text(
-              dateOrMethod,
-              style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.5),
-                fontSize: 12,
+
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                children: [
+                  const SizedBox(height: 16),
+
+                  // -----------------------------------------------------------------
+                  // 2. PROGRESS BAR SECTION
+                  // -----------------------------------------------------------------
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(10),
+                    child: LinearProgressIndicator(
+                      // Formula: Spent / Total (Clamped to 0.0 - 1.0)
+                      value: widget.totalSpendableAmount > 0
+                          ? (widget.spentAmount / widget.totalSpendableAmount)
+                                .clamp(0.0, 1.0)
+                          : 0.0,
+                      backgroundColor: AppColors.cloudWhite.withValues(
+                        alpha: 0.2,
+                      ),
+                      valueColor: const AlwaysStoppedAnimation<Color>(
+                        AppColors.cloudWhite,
+                      ),
+                      minHeight: 8,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+
+                  // -----------------------------------------------------------------
+                  // 3. SPENT AMOUNT SECTION
+                  // -----------------------------------------------------------------
+                  Text(
+                    "₹${widget.spentAmount.toStringAsFixed(0).replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},')}", // Format with commas
+                    style: AppTypography.heading1.copyWith(
+                      color: AppColors.cloudWhite,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    "Spent this Month",
+                    style: AppTypography.label4.copyWith(
+                      color: AppColors.cloudWhite.withValues(alpha: 0.60),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+
+                  // -----------------------------------------------------------------
+                  // 4. TAB SWITCHER (Categories vs Transactions)
+                  // -----------------------------------------------------------------
+                  TabSwitcher2(
+                    text1: "Categories",
+                    text2: "Transactions",
+                    selectedIndex: _selectedTab,
+                    onTabChanged: (index) =>
+                        setState(() => _selectedTab = index),
+                  ),
+                  const SizedBox(height: 16),
+
+                  // -----------------------------------------------------------------
+                  // 5. LIST CONTENT SECTION
+                  // -----------------------------------------------------------------
+                  if (_selectedTab == 0)
+                    const Column(
+                      children: [
+                        CategoryItem(
+                          iconPath:
+                              'assets/icons/categories/pizza_slice_icon.svg',
+                          iconBgColor: AppColors.purple,
+                          categoryName: "Food",
+                          percentage: "80%",
+                          amount: "₹10k",
+                        ),
+                        SizedBox(height: 14),
+                        CategoryItem(
+                          iconPath: 'assets/icons/merchants/adobe.svg',
+                          iconBgColor: AppColors.turkishOrange,
+                          categoryName: "Adobe",
+                          percentage: "20%",
+                          amount: "₹2,456",
+                        ),
+                      ],
+                    )
+                  else
+                    const Column(
+                      children: [
+                        TransactionWhite(
+                          iconPath: 'assets/icons/merchants/adobe.svg',
+                          merchantName: "Tommy Hilfiger",
+                          amount: "- ₹6,456",
+                          date: "02 Jul • Card",
+                        ),
+                        SizedBox(height: 12),
+                        TransactionWhite(
+                          iconPath:
+                              'assets/icons/categories/pizza_slice_icon.svg',
+                          merchantName: "Concu",
+                          amount: "- ₹4,000",
+                          date: "06 Jul 9:41am",
+                        ),
+                      ],
+                    ),
+                ],
               ),
             ),
           ],
         ),
       ),
-      Text(
-        amount,
-        style: TextStyle(
-          color: Colors.white.withValues(alpha: 0.5),
-          fontSize: 16,
-          fontWeight: FontWeight.w500,
-        ),
-      ),
-    ],
-  );
+    );
+  }
 }
 
 // ---------------------------------------------------------------------------
