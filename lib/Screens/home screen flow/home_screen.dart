@@ -2223,43 +2223,51 @@ class _UpcomingBillsSection extends StatelessWidget {
           bill.dueDate.isBefore(nextWeek.add(const Duration(days: 1)));
     }).toList()..sort((a, b) => a.dueDate.compareTo(b.dueDate));
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          "Upcoming Bills",
-          style: AppTypography.label2.copyWith(
-            color: AppColors.fadeWhite.withValues(alpha: 0.70),
-            fontFeatures: const [
-              FontFeature.disable('liga'),
-              FontFeature.disable('clig'),
-            ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "Upcoming Bills",
+            style: AppTypography.label2.copyWith(
+              color: AppColors.fadeWhite.withValues(alpha: 0.70),
+              fontFeatures: const [
+                FontFeature.disable('liga'),
+                FontFeature.disable('clig'),
+              ],
+            ),
           ),
-        ),
-        const SizedBox(height: 20), // Gap 20px
-        SizedBox(
-          height: 56,
-          child: ListView.separated(
+          const SizedBox(height: 20), // Gap 20px
+          SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            itemCount: upcomingBills.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 8),
-            itemBuilder: (context, index) {
-              final bill = upcomingBills[index];
-              return GestureDetector(
-                onTap: () => _showBillDetail(context, bill),
-                child: UpcomingBill(
-                  billName: bill.name,
-                  dueDate:
-                      "${bill.dueDate.day} ${_monthName(bill.dueDate.month)}",
-                  logoPath:
-                      bill.iconPath ??
-                      'assets/icons/merchants/netflix.svg', // Fallback or handle IconData if needed
-                ),
-              );
-            },
+            child: Row(
+              children: upcomingBills.asMap().entries.map((entry) {
+                final index = entry.key;
+                final bill = entry.value;
+                return Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    GestureDetector(
+                      onTap: () => _showBillDetail(context, bill),
+                      child: UpcomingBill(
+                        billName: bill.name,
+                        dueDate:
+                            "${bill.dueDate.day} ${_monthName(bill.dueDate.month)}",
+                        logoPath:
+                            bill.iconPath ??
+                            'assets/icons/merchants/netflix.svg',
+                      ),
+                    ),
+                    if (index != upcomingBills.length - 1)
+                      const SizedBox(width: 8),
+                  ],
+                );
+              }).toList(),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

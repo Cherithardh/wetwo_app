@@ -18,7 +18,7 @@ class UpcomingBill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 121,
+      width: 124,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: AppColors.darkGrey, // #1E1E20
@@ -26,15 +26,14 @@ class UpcomingBill extends StatelessWidget {
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           // 1. Bill Logo
           BillLogo(logoPath: logoPath),
-          const SizedBox(width: 4), // Gap 4px
+          const SizedBox(width: 6), // Gap 6px
           // 2. Bill Text
-          SizedBox(
-            width: 60,
+          Flexible(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,6 +53,9 @@ class UpcomingBill extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   softWrap: false,
                 ),
+
+                const SizedBox(height: 4),
+
                 // 1b. Due Date
                 Text(
                   dueDate,
