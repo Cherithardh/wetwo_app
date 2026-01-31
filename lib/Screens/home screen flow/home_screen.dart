@@ -12,9 +12,6 @@ import '../../Design System/typography.dart';
 // Components
 import 'components/upcoming_bill.dart';
 import 'components/budget_overview.dart';
-import 'components/tab_switcher_2.dart';
-import 'components/category_item.dart';
-import 'components/transaction_white.dart';
 import 'package:wetwo_app/Components/buttons/icon_button.dart';
 import 'package:wetwo_app/Components/cards/transaction_black.dart';
 
@@ -24,27 +21,18 @@ import 'package:wetwo_app/constants/app_icons.dart';
 // Screens
 import '../settings/settings_screen.dart';
 
-// ---------------------------------------------------------------------------
-// UTILITY FUNCTIONS (shared across all classes in this file)
-// ---------------------------------------------------------------------------
+// Painters
+import 'painters/arc_gauge_painter.dart';
+import 'painters/pointer_arrow_painter.dart';
+import 'painters/budget_gauge_painter.dart';
 
-/// Formats a number with comma separators (e.g., 12456 → "12,456")
-String _formatMoney(double amount) {
-  final number = amount.round();
-  final str = number.toString();
-  final RegExp regex = RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))');
-  return str.replaceAllMapped(regex, (m) => '${m[1]},');
-}
+// Overlays
+import 'overlays/income_source_overlay.dart';
+import 'overlays/spending_breakdown_overlay.dart';
+import 'overlays/safe_to_spend_overlay.dart';
 
-/// Formats amount in short form (e.g., 20000 → "20k", 1500000 → "15L")
-String _formatAmountShort(double amount) {
-  if (amount >= 100000) {
-    return '${(amount / 100000).round()}L';
-  } else if (amount >= 1000) {
-    return '${(amount / 1000).round()}k';
-  }
-  return amount.round().toString();
-}
+// Utils
+import '../../utils/formatters.dart';
 
 // ---------------------------------------------------------------------------
 // 1. PERSONAL HOME SCREEN
@@ -311,7 +299,7 @@ class DashboardMainSection extends StatelessWidget {
 
                   // Amount text
                   Text(
-                    "₹${_formatMoney(totalBalance)}",
+                    "₹${formatMoney(totalBalance)}",
                     style: AppTypography.displayNumericals1.copyWith(
                       color: AppColors.cloudWhite,
                     ),
@@ -403,7 +391,7 @@ class _IncomeExpenseStackState extends State<_IncomeExpenseStack>
       barrierColor: AppColors.onyx.withValues(alpha: 0.5),
       builder: (context) => BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 2.5, sigmaY: 2.5),
-        child: _IncomeSourceOverlay(incomeAmount: widget.incomeAmount),
+        child: IncomeSourceOverlay(incomeAmount: widget.incomeAmount),
       ),
     );
   }
@@ -414,7 +402,7 @@ class _IncomeExpenseStackState extends State<_IncomeExpenseStack>
       barrierColor: AppColors.onyx.withValues(alpha: 0.5),
       builder: (context) => BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 2.5, sigmaY: 2.5),
-        child: const _SpendingBreakdownOverlay(),
+        child: const SpendingBreakdownOverlay(),
       ),
     );
   }
@@ -484,7 +472,7 @@ class _IncomeExpenseStackState extends State<_IncomeExpenseStack>
                           Align(
                             alignment: Alignment.bottomRight,
                             child: Text(
-                              "₹${_formatMoney(widget.incomeAmount)}",
+                              "₹${formatMoney(widget.incomeAmount)}",
                               style: AppTypography.label1.copyWith(
                                 color: AppColors.cloudWhite,
                               ),
@@ -543,7 +531,7 @@ class _IncomeExpenseStackState extends State<_IncomeExpenseStack>
                           Align(
                             alignment: Alignment.bottomRight,
                             child: Text(
-                              "₹${_formatMoney(widget.spendingAmount)}",
+                              "₹${formatMoney(widget.spendingAmount)}",
                               style: AppTypography.label1.copyWith(
                                 color: AppColors.cloudWhite,
                               ),
@@ -898,9 +886,9 @@ class _BudgetCardState extends State<_BudgetCard> {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(30),
                   ),
-                  child: Row(
+                  child: const Row(
                     children: [
-                      const Text(
+                      Text(
                         "Category",
                         style: TextStyle(
                           color: Colors.black,
@@ -909,11 +897,11 @@ class _BudgetCardState extends State<_BudgetCard> {
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                      const SizedBox(width: 12),
+                      SizedBox(width: 12),
                       Expanded(
                         child: TextField(
                           textAlign: TextAlign.right,
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
                             hintText: "Shopping",
                             hintStyle: TextStyle(
                               color: Color(0xFF8E8E93),
@@ -924,7 +912,7 @@ class _BudgetCardState extends State<_BudgetCard> {
                             isDense: true,
                             contentPadding: EdgeInsets.zero,
                           ),
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: Colors.black,
                             fontFamily: "Geist",
                             fontSize: 16,
@@ -943,9 +931,9 @@ class _BudgetCardState extends State<_BudgetCard> {
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(30),
                   ),
-                  child: Row(
+                  child: const Row(
                     children: [
-                      const Text(
+                      Text(
                         "Limit",
                         style: TextStyle(
                           color: Colors.black,
@@ -954,12 +942,12 @@ class _BudgetCardState extends State<_BudgetCard> {
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                      const SizedBox(width: 12),
+                      SizedBox(width: 12),
                       Expanded(
                         child: TextField(
                           textAlign: TextAlign.right,
                           keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
                             hintText: "₹4,000",
                             hintStyle: TextStyle(
                               color: Color(0xFF8E8E93),
@@ -970,7 +958,7 @@ class _BudgetCardState extends State<_BudgetCard> {
                             isDense: true,
                             contentPadding: EdgeInsets.zero,
                           ),
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: Colors.black,
                             fontFamily: "Geist",
                             fontSize: 16,
@@ -1113,7 +1101,7 @@ class _BudgetCardState extends State<_BudgetCard> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Container(
+                    SizedBox(
                       width: 158,
                       child: GestureDetector(
                         onTap: () => Navigator.pop(context),
@@ -1141,7 +1129,7 @@ class _BudgetCardState extends State<_BudgetCard> {
                       ),
                     ),
                     const SizedBox(width: 15),
-                    Container(
+                    SizedBox(
                       width: 180,
                       child: GestureDetector(
                         onTap: () => Navigator.pop(context),
@@ -1303,7 +1291,7 @@ class _BudgetCardState extends State<_BudgetCard> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Container(
+                    SizedBox(
                       width: 158,
                       child: GestureDetector(
                         onTap: () => Navigator.pop(context),
@@ -1331,7 +1319,7 @@ class _BudgetCardState extends State<_BudgetCard> {
                       ),
                     ),
                     const SizedBox(width: 15),
-                    Container(
+                    SizedBox(
                       width: 180,
                       child: GestureDetector(
                         onTap: () => Navigator.pop(context),
@@ -1541,10 +1529,10 @@ class _BudgetCardState extends State<_BudgetCard> {
             // Delete button
             GestureDetector(
               onTap: () {},
-              child: Row(
+              child: const Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text(
+                  Text(
                     "Delete Budget",
                     style: TextStyle(
                       color: Color(0xFF010101),
@@ -1553,8 +1541,8 @@ class _BudgetCardState extends State<_BudgetCard> {
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  const Icon(
+                  SizedBox(width: 8),
+                  Icon(
                     Icons.delete_outline,
                     color: Color(0xFFFF6134),
                     size: 20,
@@ -1698,10 +1686,10 @@ class _BudgetCardState extends State<_BudgetCard> {
               const double totalBudget = 10000;
 
               // Calculate percentage
-              final percentage = totalBudget > 0
+              const percentage = totalBudget > 0
                   ? spentAmount / totalBudget
                   : 0.0;
-              final isOverspent = percentage > 1.0;
+              const isOverspent = percentage > 1.0;
               final displayPercentage = (percentage * 100).round();
 
               // Format amounts for display
@@ -1711,7 +1699,7 @@ class _BudgetCardState extends State<_BudgetCard> {
                   '₹${totalBudget.toStringAsFixed(0).replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},')}';
 
               // Text color: red if overspent
-              final textColor = isOverspent
+              const textColor = isOverspent
                   ? AppColors.red
                   : AppColors.cloudWhite;
 
@@ -1724,7 +1712,7 @@ class _BudgetCardState extends State<_BudgetCard> {
                     // Gauge Arc (CustomPaint)
                     CustomPaint(
                       size: const Size(214, 169),
-                      painter: _BudgetGaugePainter(
+                      painter: BudgetGaugePainter(
                         percentage: percentage,
                         isOverspent: isOverspent,
                       ),
@@ -1755,12 +1743,12 @@ class _BudgetCardState extends State<_BudgetCard> {
                         Text(
                           spentFormatted,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontFamily: 'Helvetica Neue',
                             fontSize: 26,
                             fontWeight: FontWeight.w500,
                             color: textColor,
-                            fontFeatures: const [
+                            fontFeatures: [
                               FontFeature.disable('liga'),
                               FontFeature.disable('clig'),
                             ],
@@ -1824,12 +1812,13 @@ class _BudgetCardState extends State<_BudgetCard> {
   }
 }
 
-// ---------------------------------------------------------------------------
-// HELPER COMPONENTS (Unchanged Logic, just ensuring they are present)
-// ---------------------------------------------------------------------------
+// ==============================================================================
+// SAFE TO SPEND SECTION
+// Components related to the Safe-to-Spend gauge and calculations
+// ==============================================================================
 
 // ---------------------------------------------------------------------------
-// SAFE TO SPEND COMPONENT
+// Safe to Spend Component
 // Shows remaining budget with semi-circle gauge
 // ---------------------------------------------------------------------------
 class _SafeToSpendComponent extends StatelessWidget {
@@ -1861,7 +1850,7 @@ class _SafeToSpendComponent extends StatelessWidget {
       barrierColor: Colors.black.withValues(alpha: 0.4),
       builder: (context) => BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-        child: _SafeToSpendOverlay(
+        child: SafeToSpendOverlay(
           spentAmount: spentAmount,
           totalSpendableAmount: totalSpendableAmount,
         ),
@@ -1925,7 +1914,7 @@ class _SafeToSpendComponent extends StatelessWidget {
                           // Full Gauge
                           CustomPaint(
                             size: const Size(126, 63),
-                            painter: _ArcGaugePainter(
+                            painter: ArcGaugePainter(
                               percentage: clampedPercentage, // Clamped to 100%
                               isOverSpent: isOverSpent,
                             ),
@@ -1941,7 +1930,7 @@ class _SafeToSpendComponent extends StatelessWidget {
                                   1.0, // Rotated CCW to point towards filled gauge
                               child: CustomPaint(
                                 size: const Size(11, 12),
-                                painter: _PointerArrowPainter(),
+                                painter: PointerArrowPainter(),
                               ),
                             ),
                           ),
@@ -1965,7 +1954,7 @@ class _SafeToSpendComponent extends StatelessWidget {
                     children: [
                       // Spent amount (full opacity)
                       TextSpan(
-                        text: '₹${_formatMoney(spentAmount)}',
+                        text: '₹${formatMoney(spentAmount)}',
                         style: AppTypography.label2.copyWith(
                           // Red if overspent, otherwise default white
                           color: isOverSpent
@@ -1982,7 +1971,7 @@ class _SafeToSpendComponent extends StatelessWidget {
                       ),
                       // Total (50% opacity)
                       TextSpan(
-                        text: _formatAmountShort(totalSpendableAmount),
+                        text: formatAmountShort(totalSpendableAmount),
                         style: AppTypography.label2.copyWith(
                           color: AppColors.cloudWhite.withValues(alpha: 0.5),
                         ),
@@ -2007,135 +1996,17 @@ class _SafeToSpendComponent extends StatelessWidget {
   }
 }
 
-class _ArcGaugePainter extends CustomPainter {
-  final double percentage;
-  final bool isOverSpent;
-  _ArcGaugePainter({required this.percentage, required this.isOverSpent});
+// ==============================================================================
+// UPCOMING BILLS SECTION
+// Components for displaying and managing upcoming bills
+// ==============================================================================
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    // -------------------------------------------------------------------------
-    // 1. Draw Gradient Shade (SVG Path)
-    // -------------------------------------------------------------------------
-    // REMOVED as per user request (too chaotic/not subtle).
-    // The code block for shade path construction, clipping, and drawing is deleted.
-
-    final center = Offset(size.width / 2, size.height);
-    final radius = size.width / 2; // 63.0
-
-    // -------------------------------------------------------------------------
-    // 2. Draw Track (Full Gauge) - White 30%
-    // -------------------------------------------------------------------------
-    // width: 126px, height: 126px (circle), so radius = 63.
-    // Our canvas is 126x63.
-    const double strokeWidth = 9.0;
-    const double offset = strokeWidth / 2;
-    final trackPaint = Paint()
-      ..color = AppColors.cloudWhite.withValues(alpha: 0.3)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round;
-
-    // Draw background track (full semi-circle)
-    canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius - offset),
-      pi, //start angle
-      pi, // sweep angle
-      false, //dont connect to center
-      trackPaint,
-    );
-
-    // -------------------------------------------------------------------------
-    // 3. Draw Filled Gauge - White 100%
-    // -------------------------------------------------------------------------
-    final fillPaint = Paint()
-      ..color = isOverSpent ? AppColors.red : AppColors.cloudWhite
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round;
-
-    canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius - offset),
-      pi, //start angle
-      pi * percentage, // sweep angle
-      false, //dont connect to center
-      fillPaint,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _ArcGaugePainter oldDelegate) {
-    return oldDelegate.percentage != percentage;
-  }
-}
-
-/// Custom painter to draw the pointer arrow for the STS gauge
-class _PointerArrowPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = AppColors.cloudWhite
-      ..style = PaintingStyle.fill;
-
-    // Original SVG paper airplane pointer design
-    // The SVG path points towards upper-right by default
-    final path = Path();
-    final w = size.width;
-    final h = size.height;
-
-    // Scale factors to fit the 11x12 viewBox into size
-    final sx = w / 11;
-    final sy = h / 12;
-
-    // Original SVG path translated to Flutter Path
-    path.moveTo(10.3971 * sx, 0.71368 * sy);
-    path.lineTo(8.71342 * sx, 10.6744 * sy);
-    path.cubicTo(
-      8.62158 * sx,
-      11.2177 * sy,
-      7.91414 * sx,
-      11.3713 * sy,
-      7.60544 * sx,
-      10.9149 * sy,
-    );
-    path.lineTo(5.04214 * sx, 7.12519 * sy);
-    path.cubicTo(
-      4.96811 * sx,
-      7.01573 * sy,
-      4.86053 * sx,
-      6.9332 * sy,
-      4.73562 * sx,
-      6.89006 * sy,
-    );
-    path.lineTo(0.41131 * sx, 5.39637 * sy);
-    path.cubicTo(
-      -0.109492 * sx,
-      5.21648 * sy,
-      -0.144512 * sx,
-      4.49355 * sy,
-      0.35643 * sx,
-      4.26408 * sy,
-    );
-    path.lineTo(9.54085 * sx, 0.0566787 * sy);
-    path.cubicTo(
-      9.98661 * sx,
-      -0.147509 * sy,
-      10.4789 * sx,
-      0.23025 * sy,
-      10.3971 * sx,
-      0.71368 * sy,
-    );
-    path.close();
-
-    canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
+// ---------------------------------------------------------------------------
+// Upcoming Bills Section
+// Displays horizontally scrolling list of upcoming bills for the next 7 days
 // TODO: Implement dynamic bill logo assignment using MerchantIconHelper.
 // See: Implementation Plans/Implementation Plan (Bill Logo).md
+// ---------------------------------------------------------------------------
 class _UpcomingBillsSection extends StatelessWidget {
   final List<Bill> bills;
   const _UpcomingBillsSection({required this.bills});
@@ -2272,7 +2143,11 @@ class _UpcomingBillsSection extends StatelessWidget {
   }
 }
 
-// Bill Card for Home Screen (matching bills_screen style)
+// ---------------------------------------------------------------------------
+// Home Bill Card
+// Bill card widget for home screen (matching bills_screen style)
+// Displays bill details with menu options for edit, delete, and reminders
+// ---------------------------------------------------------------------------
 class _HomeBillCard extends StatefulWidget {
   final Bill bill;
   final String Function(int) monthName;
@@ -2580,8 +2455,8 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                             as RenderBox;
                     final Offset offset = renderBox.localToGlobal(Offset.zero);
                     final Size size = renderBox.size;
-                    final double pickerHeight = 213.0; // User spec
-                    final double pickerWidth = 297.0; // User spec
+                    const double pickerHeight = 213.0; // User spec
+                    const double pickerWidth = 297.0; // User spec
 
                     // Calculate position: Above the field, right-aligned with the field
                     final double top =
@@ -2624,7 +2499,7 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                                   ],
                                 ),
                                 child: CupertinoTheme(
-                                  data: CupertinoThemeData(
+                                  data: const CupertinoThemeData(
                                     textTheme: CupertinoTextThemeData(
                                       dateTimePickerTextStyle: TextStyle(
                                         color: Colors.black,
@@ -2813,7 +2688,7 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                   height: 200,
                   width: double.infinity,
                   child: CupertinoTheme(
-                    data: CupertinoThemeData(
+                    data: const CupertinoThemeData(
                       textTheme: CupertinoTextThemeData(
                         dateTimePickerTextStyle: TextStyle(
                           color: Colors.black,
@@ -2956,7 +2831,7 @@ class _HomeBillCardState extends State<_HomeBillCard> {
                   height: 200,
                   width: double.infinity,
                   child: CupertinoTheme(
-                    data: CupertinoThemeData(
+                    data: const CupertinoThemeData(
                       textTheme: CupertinoTextThemeData(
                         dateTimePickerTextStyle: TextStyle(
                           color: Colors.black,
@@ -3787,11 +3662,15 @@ class _HomeBillCardState extends State<_HomeBillCard> {
   }
 }
 
-// ... [Include _BudgetCategoryItem, _BudgetSubItem, _BudgetGaugePainter, _RecentTransactionsList, _TransactionDetailModal, _IncomeSourceOverlay, _SpendingBreakdownOverlay, _ModalTabSwitcher, etc. from previous response exactly as they were] ...
-// (I am omitting the exact duplicates of the modal classes here to keep the answer concise, but in your final file, keep all the Modal classes defined in the previous step: _BudgetCategoryItem, _BudgetSubItem, etc.)
+// ==============================================================================
+// RECENT TRANSACTIONS SECTION
+// Components for displaying and managing recent transactions
+// ==============================================================================
 
-// --- REQUIRED SUB-WIDGETS FOR BUDGET & TRANSACTIONS ---
-
+// ---------------------------------------------------------------------------
+// Recent Transactions List
+// Displays the most recent transactions with tap-to-view details
+// ---------------------------------------------------------------------------
 class _RecentTransactionsList extends StatelessWidget {
   const _RecentTransactionsList();
   void _showTransactionDetail(BuildContext context, _TransactionData data) {
@@ -3944,6 +3823,10 @@ class _RecentTransactionsList extends StatelessWidget {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Payment Method Dropdown
+// Dropdown widget for selecting payment methods in transaction forms
+// ---------------------------------------------------------------------------
 class _PaymentMethodDropdown extends StatefulWidget {
   @override
   _PaymentMethodDropdownState createState() => _PaymentMethodDropdownState();
@@ -4090,6 +3973,10 @@ class _PaymentMethodDropdownState extends State<_PaymentMethodDropdown> {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Transaction Detail Modal
+// Modal dialog displaying full transaction details
+// ---------------------------------------------------------------------------
 class _TransactionDetailModal extends StatelessWidget {
   final _TransactionData data;
   const _TransactionDetailModal({required this.data});
@@ -4153,9 +4040,9 @@ class _TransactionDetailModal extends StatelessWidget {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
+                                    const Text(
                                       "10 Sep, 10:08 AM",
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         color: Color(0xFF646470),
                                         fontFamily: "Geist",
                                         fontSize: 14,
@@ -4262,7 +4149,7 @@ class _TransactionDetailModal extends StatelessWidget {
                               children: [
                                 _buildDetailRow(
                                   "Amount",
-                                  data.amount.replaceAll("- ", "") + "0",
+                                  "${data.amount.replaceAll("- ", "")}0",
                                 ),
                                 const SizedBox(height: 16),
                                 _buildDetailRow("What you bought", data.title),
@@ -4299,10 +4186,10 @@ class _TransactionDetailModal extends StatelessWidget {
                             color: const Color(0xFFFF6134),
                             borderRadius: BorderRadius.circular(30),
                           ),
-                          child: Row(
+                          child: const Row(
                             mainAxisSize: MainAxisSize.min,
                             mainAxisAlignment: MainAxisAlignment.center,
-                            children: const [
+                            children: [
                               Icon(
                                 Icons.phone_outlined,
                                 color: Colors.white,
@@ -4539,6 +4426,10 @@ void _showEditTransactionModal(BuildContext context) {
   );
 }
 
+// ---------------------------------------------------------------------------
+// Transaction Data Model
+// Data class for transaction information
+// ---------------------------------------------------------------------------
 class _TransactionData {
   final String title, date, amount, category, method;
   final String iconPath;
@@ -4553,9 +4444,14 @@ class _TransactionData {
 }
 
 // ==============================================================================
-//  MISSING CLASSES (Restored)
+// DATA MODELS & CONTROLLERS
+// Data classes and state controllers used across the home screen
 // ==============================================================================
 
+// ---------------------------------------------------------------------------
+// Safe to Spend Controller
+// ChangeNotifier for managing Safe-to-Spend state and calculations
+// ---------------------------------------------------------------------------
 class SafeToSpendController extends ChangeNotifier {
   double totalBalance;
   double reservedSavings;
@@ -4571,6 +4467,10 @@ class SafeToSpendController extends ChangeNotifier {
   });
 }
 
+// ---------------------------------------------------------------------------
+// Bill Model
+// Data class representing a bill with name, due date, amount, and icon
+// ---------------------------------------------------------------------------
 class Bill {
   final String name;
   final DateTime dueDate;
@@ -4586,513 +4486,16 @@ class Bill {
     this.iconPath,
   });
 }
-
-class _BudgetGaugePainter extends CustomPainter {
-  final double percentage;
-  final bool isOverspent;
-
-  _BudgetGaugePainter({required this.percentage, this.isOverspent = false});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height * 0.6);
-    final radius = size.width * 0.45;
-    const strokeWidth = 14.0;
-
-    // Clamp percentage to 100% for gauge fill (visual only)
-    final clampedPercentage = percentage.clamp(0.0, 1.0);
-
-    // Track Arc (background)
-    canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius),
-      -pi * 1.2,
-      pi * 1.4,
-      false,
-      Paint()
-        ..color = AppColors.cloudWhite.withValues(alpha: 0.1)
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..strokeWidth = strokeWidth,
-    );
-
-    // Fill Arc (progress) - uses clamped percentage
-    canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius),
-      -pi * 1.2,
-      pi * 1.4 * clampedPercentage,
-      false,
-      Paint()
-        ..color = isOverspent ? AppColors.red : AppColors.green
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..strokeWidth = strokeWidth,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _BudgetGaugePainter oldDelegate) =>
-      oldDelegate.percentage != percentage ||
-      oldDelegate.isOverspent != isOverspent;
-}
-
-class _IncomeSourceOverlay extends StatelessWidget {
-  final double incomeAmount;
-  const _IncomeSourceOverlay({required this.incomeAmount});
-
-  @override
-  Widget build(BuildContext context) {
-    return Dialog(
-      backgroundColor: Colors.transparent,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 28),
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(0, 8, 0, 16),
-        decoration: BoxDecoration(
-          color: AppColors.darkGrey,
-          borderRadius: BorderRadius.circular(25),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // 1. Wrapper (Top bar)
-            Container(
-              height: 56,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  // 1a) Income Source text
-                  Text(
-                    "Income Source",
-                    style: AppTypography.heading2.copyWith(
-                      color: AppColors.cloudWhite,
-                      fontFeatures: const [
-                        FontFeature.disable('liga'),
-                        FontFeature.disable('clig'),
-                      ],
-                    ),
-                  ),
-                  // 1b) Close Icon
-                  AppIconButton(
-                    size: 30,
-                    svgIconPath: 'assets/icons/navigation/Cross icon.svg',
-                    onTap: () => Navigator.pop(context),
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 16),
-
-            // 2. Earnings this month (Structure)
-            Container(
-              height: 58,
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(
-                color: const Color(0xFF57575B),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  Positioned.fill(
-                    child: SvgPicture.asset(
-                      'assets/illustrations/Income box wave texture.svg',
-                      fit: BoxFit.cover,
-                      alignment: Alignment.centerLeft,
-                    ),
-                  ),
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      // 2a) Amount
-                      Text(
-                        "₹${_formatMoney(incomeAmount)}",
-                        textAlign: TextAlign.center,
-                        style: AppTypography.heading1.copyWith(
-                          color: AppColors.cloudWhite,
-                          fontWeight: FontWeight.bold,
-                          height: 22 / 26,
-                          letterSpacing: 0.52,
-                          fontFeatures: const [
-                            FontFeature.disable('liga'),
-                            FontFeature.disable('clig'),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(
-                        height: 4,
-                      ), // Gap not specified but implied by layout; can remove if strictly "No spacing" refers to layout gap, but text usually needs separation. Checking request... "gap: 4px" was in initial request for 'Earnings this month'.
-                      // 2b) Label
-                      Text(
-                        "Earned this Month",
-                        textAlign: TextAlign.center,
-                        style: AppTypography.label4.copyWith(
-                          color: AppColors.cloudWhite.withValues(alpha: 0.6),
-                          fontFeatures: const [
-                            FontFeature.disable('liga'),
-                            FontFeature.disable('clig'),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 16),
-
-            // 3. Wrapper (Income Sources transaction list)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  TransactionWhite(
-                    iconPath: 'assets/icons/other/cash_stack_icon.svg',
-                    merchantName: "Salary",
-                    amount: "₹${_formatAmountShort(20000)}",
-                    percentage: "${(20000 / incomeAmount * 100).round()}%",
-                  ),
-                  const SizedBox(height: 12),
-                  TransactionWhite(
-                    iconPath: 'assets/icons/other/desktop_icon.svg',
-                    merchantName: "Coding Freelance",
-                    amount: "₹${_formatAmountShort(4000)}",
-                    percentage: "${(4000 / incomeAmount * 100).round()}%",
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _SpendingBreakdownOverlay extends StatefulWidget {
-  const _SpendingBreakdownOverlay();
-  @override
-  State<_SpendingBreakdownOverlay> createState() =>
-      _SpendingBreakdownOverlayState();
-}
-
-class _SpendingBreakdownOverlayState extends State<_SpendingBreakdownOverlay> {
-  int _selectedTab = 0;
-
-  @override
-  Widget build(BuildContext context) {
-    return Dialog(
-      backgroundColor: Colors.transparent,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 28),
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(0, 8, 0, 16),
-        decoration: BoxDecoration(
-          color: AppColors.darkGrey,
-          borderRadius: BorderRadius.circular(25),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // 1. Top Bar Wrapper
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    "Spending Breakdown",
-                    style: AppTypography.heading2.copyWith(
-                      color: AppColors.cloudWhite,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  AppIconButton(
-                    onTap: () => Navigator.pop(context),
-                    svgIconPath: 'assets/icons/navigation/Cross icon.svg',
-                    size: 30,
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 8),
-
-            // 2. Spending Summary Wrapper
-            SizedBox(
-              width: double.infinity,
-              child: Column(
-                children: [
-                  Text(
-                    "₹19,500",
-                    style: AppTypography.heading1.copyWith(
-                      color: AppColors.cloudWhite,
-                      fontWeight: FontWeight.w700,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  Text(
-                    "Spent this month",
-                    style: AppTypography.label4.copyWith(
-                      color: AppColors.cloudWhite.withValues(alpha: 0.60),
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 8),
-
-            // 3. Content Wrapper (Timeline & Category List)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // 3a. Tab Switcher
-                  TabSwitcher2(
-                    text1: "Categories",
-                    text2: "Transactions",
-                    selectedIndex: _selectedTab,
-                    onTabChanged: (index) =>
-                        setState(() => _selectedTab = index),
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  // 3b. Category List
-                  if (_selectedTab == 0)
-                    const Column(
-                      children: [
-                        CategoryItem(
-                          iconPath:
-                              'assets/icons/categories/pizza_slice_icon.svg',
-                          iconBgColor: AppColors.purple,
-                          categoryName: "Food",
-                          percentage: "51%",
-                          amount: "₹10k",
-                        ),
-                        SizedBox(height: 14),
-                        CategoryItem(
-                          iconPath:
-                              'assets/icons/bills/pvr_logo.svg', // Placeholder for Movie
-                          iconBgColor: AppColors.turkishOrange,
-                          categoryName: "Entertainment",
-                          percentage: "49%",
-                          amount: "₹9.5k",
-                        ),
-                      ],
-                    ),
-                  if (_selectedTab == 1)
-                    const Column(
-                      children: [
-                        TransactionWhite(
-                          iconPath: 'assets/icons/merchants/adobe.svg',
-                          merchantName: "Tommy Hilfiger",
-                          amount: "- ₹6,456",
-                          date: "02 Jul • Card",
-                        ),
-                        SizedBox(height: 12),
-                        TransactionWhite(
-                          iconPath:
-                              'assets/icons/categories/pizza_slice_icon.svg',
-                          merchantName: "Concu",
-                          amount: "- ₹4,000",
-                          date: "06 Jul 9:41am",
-                        ),
-                      ],
-                    ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _SafeToSpendOverlay extends StatefulWidget {
-  final double spentAmount;
-  final double totalSpendableAmount;
-
-  const _SafeToSpendOverlay({
-    required this.spentAmount,
-    required this.totalSpendableAmount,
-  });
-
-  @override
-  State<_SafeToSpendOverlay> createState() => _SafeToSpendOverlayState();
-}
-
-class _SafeToSpendOverlayState extends State<_SafeToSpendOverlay> {
-  int _selectedTab = 0;
-  @override
-  Widget build(BuildContext context) {
-    return Dialog(
-      backgroundColor: Colors.transparent,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 28),
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(0, 8, 0, 16),
-        decoration: BoxDecoration(
-          color: AppColors.darkGrey,
-          borderRadius: BorderRadius.circular(25),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // -----------------------------------------------------------------
-            // 1. Top bar (Title + Close Button)
-            // -----------------------------------------------------------------
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    "Safe to Spend",
-                    style: AppTypography.heading2.copyWith(
-                      color: AppColors.cloudWhite,
-                    ),
-                  ),
-                  AppIconButton(
-                    onTap: () => Navigator.pop(context),
-                    svgIconPath: 'assets/icons/navigation/Cross icon.svg',
-                    size: 30,
-                  ),
-                ],
-              ),
-            ),
-
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Column(
-                children: [
-                  const SizedBox(height: 16),
-
-                  // -----------------------------------------------------------------
-                  // 2. PROGRESS BAR SECTION
-                  // -----------------------------------------------------------------
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: LinearProgressIndicator(
-                      // Formula: Spent / Total (Clamped to 0.0 - 1.0)
-                      value: widget.totalSpendableAmount > 0
-                          ? (widget.spentAmount / widget.totalSpendableAmount)
-                                .clamp(0.0, 1.0)
-                          : 0.0,
-                      backgroundColor: AppColors.cloudWhite.withValues(
-                        alpha: 0.2,
-                      ),
-                      valueColor: const AlwaysStoppedAnimation<Color>(
-                        AppColors.cloudWhite,
-                      ),
-                      minHeight: 8,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-
-                  // -----------------------------------------------------------------
-                  // 3. SPENT AMOUNT SECTION
-                  // -----------------------------------------------------------------
-                  Text(
-                    "₹${widget.spentAmount.toStringAsFixed(0).replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},')}", // Format with commas
-                    style: AppTypography.heading1.copyWith(
-                      color: AppColors.cloudWhite,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  Text(
-                    "Spent this Month",
-                    style: AppTypography.label4.copyWith(
-                      color: AppColors.cloudWhite.withValues(alpha: 0.60),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-
-                  // -----------------------------------------------------------------
-                  // 4. TAB SWITCHER (Categories vs Transactions)
-                  // -----------------------------------------------------------------
-                  TabSwitcher2(
-                    text1: "Categories",
-                    text2: "Transactions",
-                    selectedIndex: _selectedTab,
-                    onTabChanged: (index) =>
-                        setState(() => _selectedTab = index),
-                  ),
-                  const SizedBox(height: 16),
-
-                  // -----------------------------------------------------------------
-                  // 5. LIST CONTENT SECTION
-                  // -----------------------------------------------------------------
-                  if (_selectedTab == 0)
-                    const Column(
-                      children: [
-                        CategoryItem(
-                          iconPath:
-                              'assets/icons/categories/pizza_slice_icon.svg',
-                          iconBgColor: AppColors.purple,
-                          categoryName: "Food",
-                          percentage: "80%",
-                          amount: "₹10k",
-                        ),
-                        SizedBox(height: 14),
-                        CategoryItem(
-                          iconPath: 'assets/icons/merchants/adobe.svg',
-                          iconBgColor: AppColors.turkishOrange,
-                          categoryName: "Adobe",
-                          percentage: "20%",
-                          amount: "₹2,456",
-                        ),
-                      ],
-                    )
-                  else
-                    const Column(
-                      children: [
-                        TransactionWhite(
-                          iconPath: 'assets/icons/merchants/adobe.svg',
-                          merchantName: "Tommy Hilfiger",
-                          amount: "- ₹6,456",
-                          date: "02 Jul • Card",
-                        ),
-                        SizedBox(height: 12),
-                        TransactionWhite(
-                          iconPath:
-                              'assets/icons/categories/pizza_slice_icon.svg',
-                          merchantName: "Concu",
-                          amount: "- ₹4,000",
-                          date: "06 Jul 9:41am",
-                        ),
-                      ],
-                    ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
+// ==============================================================================
+// MENU COMPONENTS
+// Reusable menu item widgets
+// ==============================================================================
 
 // ---------------------------------------------------------------------------
-// BUDGET MENU ITEM COMPONENT
-// Used in the budget dropdown menu (Edit/Add options)
+// Budget Menu Item
+// A menu item with icon button and label for budget dropdown menu
+// Styling: height: 32px, gap: 8px
 // ---------------------------------------------------------------------------
-
-/// Budget Menu Item
-/// A menu item with icon button and label for budget menu
-/// Styling:
-/// - height: 32px
-/// - gap: 8px
 class _BudgetMenuItem extends StatelessWidget {
   final String iconPath;
   final String label;
