@@ -23,6 +23,7 @@ class AppColors {
   static const Color lightNavyBlue = Color(0xFF30303B);
 
   // Semantic Color Assignments
+  static const Color sheetColor = Color(0xFFF3F3F7);
   static const Color background = onyx;
   static const Color surface = darkGrey;
   static const Color primaryText = cloudWhite;

@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -14,6 +13,7 @@ import 'package:wetwo_app/Components/overlays/option_selector.dart';
 import 'package:wetwo_app/Components/buttons/bottom_action_button.dart';
 import 'package:wetwo_app/Components/overlays/edit_profile_picture_overlay.dart';
 import 'package:wetwo_app/Components/feedback/toast_message.dart';
+import 'package:wetwo_app/utils/adaptive_date_picker.dart';
 
 // Screens
 import 'package:wetwo_app/Screens/onboarding/q1.dart';
@@ -61,122 +61,20 @@ class _UserDataScreenState extends State<UserDataScreen> {
   }
 
   Future<void> _selectDate() async {
-    if (Platform.isIOS) {
-      // iOS: Show Cupertino wheel picker
-      await _showCupertinoDatePicker();
-    } else {
-      // Android: Show Material calendar picker
-      await _showMaterialDatePicker();
-    }
-  }
-
-  // iOS-style date picker (wheel/slider)
-  Future<void> _showCupertinoDatePicker() async {
-    DateTime tempDate =
+    final DateTime initial =
         _selectedDOB ?? DateTime.now().subtract(const Duration(days: 365 * 18));
 
-    await showCupertinoModalPopup<void>(
+    AdaptiveDatePicker.selectDate(
       context: context,
-      builder: (BuildContext context) {
-        return Container(
-          height: 300,
-          padding: const EdgeInsets.only(top: 6),
-          margin: EdgeInsets.only(
-            bottom: MediaQuery.of(context).viewInsets.bottom,
-          ),
-          color: CupertinoColors.systemBackground.resolveFrom(context),
-          child: SafeArea(
-            top: false,
-            child: Column(
-              children: [
-                // Done button row
-                Container(
-                  color: CupertinoColors.systemBackground.resolveFrom(context),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      CupertinoButton(
-                        child: const Text(
-                          'Cancel',
-                          style: TextStyle(color: AppColors.turkishOrange),
-                        ),
-                        onPressed: () => Navigator.pop(context),
-                      ),
-                      CupertinoButton(
-                        child: const Text(
-                          'Done',
-                          style: TextStyle(color: AppColors.turkishOrange),
-                        ),
-                        onPressed: () {
-                          setState(() {
-                            _selectedDOB = tempDate;
-                          });
-                          Navigator.pop(context);
-                        },
-                      ),
-                    ],
-                  ),
-                ),
-                // The date picker
-                Expanded(
-                  child: CupertinoDatePicker(
-                    mode: CupertinoDatePickerMode.date,
-                    initialDateTime: tempDate,
-                    minimumDate: DateTime(1900),
-                    maximumDate: DateTime.now(),
-                    onDateTimeChanged: (DateTime newDate) {
-                      tempDate = newDate;
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
+      initialDate: initial,
+      minDate: DateTime(1900),
+      maxDate: DateTime.now(),
+      onDateSelected: (date) {
+        setState(() {
+          _selectedDOB = date;
+        });
       },
     );
-  }
-
-  // Android-style date picker (calendar) with smooth animation
-  Future<void> _showMaterialDatePicker() async {
-    final DateTime initialDate =
-        _selectedDOB ?? DateTime.now().subtract(const Duration(days: 365 * 18));
-
-    final DateTime? picked = await showGeneralDialog<DateTime>(
-      context: context,
-      barrierDismissible: true,
-      barrierLabel: 'Date Picker',
-      barrierColor: Colors.black54,
-      transitionDuration: const Duration(milliseconds: 300),
-      transitionBuilder: (context, animation, secondaryAnimation, child) {
-        // Slide up + fade animation
-        return SlideTransition(
-          position:
-              Tween<Offset>(
-                begin: const Offset(0, 0.3), // Start slightly below
-                end: Offset.zero,
-              ).animate(
-                CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
-              ),
-          child: FadeTransition(opacity: animation, child: child),
-        );
-      },
-      pageBuilder: (context, animation, secondaryAnimation) {
-        return Center(
-          child: DatePickerDialog(
-            initialDate: initialDate,
-            firstDate: DateTime(1900),
-            lastDate: DateTime.now(),
-          ),
-        );
-      },
-    );
-
-    if (picked != null) {
-      setState(() {
-        _selectedDOB = picked;
-      });
-    }
   }
 
   @override

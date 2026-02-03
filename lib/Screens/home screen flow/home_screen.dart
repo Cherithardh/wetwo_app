@@ -14,6 +14,7 @@ import 'components/upcoming_bill.dart';
 import 'components/budget_overview.dart';
 import 'package:wetwo_app/Components/buttons/icon_button.dart';
 import 'package:wetwo_app/Components/cards/transaction_black.dart';
+import 'package:wetwo_app/Components/cards/bill_detail_card.dart';
 
 // Constants
 import 'package:wetwo_app/constants/app_icons.dart';
@@ -2030,16 +2031,32 @@ class _UpcomingBillsSection extends StatelessWidget {
     showDialog(
       context: context,
       barrierColor: Colors.transparent,
+      useSafeArea: false,
       builder: (context) => GestureDetector(
         onTap: () => Navigator.pop(context),
         child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+          filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
           child: Container(
             color: Colors.black.withValues(alpha: 0.3),
             child: Center(
               child: GestureDetector(
                 onTap: () {}, // Prevent tap from closing dialog
-                child: _HomeBillCard(bill: bill, monthName: _monthName),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 48),
+                  child: BillDetailCard(
+                    logoPath: bill.iconPath ?? AppIcons.receipt,
+                    billName: bill.name,
+                    dueDate:
+                        'Due ${bill.dueDate.day} ${_monthName(bill.dueDate.month)}',
+                    amount: '₹${formatMoney(bill.amount)}',
+                    dueType: '/month',
+                    // Transaction data for LinkPaymentSheet
+                    transactionCategory: 'Payment',
+                    transactionAmount: '₹${formatMoney(bill.amount)}',
+                    transactionDateTime: 'Today, 10:30 AM',
+                    transactionIconPath: AppIcons.receipt,
+                  ),
+                ),
               ),
             ),
           ),
@@ -4523,7 +4540,7 @@ class _BudgetMenuItem extends StatelessWidget {
               width: 32,
               height: 32,
               decoration: BoxDecoration(
-                color: AppColors.onyx.withValues(alpha: 0.1),
+                color: AppColors.onyx.withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(
                   100,
                 ), // Large radius for circle

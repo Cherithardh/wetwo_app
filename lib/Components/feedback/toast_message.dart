@@ -7,6 +7,7 @@ void showToastMessage(
   BuildContext context,
   String message, {
   String type = 'error',
+  OverlayState? targetOverlay,
 }) {
   // Determine color based on type
   Color backgroundColor;
@@ -34,7 +35,8 @@ void showToastMessage(
   );
 
   // Insert the overlay
-  Overlay.of(context).insert(overlayEntry);
+  final overlay = targetOverlay ?? Overlay.of(context);
+  overlay.insert(overlayEntry);
 }
 
 class _ToastWidget extends StatefulWidget {

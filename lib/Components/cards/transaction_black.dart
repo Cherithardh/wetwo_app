@@ -21,6 +21,7 @@ class TransactionBlack extends StatefulWidget {
   final Key dismissKey;
   final VoidCallback? onEdit;
   final VoidCallback? onDelete;
+  final double horizontalPadding; // Customizable horizontal padding
 
   const TransactionBlack({
     super.key,
@@ -31,6 +32,7 @@ class TransactionBlack extends StatefulWidget {
     required this.iconPath,
     this.onEdit,
     this.onDelete,
+    this.horizontalPadding = 20, // Default 20px
   });
 
   @override
@@ -95,7 +97,7 @@ class _TransactionBlackState extends State<TransactionBlack> {
         return false;
       },
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: EdgeInsets.symmetric(horizontal: widget.horizontalPadding),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
