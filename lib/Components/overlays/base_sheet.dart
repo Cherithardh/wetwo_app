@@ -18,26 +18,33 @@ class BaseSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 20),
-      decoration: const BoxDecoration(
-        color: AppColors.sheetColor,
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(30),
-          topRight: Radius.circular(30),
+    return SafeArea(
+      bottom: false, // Sheet can extend to bottom edge
+      child: Container(
+        width: double.infinity,
+        // Limit max height so it doesn't go above the safe area
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(context).size.height * 0.9,
         ),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          // 1. Top Header
-          _buildHeader(context),
-          const SizedBox(height: 28), // Standard gap below header
-          // 2. Content
-          child,
-        ],
+        padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 20),
+        decoration: const BoxDecoration(
+          color: AppColors.sheetColor,
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(30),
+            topRight: Radius.circular(30),
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            // 1. Top Header (fixed, not scrollable)
+            _buildHeader(context),
+            const SizedBox(height: 28),
+            // 2. Content (scrollable)
+            Flexible(child: SingleChildScrollView(child: child)),
+          ],
+        ),
       ),
     );
   }

@@ -36,10 +36,13 @@ class _PaymentMethodDropdownState extends State<PaymentMethodDropdown> {
   void _handleSelection(String option) {
     setState(() {
       if (widget.mode == PaymentDropdownMode.normal) {
-        // Radio behavior: Single select.
-        // If clicking already selected, keep it selected.
-        _selectedOptions.clear();
-        _selectedOptions.add(option);
+        // Radio behavior: Single select with toggle.
+        if (_selectedOptions.contains(option)) {
+          _selectedOptions.remove(option);
+        } else {
+          _selectedOptions.clear();
+          _selectedOptions.add(option);
+        }
       } else {
         // Filter behavior: Checkbox behavior (Multi).
         if (_selectedOptions.contains(option)) {
