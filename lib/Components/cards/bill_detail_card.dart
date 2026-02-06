@@ -1,4 +1,5 @@
 import 'dart:ui';
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
@@ -15,7 +16,10 @@ import '../overlays/show_app_bottom_sheet.dart';
 import '../overlays/edit_bill_sheet.dart';
 import '../overlays/action_sheet.dart';
 import '../overlays/add_transaction_sheet.dart';
+import '../overlays/base_sheet.dart';
+import '../buttons/sheet_button.dart';
 import '../feedback/toast_message.dart';
+import '../../Components/cards/transaction_black.dart';
 
 /// Bill Detail Card
 /// A card component displaying bill details with logo, name, date, and amount.
@@ -73,8 +77,30 @@ class _BillDetailCardState extends State<BillDetailCard> {
   // true = paid (tick active), false = not paid (cross active)
   bool _isPaid = false; // Default: bill not paid, cross is active
 
+  // Helper to check if due date is passed
+  bool get _isOverdue {
+    try {
+      final raw = widget.dueDate.replaceAll('Due', '').trim();
+      final parsed = DateFormat("d MMM").parse(raw);
+      final now = DateTime.now();
+      final due = DateTime(now.year, parsed.month, parsed.day);
+
+      // Reset time components for fair comparison
+      final todayDate = DateTime(now.year, now.month, now.day);
+      final dueDateDate = DateTime(due.year, due.month, due.day);
+
+      return dueDateDate.isBefore(todayDate) && !_isPaid;
+    } catch (_) {
+      return false;
+    }
+  }
+
   // Internal state for reminder (smart component handles its own state)
   bool _isReminderSet = false;
+
+  // Celebration Stars State
+  bool _showStars = false;
+  Timer? _starsTimer;
 
   /// Shows the LinkPaymentSheet and handles slider reset on dismiss
   void _showLinkPaymentSheet() {
@@ -113,6 +139,8 @@ class _BillDetailCardState extends State<BillDetailCard> {
             _isPaid = true;
           });
           widget.onPaidChanged?.call(true);
+          // Trigger celebration after sheet closes
+          _triggerCelebration();
         } else {
           // User cancelled Add Transaction
           setState(() {
@@ -121,16 +149,30 @@ class _BillDetailCardState extends State<BillDetailCard> {
           widget.onPaidChanged?.call(false);
         }
       }
-      // 2. Handle 'Link Existing' flow (Placeholder for now)
+      // 2. Handle 'Link Existing' flow
       else if (result == 'OPEN_EXISTING') {
-        // TODO: Open Existing Transaction Picker
-        // For now, treat as cancel/reset until picker is implemented
-        // Or simulate mock success? User request implies real flow.
-        // I'll keep it as reset (Cross) for now since I can't open picker.
-        setState(() {
-          _isPaid = false;
-        });
-        widget.onPaidChanged?.call(false);
+        final linkResult = await showAppBottomSheet<bool>(
+          context: context,
+          child: _LinkExistingTransactionSheet(
+            onLink: () {
+              Navigator.pop(context, true);
+            },
+          ),
+        );
+
+        if (linkResult == true) {
+          setState(() {
+            _isPaid = true;
+          });
+          widget.onPaidChanged?.call(true);
+          // Trigger celebration after sheet closes
+          _triggerCelebration();
+        } else {
+          setState(() {
+            _isPaid = false;
+          });
+          widget.onPaidChanged?.call(false);
+        }
       }
       // 3. Handle Dismiss / Cancel
       else if (result != true) {
@@ -140,12 +182,39 @@ class _BillDetailCardState extends State<BillDetailCard> {
         widget.onPaidChanged?.call(false);
       }
       // 4. Handle Success (result == true) - e.g. "Yes, Link" or "Mark Paid"
-      // No action needed as _isPaid is true by assumption?
-      // Actually, _isPaid isn't set to true explicitly here for `result == true`.
-      // The slider SETS it to true visually before calling this?
-      // Yes, slider drag sets `_isPaid = true` then calls `onChanged`.
-      // So if we don't reset it (in else), it stays True. Correct.
+      else if (result == true) {
+        // Trigger celebration after sheet closes
+        _triggerCelebration();
+      }
     });
+  }
+
+  void _triggerCelebration() {
+    _starsTimer?.cancel();
+    // Wait for sheet to fully close (e.g. 200ms)
+    _starsTimer = Timer(const Duration(milliseconds: 200), () {
+      if (!mounted) return;
+
+      setState(() {
+        _showStars = true;
+      });
+
+      // Hold for 600ms, then fade out (400ms defined in widget duration)
+      // Total duration before hiding = 600ms
+      _starsTimer = Timer(const Duration(milliseconds: 1000), () {
+        if (mounted) {
+          setState(() {
+            _showStars = false;
+          });
+        }
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _starsTimer?.cancel();
+    super.dispose();
   }
 
   // Key for positioning the menu relative to the 3-dot icon
@@ -420,6 +489,33 @@ class _BillDetailCardState extends State<BillDetailCard> {
                   _buildAmountSection(),
                 ],
               ),
+              // Celebration Stars
+              Positioned(
+                right: 4,
+                bottom: 24,
+                child: IgnorePointer(
+                  child: AnimatedScale(
+                    scale: _showStars ? 1.0 : 0.0,
+                    duration: _showStars
+                        ? const Duration(milliseconds: 300)
+                        : const Duration(milliseconds: 400),
+                    curve: _showStars ? Curves.easeIn : Curves.easeOut,
+                    child: AnimatedOpacity(
+                      opacity: _showStars ? 1.0 : 0.0,
+                      duration: _showStars
+                          ? const Duration(milliseconds: 300)
+                          : const Duration(milliseconds: 400),
+                      curve: _showStars ? Curves.easeIn : Curves.easeOut,
+                      child: SvgPicture.asset(
+                        'assets/icons/celebration/stars.svg',
+                        width: 60,
+                        height: 26,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+
               // Yes/No Slider - positioned absolute bottom-right
               Positioned(
                 right: 12,
@@ -430,7 +526,7 @@ class _BillDetailCardState extends State<BillDetailCard> {
               // "Paid?" text - positioned right: 20px, top: 69px
               Positioned(
                 right: 20,
-                top: 69 - 24, // Adjust for container's vertical padding
+                top: 52, // Adjust for container's vertical padding
                 child: Text(
                   'Paid?',
                   textAlign: TextAlign.center,
@@ -522,7 +618,7 @@ class _BillDetailCardState extends State<BillDetailCard> {
             isActive: _isPaid, // Active when _isPaid == true
             onTap: () {
               setState(() {
-                _isPaid = true; // Mark as paid
+                _isPaid = true; // Mark as paid visually
               });
               widget.onPaidChanged?.call(true);
               _showLinkPaymentSheet(); // Show sheet directly
@@ -633,7 +729,9 @@ class _BillDetailCardState extends State<BillDetailCard> {
         Text(
           widget.dueDate,
           style: AppTypography.label4.copyWith(
-            color: AppColors.fadeWhite.withValues(alpha: 0.5),
+            color: _isOverdue
+                ? AppColors.red
+                : AppColors.fadeWhite.withValues(alpha: 0.5),
             fontFeatures: const [
               FontFeature.disable('liga'),
               FontFeature.disable('clig'),
@@ -685,6 +783,59 @@ class _BillDetailCardState extends State<BillDetailCard> {
               ],
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LinkExistingTransactionSheet extends StatelessWidget {
+  final VoidCallback onLink;
+
+  const _LinkExistingTransactionSheet({required this.onLink});
+
+  @override
+  Widget build(BuildContext context) {
+    return BaseSheet(
+      title: "Link Existing Transaction",
+      child: Column(
+        children: [
+          // Box containing transaction + button
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: AppColors.onyx.withValues(alpha: 0.30)),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // 1. Transaction Black
+                const TransactionBlack(
+                  dismissKey: Key("link_demo"),
+                  title: "Netflix",
+                  amount: "₹650",
+                  dateTime: "15 Oct, 10:30 AM",
+                  iconPath:
+                      'assets/icons/merchants/google_logo.svg', // Placeholder
+                  horizontalPadding: 0, // Request: horizontal padding of 0
+                ),
+
+                const SizedBox(height: 16),
+
+                // 2. Link this Transaction Button
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 72),
+                  child: SheetButton(
+                    buttonText: "Link this Transaction",
+                    colorType: SheetButtonColor.black,
+                    onTap: onLink,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
         ],
       ),
     );

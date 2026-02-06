@@ -115,7 +115,7 @@ class LinkPaymentSheet extends StatelessWidget {
           // Transaction Card with custom padding (10px instead of 20px)
           TransactionBlack(
             dismissKey: const ValueKey('recommended_transaction'),
-            category: transactionCategory,
+            title: transactionCategory,
             amount: transactionAmount,
             dateTime: transactionDateTime,
             iconPath: transactionIconPath,

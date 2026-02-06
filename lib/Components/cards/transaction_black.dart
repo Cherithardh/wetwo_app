@@ -13,7 +13,7 @@ import 'package:wetwo_app/Design System/typography.dart';
 /// - Left: Category Icon (44x44, Onyx bg)
 /// - Right: Transaction Details (Category, Amount, Date)
 class TransactionBlack extends StatefulWidget {
-  final String category;
+  final String title;
   final String amount;
   final String dateTime;
   final String
@@ -26,7 +26,7 @@ class TransactionBlack extends StatefulWidget {
   const TransactionBlack({
     super.key,
     required this.dismissKey,
-    required this.category,
+    required this.title,
     required this.amount,
     required this.dateTime,
     required this.iconPath,
@@ -141,7 +141,7 @@ class _TransactionBlackState extends State<TransactionBlack> {
                         // i) Category
                         // Label 1 - 16 M, Onyx
                         Text(
-                          widget.category,
+                          widget.title,
                           style: AppTypography.label1.copyWith(
                             color: AppColors.onyx,
                             fontFeatures: const [

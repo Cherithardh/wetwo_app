@@ -95,7 +95,8 @@ flutter:
     - assets/icons/navigation/
     - assets/icons/other/
     - assets/icons/ui/
-    - assets/illustrations/ 
+    - assets/icons/celebration/
+    - assets/illustrations/
     - assets/ 
 
   # An image asset can refer to one or more resolution-specific "variants", see

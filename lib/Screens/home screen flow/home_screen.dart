@@ -2077,21 +2077,21 @@ class _UpcomingBillsSection extends StatelessWidget {
             ),
             Bill(
               name: "Spotify",
-              dueDate: DateTime.now().add(const Duration(days: 5)),
+              dueDate: DateTime.now().subtract(const Duration(days: 5)),
               amount: 119,
               iconPath: 'assets/icons/merchants/Spotify.svg',
             ),
             Bill(
               name: "Gym",
-              dueDate: DateTime.now().add(const Duration(days: 8)),
+              dueDate: DateTime.now().add(const Duration(days: 6)),
               amount: 1500,
-              icon: Icons.fitness_center,
+              iconPath: 'assets/icons/merchants/adobe.svg',
             ),
             Bill(
               name: "Internet",
               dueDate: DateTime.now().add(const Duration(days: 12)),
               amount: 999,
-              icon: Icons.wifi,
+              iconPath: 'assets/icons/merchants/internet.svg',
             ),
           ]
         : bills;
@@ -3813,7 +3813,7 @@ class _RecentTransactionsList extends StatelessWidget {
                 behavior: HitTestBehavior.opaque,
                 child: TransactionBlack(
                   dismissKey: Key('transaction_${t[index].title}_$index'),
-                  category: t[index].title,
+                  title: t[index].title,
                   amount: t[index].amount,
                   dateTime: t[index].date,
                   iconPath: t[index].iconPath,
