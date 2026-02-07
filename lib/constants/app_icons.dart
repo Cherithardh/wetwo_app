@@ -23,7 +23,7 @@ class AppIcons {
   static const String billCrunchyroll = '$_billsPath/crunchyroll_logo.svg';
   static const String billGroupPeople = '$_billsPath/group_of_ppl_icon.svg';
   static const String billMetroHyd = '$_billsPath/metro_hyd_logo.svg';
-  static const String billNetflix = '$_billsPath/netflix_logo.svg';
+  static const String billNetflix = '$_merchantsPath/Netflix.svg';
   static const String billPvr = '$_billsPath/pvr_logo.svg';
   static const String billThunder = '$_billsPath/thunder_icon.svg';
   static const String billWaterDrop = '$_billsPath/water_drop_icon.svg';

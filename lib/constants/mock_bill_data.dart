@@ -6,7 +6,7 @@ import 'package:wetwo_app/constants/app_icons.dart';
 const _netflix = BillInfoModel(
   name: "Netflix",
   amount: 649,
-  iconAsset: AppIcons.categoryMovie, // Replaced: merchantNetflix deleted
+  iconAsset: AppIcons.billNetflix,
   dotColor: Colors.red,
 );
 const _spotify = BillInfoModel(

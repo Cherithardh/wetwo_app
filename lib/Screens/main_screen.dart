@@ -13,7 +13,7 @@ import 'package:wetwo_app/Components/bottom_nav_bar/bottom_nav_bar.dart';
 // Screens
 import 'package:wetwo_app/Screens/home screen flow/home_screen.dart';
 import 'package:wetwo_app/Screens/goals_screen.dart';
-import 'package:wetwo_app/Screens/bills_screen.dart';
+import 'package:wetwo_app/Screens/bills/bills_screen.dart';
 import 'package:wetwo_app/Screens/transactions_screen.dart';
 import 'package:wetwo_app/Screens/monthly_report_screen.dart';
 
